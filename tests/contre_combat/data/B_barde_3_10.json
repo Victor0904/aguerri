@@ -1,0 +1,1 @@
+{"cfg":[{"id":"dissonance","mode":"timer","debut":0,"intervalle":13.5,"cond":null},{"id":"note_finale","mode":"auto","debut":0,"intervalle":0,"cond":{"t":"vide","v":null}},{"id":"refrain_moqueur","mode":"timer","debut":0,"intervalle":8.5,"cond":null}]}

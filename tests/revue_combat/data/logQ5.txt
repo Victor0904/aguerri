@@ -1,0 +1,60 @@
+10 Maître des caves guerrier  déf 80 inv 81 réglé 89 (sans méca 95 ) décalé+2s 77 | r50 déf 0.97 réglé 0.95 | +10% déf 100 +20% 100
+20 Commandante des remparts guerrier  déf 93 inv 91 réglé 100 (sans méca 100 ) décalé+2s 100 | r50 déf 0.95 réglé 0.83 | +10% déf 100 +20% 100
+10 Maître des caves assassin  déf 89 inv 94 réglé 88 (sans méca 94 ) décalé+2s 73 | r50 déf 0.92 réglé 0.93 | +10% déf 100 +20% 100
+10 Maître des caves archer    déf 86 inv 88 réglé 90 (sans méca 90 ) décalé+2s 87 | r50 déf 0.97 réglé 0.95 | +10% déf 100 +20% 100
+20 Commandante des remparts assassin  déf 72 inv 76 réglé 99 (sans méca 98 ) décalé+2s 98 | r50 déf 0.94 réglé 0.83 | +10% déf 100 +20% 100
+10 Maître des caves barde     déf 70 inv 83 réglé 92 (sans méca 93 ) décalé+2s 78 | r50 déf 0.95 réglé 0.91 | +10% déf 95 +20% 100
+10 Maître des caves mage      déf 83 inv 88 réglé 90 (sans méca 90 ) décalé+2s 82 | r50 déf 0.95 réglé 0.95 | +10% déf 100 +20% 100
+20 Commandante des remparts archer    déf 74 inv 83 réglé 99 (sans méca 99 ) décalé+2s 98 | r50 déf 0.98 réglé 0.85 | +10% déf 100 +20% 100
+20 Commandante des remparts barde     déf 83 inv 95 réglé 97 (sans méca 95 ) décalé+2s 97 | r50 déf 0.95 réglé 0.94 | +10% déf 100 +20% 100
+10 Maître des caves paladin   déf 77 inv 73 réglé 90 (sans méca 87 ) décalé+2s 85 | r50 déf 0.96 réglé 0.94 | +10% déf 100 +20% 100
+20 Commandante des remparts mage      déf 78 inv 66 réglé 97 (sans méca 90 ) décalé+2s 85 | r50 déf 0.96 réglé 0.92 | +10% déf 100 +20% 100
+30 Gardienne des cendres guerrier  déf 24 inv 60 réglé 100 (sans méca 96 ) décalé+2s 52 | r50 déf 1.05 réglé 0.96 | +10% déf 99 +20% 100
+20 Commandante des remparts paladin   déf 90 inv 89 réglé 100 (sans méca 100 ) décalé+2s 100 | r50 déf 0.95 réglé 0.89 | +10% déf 100 +20% 100
+40 L'Archiviste aveugle guerrier  déf 99 inv 99 réglé 99 (sans méca 96 ) décalé+2s 95 | r50 déf 0.95 réglé 0.91 | +10% déf 100 +20% 100
+30 Gardienne des cendres assassin  déf 81 inv 97 réglé 100 (sans méca 94 ) décalé+2s 90 | r50 déf 0.98 réglé 0.93 | +10% déf 100 +20% 100
+40 L'Archiviste aveugle assassin  déf 94 inv 96 réglé 99 (sans méca 99 ) décalé+2s 99 | r50 déf 0.93 réglé 0.89 | +10% déf 100 +20% 100
+40 L'Archiviste aveugle archer    déf 89 inv 86 réglé 98 (sans méca 93 ) décalé+2s 91 | r50 déf 0.91 réglé 0.90 | +10% déf 99 +20% 100
+30 Gardienne des cendres archer    déf 91 inv 81 réglé 100 (sans méca 99 ) décalé+2s 100 | r50 déf 0.97 réglé 0.87 | +10% déf 99 +20% 100
+40 L'Archiviste aveugle barde     déf 59 inv 28 réglé 100 (sans méca 100 ) décalé+2s 100 | r50 déf 1.00 réglé 0.80 | +10% déf 97 +20% 100
+40 L'Archiviste aveugle mage      déf 73 inv 80 réglé 97 (sans méca 95 ) décalé+2s 88 | r50 déf 0.96 réglé 0.92 | +10% déf 100 +20% 100
+30 Gardienne des cendres barde     déf 98 inv 94 réglé 100 (sans méca 100 ) décalé+2s 100 | r50 déf 0.94 réglé 0.88 | +10% déf 100 +20% 100
+40 L'Archiviste aveugle paladin   déf 70 inv 66 réglé 95 (sans méca 90 ) décalé+2s 90 | r50 déf 0.97 réglé 0.92 | +10% déf 100 +20% 100
+30 Gardienne des cendres mage      déf 99 inv 81 réglé 100 (sans méca 100 ) décalé+2s 99 | r50 déf 0.92 réglé 0.90 | +10% déf 100 +20% 100
+50 Reine des ronces guerrier  déf 67 inv 19 réglé 94 (sans méca 88 ) décalé+2s 76 | r50 déf 0.99 réglé 0.93 | +10% déf 97 +20% 100
+50 Reine des ronces assassin  déf 50 inv 44 réglé 92 (sans méca 90 ) décalé+2s 91 | r50 déf 1.00 réglé 0.92 | +10% déf 100 +20% 100
+30 Gardienne des cendres paladin   déf 78 inv 53 réglé 100 (sans méca 100 ) décalé+2s 100 | r50 déf 0.94 réglé 0.85 | +10% déf 100 +20% 100
+50 Reine des ronces archer    déf 91 inv 78 réglé 97 (sans méca 96 ) décalé+2s 97 | r50 déf 0.91 réglé 0.89 | +10% déf 100 +20% 100
+50 Reine des ronces barde     déf 96 inv 93 réglé 99 (sans méca 100 ) décalé+2s 99 | r50 déf 0.89 réglé 0.84 | +10% déf 100 +20% 100
+60 Le Geôlier sans visage guerrier  déf 87 inv 64 réglé 100 (sans méca 100 ) décalé+2s 97 | r50 déf 0.95 réglé 0.87 | +10% déf 100 +20% 100
+50 Reine des ronces mage      déf 76 inv 40 réglé 97 (sans méca 97 ) décalé+2s 94 | r50 déf 0.97 réglé 0.86 | +10% déf 99 +20% 100
+60 Le Geôlier sans visage assassin  déf 78 inv 84 réglé 97 (sans méca 95 ) décalé+2s 94 | r50 déf 0.96 réglé 0.88 | +10% déf 99 +20% 100
+50 Reine des ronces paladin   déf 44 inv 33 réglé 99 (sans méca 75 ) décalé+2s 99 | r50 déf 1.02 réglé 0.89 | +10% déf 97 +20% 100
+60 Le Geôlier sans visage archer    déf 75 inv 59 réglé 93 (sans méca 91 ) décalé+2s 78 | r50 déf 0.95 réglé 0.91 | +10% déf 99 +20% 100
+60 Le Geôlier sans visage barde     déf 81 inv 53 réglé 98 (sans méca 100 ) décalé+2s 100 | r50 déf 0.94 réglé 0.86 | +10% déf 100 +20% 100
+70 Maréchale de fer guerrier  déf 92 inv 59 réglé 100 (sans méca 100 ) décalé+2s 99 | r50 déf 0.96 réglé 0.86 | +10% déf 99 +20% 100
+60 Le Geôlier sans visage mage      déf 76 inv 28 réglé 98 (sans méca 93 ) décalé+2s 86 | r50 déf 0.98 réglé 0.91 | +10% déf 99 +20% 100
+70 Maréchale de fer assassin  déf 75 inv 88 réglé 98 (sans méca 98 ) décalé+2s 94 | r50 déf 0.96 réglé 0.88 | +10% déf 95 +20% 100
+60 Le Geôlier sans visage paladin   déf 87 inv 76 réglé 100 (sans méca 100 ) décalé+2s 100 | r50 déf 0.96 réglé 0.83 | +10% déf 100 +20% 100
+70 Maréchale de fer archer    déf 77 inv 54 réglé 96 (sans méca 96 ) décalé+2s 93 | r50 déf 0.95 réglé 0.92 | +10% déf 100 +20% 100
+70 Maréchale de fer barde     déf 69 inv 35 réglé 98 (sans méca 97 ) décalé+2s 94 | r50 déf 0.96 réglé 0.88 | +10% déf 97 +20% 100
+70 Maréchale de fer mage      déf 47 inv 18 réglé 97 (sans méca 96 ) décalé+2s 83 | r50 déf 0.98 réglé 0.89 | +10% déf 94 +20% 100
+80 Grand Prieur guerrier  déf 58 inv 1 réglé 100 (sans méca 46 ) décalé+2s 99 | r50 déf 0.95 réglé 0.95 | +10% déf 85 +20% 100
+70 Maréchale de fer paladin   déf 98 inv 92 réglé 100 (sans méca 100 ) décalé+2s 100 | r50 déf 0.93 réglé 0.85 | +10% déf 100 +20% 100
+80 Grand Prieur assassin  déf 45 inv 28 réglé 100 (sans méca 97 ) décalé+2s 100 | r50 déf 1.01 réglé 0.80 | +10% déf 100 +20% 100
+90 La Dame du beffroi guerrier  déf 89 inv 20 réglé 100 (sans méca 99 ) décalé+2s 94 | r50 déf 0.92 réglé 0.84 | +10% déf 100 +20% 100
+90 La Dame du beffroi assassin  déf 87 inv 89 réglé 100 (sans méca 99 ) décalé+2s 97 | r50 déf 0.93 réglé 0.84 | +10% déf 100 +20% 100
+80 Grand Prieur archer    déf 78 inv 97 réglé 100 (sans méca 100 ) décalé+2s 100 | r50 déf 0.96 réglé 0.90 | +10% déf 100 +20% 100
+90 La Dame du beffroi archer    déf 81 inv 65 réglé 96 (sans méca 99 ) décalé+2s 83 | r50 déf 0.93 réglé 0.87 | +10% déf 99 +20% 100
+80 Grand Prieur barde     déf 100 inv 86 réglé 100 (sans méca 100 ) décalé+2s 100 | r50 déf 0.90 réglé 0.79 | +10% déf 100 +20% 100
+90 La Dame du beffroi barde     déf 78 inv 74 réglé 100 (sans méca 100 ) décalé+2s 96 | r50 déf 0.91 réglé 0.78 | +10% déf 100 +20% 100
+90 La Dame du beffroi mage      déf 81 inv 25 réglé 100 (sans méca 99 ) décalé+2s 93 | r50 déf 0.94 réglé 0.78 | +10% déf 98 +20% 100
+80 Grand Prieur mage      déf 97 inv 81 réglé 100 (sans méca 100 ) décalé+2s 100 | r50 déf 0.94 réglé 0.80 | +10% déf 100 +20% 100
+90 La Dame du beffroi paladin   déf 48 inv 11 réglé 99 (sans méca 99 ) décalé+2s 99 | r50 déf 1.00 réglé 0.86 | +10% déf 95 +20% 100
+100 Le Roi sans couronne guerrier  déf 74 inv 56 réglé 99 (sans méca 99 ) décalé+2s 98 | r50 déf 0.97 réglé 0.89 | +10% déf 99 +20% 99
+80 Grand Prieur paladin   déf 4 inv 0 réglé 100 (sans méca 95 ) décalé+2s 15 | r50 déf 1.08 réglé 0.89 | +10% déf 63 +20% 97
+100 Le Roi sans couronne assassin  déf 76 inv 84 réglé 99 (sans méca 100 ) décalé+2s 99 | r50 déf 0.98 réglé 0.89 | +10% déf 98 +20% 100
+100 Le Roi sans couronne archer    déf 62 inv 50 réglé 100 (sans méca 98 ) décalé+2s 97 | r50 déf 0.99 réglé 0.91 | +10% déf 96 +20% 100
+100 Le Roi sans couronne barde     déf 63 inv 30 réglé 100 (sans méca 100 ) décalé+2s 100 | r50 déf 0.95 réglé 0.81 | +10% déf 98 +20% 100
+100 Le Roi sans couronne mage      déf 65 inv 17 réglé 100 (sans méca 99 ) décalé+2s 99 | r50 déf 0.98 réglé 0.92 | +10% déf 97 +20% 100
+100 Le Roi sans couronne paladin   déf 90 inv 79 réglé 100 (sans méca 100 ) décalé+2s 100 | r50 déf 0.95 réglé 0.89 | +10% déf 100 +20% 100

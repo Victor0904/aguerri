@@ -1,0 +1,1 @@
+{"tag":"old","cls":"archer","nb":4,"niv":1,"cfg":[{"id":"tir_brise_glace","mode":"auto","debut":0,"intervalle":0,"cond":null},{"id":"fleche_glacee","mode":"timer","debut":0.5,"intervalle":10.5,"cond":null},{"id":"coup_de_maitre","mode":"timer","debut":0.5,"intervalle":14,"cond":null},{"id":"fleche_enflammee","mode":"auto","debut":0,"intervalle":0,"cond":null}]}

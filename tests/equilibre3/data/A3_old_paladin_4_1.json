@@ -1,0 +1,1 @@
+{"tag":"old","cls":"paladin","nb":4,"niv":1,"cfg":[{"id":"lumiere_purificatrice","mode":"auto","debut":0,"intervalle":0,"cond":{"t":"pv","v":0.5}},{"id":"egide_reflechissante","mode":"timer","debut":0.5,"intervalle":14,"cond":null},{"id":"verdict","mode":"auto","debut":0,"intervalle":0,"cond":null},{"id":"sceau_du_croise","mode":"timer","debut":0,"intervalle":4,"cond":null}]}

@@ -1,0 +1,1 @@
+{"tag":"old","cls":"guerrier","nb":3,"niv":1,"cfg":[{"id":"brise_garde","mode":"timer","debut":0,"intervalle":11,"cond":null},{"id":"frappe_lourde","mode":"auto","cond":{"t":"apres","v":"charge_brutale"}},{"id":"charge_brutale","mode":"auto","debut":0,"intervalle":0,"cond":{"t":"apres","v":"brise_garde"}}]}

@@ -1,0 +1,6 @@
+D guerrier 5 base 62.6 brise_ga 58 | frappe_l 65 | cri_de_g 64 | garde_de 60 | coup_de_ 63 | executio 66 | riposte_ 56 | entaille 64 | ecraseme 67 | charge_b 61 | sacrific 63 | rage_cro 60 411s
+D assassin 5 base 76.9 point_fa 78 | estocade 77 | pas_de_l 69 | rafale_d 51 | poudre_a 77 | danse_de 79 | lame_aig 68 | jarret_t 74 | coupe_go 78 | voile_de 73 | vol_d_en 67 | frenesie 77 417s
+D barde 5 base 87.9 fausse_n 90 | crescend 91 | hymne_de 87 | complain 89 | refrain_ 69 | note_fin 85 | chant_ar 88 | finale_f 86 | ballade_ 91 | fugue 84 | dissonan 87 | harmonie 87 218s
+D archer 5 base 85.1 marque_d 85 | tir_char 84 | volee 83 | fleche_e 71 | oeil_de_ 86 | trait_ex 85 | fleche_g 82 | tir_bris 85 | coup_de_ 77 | tir_de_p 85 | braise_a 82 | fleche_d 59 266s
+D mage 5 base 84.0 trait_de 79 | lance_de 85 | boule_de 81 | barriere 85 | deflagra 85 | foudre 84 | choc_the 71 | blizzard 84 | meteore 78 | siphon_a 55 | mot_de_s 85 | surcharg 83 238s
+D paladin 5 base 75.6 jugement 76 | chatimen 77 | impositi 75 | bouclier 79 | aura_de_ 83 | marteau_ 78 | sceau_du 56 | verdict 72 | lumiere_ 75 | egide_re 84 | priere_i 84 | colere_d 75 397s

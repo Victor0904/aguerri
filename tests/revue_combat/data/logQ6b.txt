@@ -1,0 +1,96 @@
+
+=== 1 guerrier, 4 emplacements, ordre approximatif, étage 25 [niveau ×0.9] | combat vu: défaite 49 s | victoires sur 300 graines neuves : 54 % (autre adversaire 84 %)
+ * [offense] Cale Frappe lourde sur Brise-garde  -> victoires 92 % (+39), dps +33 %, autre adv. 97 %
+     constat: Frappe lourde : 5 lancers à vide sur 5 (aucun Brisé à consommer). 3 Brisé posés ont expiré sans être consommés. Un combo frappe ×3,2 : 256 dégâts à vide contre ≈ 820 avec Brisé.
+     réglage: Passe Frappe lourde en timer : premier lancer à 2,5 s, intervalle 12 s, pour suivre Brise-garde.
+     gain annoncé: Mesuré sur 16 combats simulés : dégâts par seconde +36 %, victoires 6 → 16 sur 16
+ * [bilan] Défaite d'un cheveu
+     constat: Tu es tombé alors qu'il lui restait 12 % de sa vie (737 points) : tu lui as infligé 7 627 dégâts en 49,3 s.
+     réglage: Même avec ces réglages, regarde aussi tes caractéristiques et le niveau de tes compétences.
+ => tout appliqué : 92 % (autre adv. 97 %), trajectoire sur 3 itérations : 54 -> 82 -> 82 -> 82
+
+=== 2 mage par défaut, 5 empl., étage 44 [niveau ×0.92] | combat vu: victoire 21 s | victoires sur 300 graines neuves : 57 % (autre adversaire 86 %)
+ * [bilan] Réglage propre : 4 combos sur 4
+     constat: 4 combos sur 4, aucun lancer à vide, jamais à mana plein.
+     réglage: null
+ => tout appliqué : 57 % (autre adv. 86 %), trajectoire sur 3 itérations : 57 -> 57 -> 57 -> 57
+
+=== 3 archer timers approximatifs, 4 empl., étage 33 [niveau ×0.84] | combat vu: victoire 30 s | victoires sur 300 graines neuves : 52 % (autre adversaire 92 %)
+ * [bilan] Réglage propre
+     constat: 1 combo sur 2, aucun lancer à vide, 1 combo esquivé, jamais à mana plein.
+     réglage: null
+ => tout appliqué : 52 % (autre adv. 92 %), trajectoire sur 3 itérations : 52 -> 52 -> 52 -> 52
+
+=== 4 barde par défaut, 5 empl., étage 58 [niveau ×0.9] | combat vu: victoire 16 s | victoires sur 300 graines neuves : 61 % (autre adversaire 90 %)
+ * [offense] Cale Hymne de vaillance sur tes combos  -> victoires 61 % (+0), dps +1 %, autre adv. 90 %
+     constat: Ton bonus Hymne de vaillance ne couvrait que 1 de tes 2 combos (actif 7 s sur 16,1 s, 43 % du combat).
+     réglage: Passe Hymne de vaillance en timer : premier lancer à 0,5 s (0,5 s avant ton premier combo, à 0:01), intervalle 30 s. Il durera 7 s : un combo sur 2 sera couvert.
+     gain annoncé: Mesuré sur 16 combats simulés : dégâts par seconde +8 %, victoires 8 → 9 sur 16
+ => tout appliqué : 61 % (autre adv. 90 %), trajectoire sur 3 itérations : 61 -> 69 -> 69 -> 69
+
+=== 5 assassin par défaut, 3 empl., étage 18 [niveau ×0.94] | combat vu: victoire 33 s | victoires sur 300 graines neuves : 63 % (autre adversaire 75 %)
+ * [bilan] Pas de meilleur réglage trouvé
+     constat: 1 combo sur 4, 3 lancers à vide, jamais à mana plein. Les changements testés (timers, retraits, remplacements) n'ont pas fait mieux que ton réglage actuel sur des combats simulés contre le même adversaire.
+     réglage: null
+ => tout appliqué : 63 % (autre adv. 75 %), trajectoire sur 3 itérations : 63 -> 63 -> 63 -> 63
+
+=== 6 paladin par défaut, 5 empl., boss 60 (coup chargé) [niveau ×0.97] | combat vu: défaite 45 s | victoires sur 300 graines neuves : 59 % (autre adversaire 100 %)
+ * [bilan] Défaite d'un cheveu
+     constat: Tu es tombé alors qu'il lui restait 6 % de sa vie (1 647 points) : tu lui as infligé 34 495 dégâts en 44,9 s.
+     réglage: Le réglage ne cache pas de gros défaut : monte tes caractéristiques ou le niveau de tes compétences, puis reviens.
+ => tout appliqué : 59 % (autre adv. 100 %), trajectoire sur 3 itérations : 59 -> 59 -> 59 -> 59
+
+=== 7 mage par défaut, boss 40 (silence) [niveau ×0.97] | combat vu: défaite 29 s | victoires sur 300 graines neuves : 51 % (autre adversaire 74 %)
+ * [offense] Cale Lance de glace sur Trait de givre  -> victoires 71 % (+20), dps +15 %, autre adv. 71 %
+     constat: Lance de glace : 3 lancers à vide sur 4 (aucun Gelé à consommer). 1 Gelé posé par Trait de givre a expiré sans être consommé. Un combo frappe ×3,4 : 616 dégâts à vide contre ≈ 2 094 avec Gelé.
+     réglage: Passe Trait de givre en timer : premier lancer à 4 s, intervalle 11 s ; passe Lance de glace en timer : premier lancer à 5 s, intervalle 11 s. Les lancers tombent après chaque silence de 3,5 s. Le cycle de 11 s coûte 36 mana pour 73 régénérés.
+     gain annoncé: Mesuré sur 16 combats simulés : dégâts par seconde +10 %, victoires 9 → 11 sur 16
+ * [bilan] Défaite d'un cheveu
+     constat: Tu es tombé alors qu'il lui restait 4 % de sa vie (611 points) : tu lui as infligé 16 735 dégâts en 28,8 s.
+     réglage: Même avec ces réglages, regarde aussi tes caractéristiques et le niveau de tes compétences.
+ => tout appliqué : 71 % (autre adv. 71 %), trajectoire sur 3 itérations : 51 -> 71 -> 71 -> 75
+
+=== 8 guerrier par défaut, boss 20 (bouclier périodique) [niveau ×0.94] | combat vu: défaite 44 s | victoires sur 300 graines neuves : 47 % (autre adversaire 81 %)
+ * [offense] Cale Frappe lourde sur Brise-garde  -> victoires 66 % (+20), dps +12 %, autre adv. 96 %
+     constat: Frappe lourde : 3 lancers à vide sur 5 (aucun Brisé à consommer). 2 Brisé posés ont expiré sans être consommés. Un combo frappe ×3,2 : 152 dégâts à vide contre ≈ 486 avec Brisé.
+     réglage: Passe Frappe lourde en timer : premier lancer à 1,5 s, intervalle 11 s, pour suivre Brise-garde.
+     gain annoncé: Mesuré sur 16 combats simulés : dégâts par seconde +20 %, victoires 6 → 12 sur 16
+ * [bilan] Défaite d'un cheveu
+     constat: Tu es tombé alors qu'il lui restait 12 % de sa vie (626 points) : tu lui as infligé 5 210 dégâts en 43,8 s.
+     réglage: Même avec ces réglages, regarde aussi tes caractéristiques et le niveau de tes compétences.
+ => tout appliqué : 66 % (autre adv. 96 %), trajectoire sur 3 itérations : 47 -> 66 -> 66 -> 66
+
+=== 9 archer par défaut, duel contre mage réglé par défaut, T=300 [niveau ×1] | combat vu: défaite 31 s | victoires sur 300 graines neuves : 54 % (autre adversaire 43 %)
+ * [offense] Cale Tir chargé sur Marque du chasseur  -> victoires 82 % (+28), dps +18 %, autre adv. 71 %
+     constat: Tir chargé : 3 lancers à vide sur 4 (aucun Marqué à consommer). 2 Marqué posés ont expiré sans être consommés. Un combo frappe ×3,0 : 272 dégâts à vide contre ≈ 817 avec Marqué.
+     réglage: Passe Tir chargé en timer : premier lancer à 1 s, intervalle 10,5 s, pour suivre Marque du chasseur.
+     gain annoncé: Mesuré sur 16 combats simulés : dégâts par seconde +21 %, victoires 7 → 14 sur 16
+ * [bilan] Défaite d'un cheveu
+     constat: Tu es tombé alors qu'il lui restait 7 % de sa vie (599 points) : tu lui as infligé 9 277 dégâts en 31,1 s.
+     réglage: Même avec ces réglages, regarde aussi tes caractéristiques et le niveau de tes compétences.
+ => tout appliqué : 82 % (autre adv. 71 %), trajectoire sur 3 itérations : 54 -> 82 -> 82 -> 82
+
+=== 10 barde par défaut, boss 80 (soin canalisé) [niveau ×0.92] | combat vu: victoire 55 s | victoires sur 300 graines neuves : 63 % (autre adversaire 99 %)
+ * [offense] Cale Crescendo sur Fausse note  -> victoires 99 % (+36), dps +7 %, autre adv. 99 %
+     constat: Crescendo : 3 lancers à vide sur 6 (aucun Brisé à consommer). 3 Brisé posés ont expiré sans être consommés. Un combo frappe ×3,2 : 1 241 dégâts à vide contre ≈ 3 971 avec Brisé. Ton bonus Hymne de vaillance ne couvrait que 1 de tes 2 combos.
+     réglage: Passe Fausse note en timer : premier lancer à 0,5 s, intervalle 12 s ; passe Hymne de vaillance en timer : premier lancer à 1 s, intervalle 24 s ; passe Crescendo en timer : premier lancer à 1,5 s, intervalle 12 s. Le cycle de 12 s coûte 58 mana pour 79 régénérés.
+     gain annoncé: Mesuré sur 16 combats simulés : dégâts par seconde +15 %, victoires 8 → 16 sur 16
+ * [offense] Consomme ce que Refrain moqueur pose  -> victoires 77 % (+14), dps +24 %, autre adv. 99 %
+     constat: Refrain moqueur a posé Marqué 6 fois et 5 ont expiré sans être consommés : aucune de tes compétences ne le consomme.
+     réglage: Équipe Note finale (consomme Marqué, coup ×3,2) à la place de Complainte, en priorité 2, juste derrière Refrain moqueur.
+     gain annoncé: Mesuré sur 16 combats simulés : dégâts par seconde +26 %, victoires 8 → 11 sur 16
+ => tout appliqué : 100 % (autre adv. 100 %), trajectoire sur 3 itérations : 63 -> 100 -> 100 -> 100
+
+=== 11 paladin timers mauvais (30 s), 4 empl., étage 36 [niveau ×0.97] | combat vu: victoire 58 s | victoires sur 300 graines neuves : 59 % (autre adversaire 69 %)
+ * [bilan] Réglage propre
+     constat: 1 combo sur 2, aucun lancer à vide, 1 combo esquivé, jamais à mana plein.
+     réglage: null
+ => tout appliqué : 59 % (autre adv. 69 %), trajectoire sur 3 itérations : 59 -> 59 -> 59 -> 59
+
+=== 12 assassin ordre inversé, 5 empl., étage 52 [niveau ×0.92] | combat vu: victoire 34 s | victoires sur 300 graines neuves : 54 % (autre adversaire 100 %)
+ * [bilan] Réglage propre
+     constat: 0 combo sur 2, 2 lancers à vide, jamais à mana plein.
+     réglage: null
+ => tout appliqué : 54 % (autre adv. 100 %), trajectoire sur 3 itérations : 54 -> 74 -> 74 -> 74
+
+RESUME : 7 conseils appliqués isolément : meilleurs (>+3 pts) 6, neutres 1, moins bons (<-3 pts) 0 ; gain moyen par conseil 22.2 pts ; gain moyen en appliquant tout 11.9 pts

@@ -1,0 +1,1 @@
+{"cfg":[{"id":"tir_brise_glace","mode":"auto","debut":0,"intervalle":0,"cond":{"t":"apres","v":"fleche_glacee"}},{"id":"fleche_glacee","mode":"auto","debut":0,"intervalle":0,"cond":null},{"id":"fleche_enflammee","mode":"timer","debut":2,"intervalle":12.5,"cond":null}]}

@@ -1,0 +1,19 @@
+fin1 assassin 3 1 6927 ms
+fin1 guerrier 3 1 8280 ms
+fin1 archer 3 1 4195 ms
+fin1 barde 3 1 6397 ms
+fin1 mage 3 1 6133 ms
+fin1 paladin 3 1 6619 ms
+fin1 guerrier 4 1 9404 ms
+fin1 assassin 4 1 7397 ms
+fin1 archer 4 1 6848 ms
+fin1 barde 4 1 6109 ms
+fin1 mage 4 1 6803 ms
+fin1 paladin 4 1 12307 ms
+fin1 guerrier 5 1 13442 ms
+fin1 assassin 5 1 9531 ms
+fin1 archer 5 1 7203 ms
+fin1 barde 5 1 8719 ms
+fin1 mage 5 1 8948 ms
+fin1 paladin 5 1 15414 ms
+FINI

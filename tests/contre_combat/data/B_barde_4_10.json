@@ -1,0 +1,1 @@
+{"cfg":[{"id":"note_finale","mode":"auto","debut":0,"intervalle":0,"cond":null},{"id":"chant_ardent","mode":"auto","debut":0,"intervalle":0,"cond":{"t":"apres","v":"note_finale"}},{"id":"fugue","mode":"auto","debut":0,"intervalle":0,"cond":{"t":"pv","v":0.5}},{"id":"refrain_moqueur","mode":"auto","debut":0,"intervalle":0,"cond":null}]}

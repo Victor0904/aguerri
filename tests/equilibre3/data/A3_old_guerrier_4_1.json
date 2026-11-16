@@ -1,0 +1,1 @@
+{"tag":"old","cls":"guerrier","nb":4,"niv":1,"cfg":[{"id":"brise_garde","mode":"timer","debut":0,"intervalle":5.5,"cond":null},{"id":"frappe_lourde","mode":"auto","cond":{"t":"apres","v":"charge_brutale"}},{"id":"charge_brutale","mode":"auto","debut":0,"intervalle":0,"cond":null},{"id":"sacrifice_de_sang","mode":"auto","cond":{"t":"advpv","v":0.35}}]}

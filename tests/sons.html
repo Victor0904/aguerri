@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><script src="../src/base.js"></script><script>
+window.mesurer = async function () {
+  const noms = ['clic','ok','parfait','rate','niveau','fin','coup','or','page','epee','magie','soin','bouclier','tambour','victoire','defaite','porte'], out = {};
+  for (const n of noms.concat(['bip440tri','bip84sine','accord'])) {
+    const c = new OfflineAudioContext(1, 44100 * 2, 44100); AG.son.ctx = c; AG.son._sortie = null; AG.son._bruit = null;
+    if (n === 'bip440tri') AG.son.bip(440, 0.12, 'triangle', 0.22); else if (n === 'bip84sine') AG.son.bip(84, 0.09, 'sine', 0.24);
+    else if (n === 'accord') { ['coup','parfait','niveau','or'].forEach(x => AG.son.jouer(x)); } else AG.son.jouer(n);
+    const b = await c.startRendering(), d = b.getChannelData(0); let pic = 0, e = 0, fin = 0, nan = 0;
+    for (let i = 0; i < d.length; i++) { const a = Math.abs(d[i]); if (a !== a) nan++; if (a > pic) pic = a; e += a * a; if (a > 0.003) fin = i; }
+    out[n] = { pic: +pic.toFixed(3), rms: +Math.sqrt(e / d.length).toFixed(4), duree: +(fin / 44100).toFixed(2), nan };
+  }
+  return out;
+};
+</script>

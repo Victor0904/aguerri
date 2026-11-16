@@ -1,0 +1,375 @@
+[
+ {
+  "id": "o_1wedn48",
+  "nom": "Baguette brute",
+  "slot": "arme",
+  "qualite": 0,
+  "rang": 0,
+  "niv": 0,
+  "bonus": {
+   "intelligence": 1
+  },
+  "effets": [],
+  "prix": 65
+ },
+ {
+  "id": "o_1kc9q8q",
+  "nom": "Casque de la tortue",
+  "slot": "casque",
+  "qualite": 1,
+  "rang": 1,
+  "niv": 0,
+  "bonus": {
+   "force": 1,
+   "endurance": 1
+  },
+  "effets": [],
+  "prix": 820
+ },
+ {
+  "id": "o_j8qcyb",
+  "nom": "Brigandine du hérisson",
+  "slot": "armure",
+  "qualite": 2,
+  "rang": 2,
+  "niv": 0,
+  "bonus": {
+   "reflexes": 4,
+   "precision": 3
+  },
+  "effets": [
+   {
+    "id": "epines",
+    "val": 0.04
+   }
+  ],
+  "prix": 3450
+ },
+ {
+  "id": "o_lrt27h",
+  "nom": "Gants magistraux du roi foudroyé",
+  "slot": "gants",
+  "qualite": 3,
+  "rang": 3,
+  "niv": 3,
+  "bonus": {
+   "reflexes": 5,
+   "memoire": 3,
+   "force": 2
+  },
+  "effets": [
+   {
+    "id": "degats_gele",
+    "val": 0.1
+   }
+  ],
+  "prix": 9650
+ },
+ {
+  "id": "o_14czl2y",
+  "nom": "Brodequins immortels de la clepsydre",
+  "slot": "bottes",
+  "qualite": 4,
+  "rang": 4,
+  "niv": 0,
+  "bonus": {
+   "reflexes": 10,
+   "endurance": 7,
+   "memoire": 5
+  },
+  "effets": [
+   {
+    "id": "recharge_moins",
+    "val": 0.07
+   },
+   {
+    "id": "hate",
+    "val": 0.04
+   }
+  ],
+  "prix": 31800
+ },
+ {
+  "id": "o_1o85xtx",
+  "nom": "Bague du fossé",
+  "slot": "anneau",
+  "qualite": 0,
+  "rang": 5,
+  "niv": 0,
+  "bonus": {
+   "intelligence": 11
+  },
+  "effets": [],
+  "prix": 395
+ },
+ {
+  "id": "o_1gf7j05",
+  "nom": "Charme des corbeaux",
+  "slot": "amulette",
+  "qualite": 1,
+  "rang": 2,
+  "niv": 0,
+  "bonus": {
+   "force": 2,
+   "intelligence": 2
+  },
+  "effets": [],
+  "prix": 1280
+ },
+ {
+  "id": "o_b8whox",
+  "nom": "Bâton oublié du pèlerin",
+  "slot": "arme",
+  "qualite": 2,
+  "rang": 4,
+  "niv": 1,
+  "bonus": {
+   "intelligence": 10,
+   "precision": 8
+  },
+  "effets": [
+   {
+    "id": "hate",
+    "val": 0.05
+   }
+  ],
+  "prix": 5900
+ },
+ {
+  "id": "o_fteeys",
+  "nom": "Couronne du limier",
+  "slot": "casque",
+  "qualite": 3,
+  "rang": 8,
+  "niv": 0,
+  "bonus": {
+   "memoire": 27,
+   "intelligence": 19,
+   "precision": 14
+  },
+  "effets": [
+   {
+    "id": "degats_marque",
+    "val": 0.14
+   }
+  ],
+  "prix": 23800
+ },
+ {
+  "id": "o_vnlpsn",
+  "nom": "Harnois inaltérable de l'églantier",
+  "slot": "armure",
+  "qualite": 4,
+  "rang": 3,
+  "niv": 0,
+  "bonus": {
+   "endurance": 7,
+   "reflexes": 6,
+   "force": 4
+  },
+  "effets": [
+   {
+    "id": "bouclier_initial",
+    "val": 0.06
+   },
+   {
+    "id": "epines",
+    "val": 0.045
+   }
+  ],
+  "prix": 28000
+ },
+ {
+  "id": "o_1r7xgbe",
+  "nom": "Gants de chanvre",
+  "slot": "gants",
+  "qualite": 0,
+  "rang": 1,
+  "niv": 0,
+  "bonus": {
+   "reflexes": 1
+  },
+  "effets": [],
+  "prix": 120
+ },
+ {
+  "id": "o_110xvi9",
+  "nom": "Sandales du roc fendu",
+  "slot": "bottes",
+  "qualite": 1,
+  "rang": 0,
+  "niv": 5,
+  "bonus": {
+   "reflexes": 1,
+   "force": 1
+  },
+  "effets": [],
+  "prix": 385
+ },
+ {
+  "id": "o_xhv1sw",
+  "nom": "Sceau ensorcelé du matin gris",
+  "slot": "anneau",
+  "qualite": 2,
+  "rang": 6,
+  "niv": 0,
+  "bonus": {
+   "force": 18,
+   "intelligence": 10
+  },
+  "effets": [
+   {
+    "id": "esquive_plus",
+    "val": 0.03
+   }
+  ],
+  "prix": 7400
+ },
+ {
+  "id": "o_8fyodv",
+  "nom": "Pendeloque de la garde d'honneur",
+  "slot": "amulette",
+  "qualite": 3,
+  "rang": 4,
+  "niv": 0,
+  "bonus": {
+   "memoire": 7,
+   "intelligence": 6,
+   "precision": 5
+  },
+  "effets": [
+   {
+    "id": "recharge_moins",
+    "val": 0.07
+   }
+  ],
+  "prix": 13000
+ },
+ {
+  "id": "o_1y8uu3g",
+  "nom": "Épieu suprême de l'embuscade",
+  "slot": "arme",
+  "qualite": 4,
+  "rang": 3,
+  "niv": 0,
+  "bonus": {
+   "precision": 9,
+   "intelligence": 5,
+   "memoire": 4
+  },
+  "effets": [
+   {
+    "id": "ouverture",
+    "val": 2.3
+   },
+   {
+    "id": "critique_plus",
+    "val": 0.035
+   }
+  ],
+  "prix": 28900
+ },
+ {
+  "id": "o_wz4p5j",
+  "nom": "Camail de bronze",
+  "slot": "casque",
+  "qualite": 0,
+  "rang": 2,
+  "niv": 3,
+  "bonus": {
+   "endurance": 3
+  },
+  "effets": [],
+  "prix": 200
+ },
+ {
+  "id": "o_11il70d",
+  "nom": "Plastron des sept collines",
+  "slot": "armure",
+  "qualite": 1,
+  "rang": 4,
+  "niv": 0,
+  "bonus": {
+   "endurance": 8,
+   "force": 5
+  },
+  "effets": [],
+  "prix": 2350
+ },
+ {
+  "id": "o_t3jnr1",
+  "nom": "Brassards de la goule",
+  "slot": "gants",
+  "qualite": 2,
+  "rang": 1,
+  "niv": 0,
+  "bonus": {
+   "precision": 2,
+   "reflexes": 1
+  },
+  "effets": [
+   {
+    "id": "vol_vie",
+    "val": 0.035
+   }
+  ],
+  "prix": 1930
+ },
+ {
+  "id": "o_1q4fgbe",
+  "nom": "Grèves magistrales du bras fort",
+  "slot": "bottes",
+  "qualite": 3,
+  "rang": 0,
+  "niv": 0,
+  "bonus": {
+   "force": 1,
+   "endurance": 1,
+   "reflexes": 1
+  },
+  "effets": [
+   {
+    "id": "recharge_moins",
+    "val": 0.06
+   }
+  ],
+  "prix": 2200
+ },
+ {
+  "id": "o_b0nmi6",
+  "nom": "Jonc du dernier soleil",
+  "slot": "anneau",
+  "qualite": 4,
+  "rang": 5,
+  "niv": 1,
+  "bonus": {
+   "memoire": 14,
+   "precision": 9,
+   "reflexes": 7
+  },
+  "effets": [
+   {
+    "id": "degats_gele",
+    "val": 0.12
+   },
+   {
+    "id": "vol_vie",
+    "val": 0.045
+   }
+  ],
+  "prix": 37900
+ },
+ {
+  "id": "o_1f5kn7p",
+  "nom": "Scapulaire délavé",
+  "slot": "amulette",
+  "qualite": 0,
+  "rang": 7,
+  "niv": 0,
+  "bonus": {
+   "intelligence": 17
+  },
+  "effets": [],
+  "prix": 520
+ }
+]

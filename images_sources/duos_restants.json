@@ -1,0 +1,158 @@
+[
+[
+"braconnier",
+"un braconnier, elfe : homme sec au visage fermé, cheveux bruns noués, cape de chasse vert sombre rapiécée, tunique de cuir, collets et lapin pendus à la ceinture, arc court dans la main gauche, carquois dans le dos.",
+"tonnelier",
+"un tonnelier furieux, nain : trapu, barbe rousse en bataille, visage rouge de colère, tablier de cuir, manches retroussées, cercle de tonneau passé à l'épaule, lourde doloire de tonnelier dans la main droite."
+],
+[
+"menestrel",
+"un ménestrel égaré, humain : jeune homme aux cheveux blonds bouclés, air perdu, pourpoint bleu et jaune défraîchi, chapeau à plume cassée, luth tenu contre lui, baluchon sur l'épaule.",
+"pyromane",
+"une apprentie pyromane, elfe : adolescente mince aux cheveux roux courts roussis, joues tachées de suie, robe d'apprentie orange aux manches brûlées, gants de cuir, petite flamme vive dans la paume droite, grimoire sous le bras gauche, sourire espiègle."
+],
+[
+"guerisseuse",
+"une guérisseuse des bas-fonds, humaine : femme d'âge mûr au regard dur, cheveux gris sous un fichu, robe brune usée, tablier taché, sacoche d'herbes et de bandages, petite masse de fer à la ceinture, lanterne allumée dans la main gauche.",
+"sergent",
+"un sergent d'armes, nain : trapu, barbe noire tressée, casque de fer à crête, cotte de mailles et tabard bleu sombre, brassard de sergent, hache d'armes tenue à deux mains, air autoritaire."
+],
+[
+"guetteuse",
+"une guetteuse elfe : femme élancée, longue natte châtain, capuche grise, armure de cuir légère, longue-vue de laiton à la ceinture, arc long dans la main gauche, une flèche dans la droite, regard perçant.",
+"tambour",
+"un tambour de guerre, orc : massif, peau verte, torse nu peint de marques rouges, grand tambour de peau sanglé devant lui, deux lourdes mailloches dans les mains, colliers d'os, hurlant."
+],
+[
+"magesiege",
+"un mage de siège, elfe : homme grand et froid, cheveux argentés courts, robe de guerre gris fer renforcée de plaques, gantelet gauche, long bâton de fer terminé par une sphère de feu orange, parchemins de calcul à la ceinture.",
+"capitaine",
+"un capitaine déchu, revenant : officier décharné au visage gris, yeux verts luisants, armure de capitaine rouillée, cape bleue en lambeaux, tricorne abîmé, sabre ébréché dans la main droite."
+],
+[
+"archerremparts",
+"un archer des remparts, elfe : soldat mince, casque léger, gambison bleu sombre et brassard de cuir, carquois plein à la hanche, arc long tenu vertical dans la main gauche, regard calme.",
+"gardebraise",
+"un garde de braise, humain : soldat lourd en armure de plates noircie aux joints rougeoyants, heaume fermé à fente lumineuse orange, tabard rouge sombre, grand bouclier rectangulaire au bras gauche, épée courte dans la main droite."
+],
+[
+"fondeuse",
+"une fondeuse, minotaure femelle : puissante, pelage fauve, cornes courtes, tablier de cuir épais et épaulière de fer, gants de fonderie, longue louche de fonderie contenant du métal en fusion orange tenue à deux mains.",
+"chanteurenclume",
+"un chanteur de l'enclume, nain : barbe blonde tressée, torse large, tablier de forgeron brodé de runes, petit marteau dans la main droite et diapason de fer lumineux dans la gauche, bouche ouverte en plein chant."
+],
+[
+"cendreuse",
+"une cendreuse, revenante : femme frêle à la peau grise, longs cheveux blancs poudrés de cendre, robe grise en lambeaux, voile de fumée autour des mains, urne de cendres tenue dans la main gauche, yeux orange luisants.",
+"maitrearmurier",
+"un maître-armurier, minotaure : colossal, pelage noir, cornes ferrées, tablier de cuir bardé d'outils, épaulière d'acier, énorme marteau de forge sur l'épaule droite, épée inachevée rougie tenue dans la main gauche."
+],
+[
+"gardiensceaux",
+"un gardien des sceaux, humain : chevalier en armure de plates sombre gravée de runes violettes, heaume fermé, tabard violet, grand bouclier orné d'un sceau de cire rouge, masse d'armes dans la main droite.",
+"conteuse",
+"une conteuse, humaine : femme souriante aux longs cheveux noirs bouclés, robe ample bordeaux et châle brodé d'étoiles, grand livre de contes ouvert dans la main gauche, petite lyre à la ceinture, main droite levée d'où s'échappent des lueurs dorées."
+],
+[
+"chasseurgrimoires",
+"un chasseur de grimoires, elfe : homme agile aux cheveux noirs, manteau de voyage brun à nombreuses poches, livres attachés par des sangles dans le dos, arbalète légère dans la main droite, monocle.",
+"bibliothecaire",
+"un bibliothécaire muet, nain : trapu, crâne chauve, longue barbe grise, bouche cousue d'un fil, robe d'archiviste brune, énorme livre relié de fer tenu à deux mains comme une arme, clés au cou."
+],
+[
+"jardinier",
+"un jardinier taciturne, orc : grand, peau verte, chapeau de paille, tablier de toile terreux, manches retroussées, lourde bêche tenue comme une arme dans la main droite, sécateur à la ceinture.",
+"chasseresse",
+"une chasseresse des serres, elfe : femme athlétique aux cheveux verts tressés, armure de cuir vert et de feuilles, gant de fauconnier, arc recourbé orné de fleurs dans la main gauche, carquois de flèches à plumes rouges."
+],
+[
+"herboriste",
+"une herboriste, naine : petite et ronde, cheveux bruns en chignons, lunettes, robe verte et tablier à poches pleines de plantes, mortier dans la main gauche, serpe d'or dans la droite, hotte d'herbes dans le dos.",
+"faucheur",
+"un faucheur, minotaure : immense, pelage brun sombre, capuche de toile noire, torse nu sanglé de cuir, grande faux de paysan tenue à deux mains, regard vide."
+],
+[
+"danseuse",
+"une danseuse des lianes, elfe : femme souple aux cheveux roses, tenue légère de soie verte et de lianes fleuries, bracelets de cheville, deux dagues courbes tenues près du corps, posture gracieuse.",
+"chantrefloraisons",
+"un chantre des floraisons, humain : homme barbu au visage doux, couronne de fleurs, longue robe blanche et verte brodée de vigne, harpe portative dans la main gauche, pétales lumineux autour de la main droite."
+],
+[
+"sentinellefontaines",
+"une sentinelle des fontaines, humain : chevalier en armure de plates bleu azur aux reflets d'eau, heaume à cimier en forme de vague, cape bleu clair, bouclier rond orné d'une fontaine, lance courte dans la main droite.",
+"tourmenteur",
+"un tourmenteur, minotaure : énorme, pelage gris sombre, cagoule de cuir noir laissant passer les cornes, tablier de cuir, chaînes à crochets enroulées autour du bras, lourd fer rouge dans la main droite."
+],
+[
+"lanceusecouteaux",
+"une lanceuse de couteaux, elfe : femme fine aux cheveux noirs courts, justaucorps de cuir rouge sombre, bandoulière garnie de couteaux de lancer, un couteau entre les doigts de chaque main, sourire moqueur.",
+"porteclefs",
+"un porte-clefs, nain : petit et voûté, barbe grise clairsemée, bonnet de laine, veste rapiécée, énorme anneau de dizaines de clefs porté en bandoulière, sifflet de fer aux lèvres, lanterne dans la main gauche."
+],
+[
+"penitente",
+"une pénitente, revenante : femme maigre à la peau grise, tête rasée, yeux bleus luisants, robe de bure blanche tachée, cordes nouées aux poignets, grand cierge allumé dans la main gauche, petit bouclier de bois dans la droite.",
+"arbaletrierelite",
+"un arbalétrier d'élite, nain : trapu, barbe brune taillée court, casque à visière, brigandine verte cloutée, pavois dans le dos, lourde arbalète à cranequin tenue à deux mains, air méthodique."
+],
+[
+"duelliste",
+"une duelliste, elfe : femme élégante aux longs cheveux blonds attachés, chemise blanche à jabot, gilet noir brodé d'argent, cuissardes, cape courte sur une épaule, fine rapière dans la main droite et main-gauche dans l'autre.",
+"heraut",
+"un héraut, humain : homme droit et fier, tabard armorié rouge et or, chapeau à large plume, longue trompette ornée d'une bannière dans la main droite, parchemin roulé dans la gauche."
+],
+[
+"championne",
+"une championne, minotaure femelle : immense et musclée, pelage roux, cornes dorées, armure de gladiatrice en bronze, ceinture de championne, cape rouge, grande épée à deux mains posée sur l'épaule.",
+"armuriermaudit",
+"un armurier maudit, revenant : silhouette décharnée dans une armure composite faite de pièces dépareillées, visage gris, yeux violets luisants, marteau spectral violet dans la main droite, casque fendu sous le bras gauche."
+],
+[
+"ecuyere",
+"une écuyère prodige, humaine : jeune femme déterminée aux cheveux châtains courts, armure de plates légère trop grande pour elle, tabard blanc et bleu, bouclier écu au bras gauche, épée longue dans la main droite.",
+"novice",
+"une novice, humaine : jeune femme au visage doux, voile blanc, robe de novice blanche et grise, cordelière, livre de prières dans la main gauche, petite masse de cérémonie dans la droite, halo discret de lumière dorée."
+],
+[
+"chantre",
+"un chantre, elfe : homme grand et mince aux longs cheveux blancs, chasuble dorée et blanche, étole brodée, grand livre de chants ouvert devant lui, encens fumant, bouche ouverte en plein chant, notes lumineuses dorées.",
+"gardienreliquaire",
+"un gardien du reliquaire, humain : chevalier massif en armure de plates dorée ternie, heaume fermé surmonté d'une croix solaire, cape blanche, grand bouclier doré, épée bâtarde dans la main droite."
+],
+[
+"soeurlames",
+"une sœur des lames, orque : athlétique, peau verte, voile noir de religieuse laissant voir de petites défenses, tunique blanche et noire fendue sur des jambières de cuir, deux longues lames fines tenues croisées près du corps.",
+"prophetesse",
+"une prophétesse, revenante : femme spectrale à la peau bleu pâle, longs cheveux blancs flottants, bandeau doré sur le front, longue robe noire constellée d'étoiles, crâne de cristal lumineux tenu dans la main gauche, main droite levée."
+],
+[
+"sonneur",
+"un sonneur, orc : colosse à la peau verte, torse nu sous des bretelles de cuir, bras énormes, grosse corde de cloche enroulée sur l'épaule, lourd battant de cloche en bronze tenu comme une massue dans la main droite.",
+"veilleuse",
+"une veilleuse, elfe : femme calme aux cheveux noirs sous une capuche bleu nuit, manteau long étoilé, lanterne à flamme bleue accrochée à la ceinture, arc long noir dans la main gauche, une flèche lumineuse dans la droite."
+],
+[
+"carillonneuse",
+"une carillonneuse, humaine : femme vive aux cheveux roux en chignon, robe de laiton et de cuir ornée de clochettes, ceinture de petites cloches, deux maillets de carillon dans les mains, sourire malicieux.",
+"fauconniere",
+"une fauconnière, elfe : femme élancée aux cheveux bruns tressés, tunique de cuir fauve, épais gant de fauconnier au bras gauche sur lequel est posé un faucon, arc court dans la main droite, plumes dans les cheveux."
+],
+[
+"courtisane",
+"une courtisane masquée, humaine : femme élégante en robe de bal noire et pourpre, loup de velours doré sur les yeux, longs gants, éventail fermé dans la main gauche, stylet fin dissimulé dans la droite, sourire énigmatique.",
+"championroi",
+"un champion du roi, minotaure : gigantesque, pelage blanc, cornes dorées, armure de plates royale pourpre et or, cape d'hermine, immense hache à double tranchant tenue tête au sol devant lui."
+],
+[
+"chevaliereblanche",
+"une chevalière blanche, humaine : femme noble aux longs cheveux blond platine, armure de plates blanche immaculée aux filets d'or, cape blanche, écu blanc orné d'un soleil, épée longue lumineuse dans la main droite.",
+"bouffon",
+"un bouffon, nain : petit et rond, sourire trop large, costume de bouffon rouge et jaune à losanges, bonnet à grelots, marotte à tête grimaçante dans la main gauche, petite cornemuse sous le bras droit."
+],
+[
+"regente",
+"une régente, elfe : femme grande et sévère aux cheveux noirs relevés, diadème d'argent, robe de cour bleu nuit à haut col brodée d'argent, long manteau, sceptre d'argent à gemme bleue dans la main droite, main gauche entourée de givre.",
+"chevaliergivre",
+"un chevalier de givre, humain : chevalier massif en armure de plates bleu glacier couverte de givre et de stalactites, heaume fermé à fente lumineuse bleue, cape blanche gelée, grand bouclier de glace, épée longue de glace dans la main droite."
+]
+]

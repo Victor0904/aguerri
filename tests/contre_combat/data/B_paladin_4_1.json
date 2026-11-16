@@ -1,0 +1,1 @@
+{"cfg":[{"id":"egide_reflechissante","mode":"timer","debut":1,"intervalle":8,"cond":null},{"id":"sceau_du_croise","mode":"timer","debut":0,"intervalle":2,"cond":null},{"id":"verdict","mode":"timer","debut":5,"intervalle":2,"cond":null},{"id":"jugement","mode":"timer","debut":0.5,"intervalle":12.5,"cond":null}]}

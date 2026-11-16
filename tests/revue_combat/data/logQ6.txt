@@ -1,0 +1,92 @@
+
+=== 1 guerrier, 4 emplacements, ordre approximatif, étage 25 | combat vu: victoire 42 s | victoires sur 300 graines neuves : 88 % (autre adversaire 89 %)
+ * [offense] Cale Frappe lourde sur Brise-garde  -> victoires 100 % (+12), dps +50 %, autre adv. 100 %
+     constat: Frappe lourde : 5 lancers à vide sur 5 (aucun Brisé à consommer). 4 Brisé posés ont expiré sans être consommés. Un combo frappe ×3,2 : 303 dégâts à vide contre ≈ 969 avec Brisé.
+     réglage: Passe Brise-garde en timer : premier lancer à 0,5 s, intervalle 12 s ; passe Frappe lourde en timer : premier lancer à 1,5 s, intervalle 12 s. Le cycle de 12 s coûte 30 mana pour 48 régénérés.
+     gain annoncé: Mesuré sur 16 combats simulés : dégâts par seconde +46 %, victoires 14 → 16 sur 16
+ * [mana] Ton mana te limite  -> victoires 97 % (+10), dps +3 %, autre adv. 98 %
+     constat: 3 lancers ont attendu du mana, 11,5 s d'attente cumulée (surtout Garde de fer) ; tu as dépensé 210 mana pour 210 disponibles.
+     réglage: Retire Cri de guerre (14 mana pour un effet estimé à 11,5 dégâts équivalents par point de mana, contre 45,3 pour ta meilleure) : ton mana ira aux compétences qui rapportent le plus.
+     gain annoncé: Mesuré sur 16 combats simulés : dégâts par seconde +5 %, victoires 14 → 16 sur 16
+ => tout appliqué : 99 % (autre adv. 99 %), trajectoire sur 3 itérations : 88 -> 100 -> 100 -> 100
+
+=== 2 mage par défaut, 5 empl., étage 44 | combat vu: victoire 16 s | victoires sur 300 graines neuves : 89 % (autre adversaire 99 %)
+ * [bilan] Réglage propre : 3 combos sur 3
+     constat: 3 combos sur 3, aucun lancer à vide, jamais à mana plein.
+     réglage: null
+ => tout appliqué : 89 % (autre adv. 99 %), trajectoire sur 3 itérations : 89 -> 89 -> 89 -> 89
+
+=== 3 archer timers approximatifs, 4 empl., étage 33 | combat vu: victoire 16 s | victoires sur 300 graines neuves : 98 % (autre adversaire 100 %)
+ * [bilan] Réglage propre : 1 combo sur 1
+     constat: 1 combo sur 1, aucun lancer à vide, jamais à mana plein.
+     réglage: null
+ => tout appliqué : 98 % (autre adv. 100 %), trajectoire sur 3 itérations : 98 -> 98 -> 98 -> 98
+
+=== 4 barde par défaut, 5 empl., étage 58 | combat vu: victoire 17 s | victoires sur 300 graines neuves : 93 % (autre adversaire 99 %)
+ * [offense] Cale Crescendo sur Fausse note  -> victoires 97 % (+4), dps +19 %, autre adv. 100 %
+     constat: Crescendo : 2 lancers à vide sur 3 (aucun Brisé à consommer). 1 Brisé posé par Fausse note a expiré sans être consommé. Un combo frappe ×3,2 : 1 103 dégâts à vide contre ≈ 3 528 avec Brisé.
+     réglage: Passe Crescendo en timer : premier lancer à 1,5 s, intervalle 10,5 s, pour suivre Fausse note.
+     gain annoncé: Mesuré sur 16 combats simulés : dégâts par seconde +28 %, victoires 15 → 16 sur 16
+ => tout appliqué : 97 % (autre adv. 100 %), trajectoire sur 3 itérations : 93 -> 98 -> 98 -> 98
+
+=== 5 assassin par défaut, 3 empl., étage 18 | combat vu: victoire 30 s | victoires sur 300 graines neuves : 91 % (autre adversaire 95 %)
+ * [offense] Cale Estocade sur Point faible  -> victoires 96 % (+5), dps +5 %, autre adv. 96 %
+     constat: Estocade : 3 lancers à vide sur 4 (aucun Marqué à consommer). 1 Marqué posé par Point faible a expiré sans être consommé. Un combo frappe ×3,2 : 124 dégâts à vide contre ≈ 398 avec Marqué.
+     réglage: Passe Point faible en timer : premier lancer à 3,5 s, intervalle 12 s ; passe Estocade en timer : premier lancer à 4,5 s, intervalle 12 s. Les lancers tombent après chaque silence de 3 s. Le cycle de 12 s coûte 28 mana pour 48 régénérés.
+     gain annoncé: Mesuré sur 16 combats simulés : dégâts par seconde −2 %, victoires 16 → 16 sur 16
+ => tout appliqué : 96 % (autre adv. 96 %), trajectoire sur 3 itérations : 91 -> 97 -> 97 -> 97
+
+=== 6 paladin par défaut, 5 empl., boss 60 (coup chargé) | combat vu: victoire 56 s | victoires sur 300 graines neuves : 87 % (autre adversaire 100 %)
+ * [bilan] Pas de meilleur réglage trouvé
+     constat: 1 combo sur 4, 2 lancers à vide, 1 combo esquivé, jamais à mana plein. Les changements testés (timers, retraits, remplacements) n'ont pas fait mieux que ton réglage actuel sur des combats simulés contre le même adversaire.
+     réglage: null
+ => tout appliqué : 87 % (autre adv. 100 %), trajectoire sur 3 itérations : 87 -> 87 -> 96 -> 96
+
+=== 7 mage par défaut, boss 40 (silence) | combat vu: victoire 26 s | victoires sur 300 graines neuves : 72 % (autre adversaire 90 %)
+ * [offense] Cale Lance de glace sur Trait de givre  -> victoires 88 % (+17), dps +16 %, autre adv. 88 %
+     constat: Lance de glace : 3 lancers à vide sur 4 (aucun Gelé à consommer). 2 Gelé posés ont expiré sans être consommés. Un combo frappe ×3,4 : 625 dégâts à vide contre ≈ 2 124 avec Gelé.
+     réglage: Passe Trait de givre en timer : premier lancer à 4 s, intervalle 11 s ; passe Lance de glace en timer : premier lancer à 5 s, intervalle 11 s. Les lancers tombent après chaque silence de 3,5 s. Le cycle de 11 s coûte 36 mana pour 74 régénérés.
+     gain annoncé: Mesuré sur 16 combats simulés : dégâts par seconde +6 %, victoires 13 → 14 sur 16
+ => tout appliqué : 88 % (autre adv. 88 %), trajectoire sur 3 itérations : 72 -> 88 -> 88 -> 88
+
+=== 8 guerrier par défaut, boss 20 (bouclier périodique) | combat vu: victoire 44 s | victoires sur 300 graines neuves : 88 % (autre adversaire 99 %)
+ * [offense] Cale Frappe lourde sur Brise-garde  -> victoires 94 % (+6), dps +10 %, autre adv. 100 %
+     constat: Frappe lourde : 3 lancers à vide sur 5 (aucun Brisé à consommer). 2 Brisé posés ont expiré sans être consommés. Un combo frappe ×3,2 : 180 dégâts à vide contre ≈ 577 avec Brisé.
+     réglage: Passe Frappe lourde en timer : premier lancer à 1,5 s, intervalle 11 s, pour suivre Brise-garde.
+     gain annoncé: Mesuré sur 16 combats simulés : dégâts par seconde +17 %, victoires 15 → 15 sur 16
+ => tout appliqué : 94 % (autre adv. 100 %), trajectoire sur 3 itérations : 88 -> 94 -> 94 -> 94
+
+=== 9 archer par défaut, duel contre mage réglé par défaut, T=300 | combat vu: défaite 31 s | victoires sur 300 graines neuves : 54 % (autre adversaire 43 %)
+ * [offense] Cale Tir chargé sur Marque du chasseur  -> victoires 82 % (+28), dps +18 %, autre adv. 71 %
+     constat: Tir chargé : 3 lancers à vide sur 4 (aucun Marqué à consommer). 2 Marqué posés ont expiré sans être consommés. Un combo frappe ×3,0 : 272 dégâts à vide contre ≈ 817 avec Marqué.
+     réglage: Passe Tir chargé en timer : premier lancer à 1 s, intervalle 10,5 s, pour suivre Marque du chasseur.
+     gain annoncé: Mesuré sur 16 combats simulés : dégâts par seconde +21 %, victoires 7 → 14 sur 16
+ * [bilan] Défaite d'un cheveu
+     constat: Tu es tombé alors qu'il lui restait 7 % de sa vie (599 points) : tu lui as infligé 9 277 dégâts en 31,1 s.
+     réglage: Même avec ces réglages, regarde aussi tes caractéristiques et le niveau de tes compétences.
+ => tout appliqué : 82 % (autre adv. 71 %), trajectoire sur 3 itérations : 54 -> 82 -> 82 -> 82
+
+=== 10 barde par défaut, boss 80 (soin canalisé) | combat vu: victoire 38 s | victoires sur 300 graines neuves : 100 % (autre adversaire 100 %)
+ * [offense] Consomme ce que Refrain moqueur pose  -> victoires 98 % (-2), dps +46 %, autre adv. 100 %
+     constat: Refrain moqueur a posé Marqué 4 fois et 4 ont expiré sans être consommés : aucune de tes compétences ne le consomme.
+     réglage: Équipe Note finale (consomme Marqué, coup ×3,2) à la place de Complainte, en priorité 2, juste derrière Refrain moqueur.
+     gain annoncé: Mesuré sur 16 combats simulés : dégâts par seconde +32 %, victoires 16 → 16 sur 16
+ * [offense] Cale Crescendo sur Fausse note  -> victoires 100 % (+0), dps +10 %, autre adv. 100 %
+     constat: Crescendo : 3 lancers à vide sur 5 (aucun Brisé à consommer). 2 Brisé posés ont expiré sans être consommés. Un combo frappe ×3,2 : 3 788 dégâts à vide contre ≈ 12 122 avec Brisé. Ton bonus Hymne de vaillance ne couvrait que 1 de tes 2 combos.
+     réglage: Passe Fausse note en timer : premier lancer à 0,5 s, intervalle 12 s ; passe Hymne de vaillance en timer : premier lancer à 1 s, intervalle 24 s ; passe Crescendo en timer : premier lancer à 1,5 s, intervalle 12 s. Le cycle de 12 s coûte 58 mana pour 81 régénérés.
+     gain annoncé: Mesuré sur 16 combats simulés : dégâts par seconde +18 %, victoires 16 → 16 sur 16
+ => tout appliqué : 100 % (autre adv. 100 %), trajectoire sur 3 itérations : 100 -> 100 -> 100 -> 100
+
+=== 11 paladin timers mauvais (30 s), 4 empl., étage 36 | combat vu: victoire 55 s | victoires sur 300 graines neuves : 85 % (autre adversaire 87 %)
+ * [bilan] Réglage propre
+     constat: 1 combo sur 2, aucun lancer à vide, 1 combo esquivé, jamais à mana plein.
+     réglage: null
+ => tout appliqué : 85 % (autre adv. 87 %), trajectoire sur 3 itérations : 85 -> 85 -> 85 -> 81
+
+=== 12 assassin ordre inversé, 5 empl., étage 52 | combat vu: victoire 24 s | victoires sur 300 graines neuves : 85 % (autre adversaire 100 %)
+ * [bilan] Réglage propre
+     constat: 0 combo sur 1, 1 lancer à vide, jamais à mana plein.
+     réglage: null
+ => tout appliqué : 85 % (autre adv. 100 %), trajectoire sur 3 itérations : 85 -> 85 -> 85 -> 94
+
+RESUME : 9 conseils appliqués isolément : meilleurs (>+3 pts) 7, neutres 2, moins bons (<-3 pts) 0 ; gain moyen par conseil 8.9 pts ; gain moyen en appliquant tout 5.9 pts

@@ -1,0 +1,13 @@
+tout actif                                   inversion moyenne 39.4 | paires <10 % / 10–30 % / >30 % : 0 3 12 | durée moy 41.8 écart-type durée 5.4
+sans « forme du jour »                       inversion moyenne 38.0 | paires <10 % / 10–30 % / >30 % : 0 4 11 | durée moy 42.0 écart-type durée 5.3
+sans variation ±25 %                         inversion moyenne 38.2 | paires <10 % / 10–30 % / >30 % : 0 4 11 | durée moy 41.9 écart-type durée 5.3
+sans critiques                               inversion moyenne 16.2 | paires <10 % / 10–30 % / >30 % : 8 3 4 | durée moy 51.0 écart-type durée 5.2
+sans esquives                                inversion moyenne 22.5 | paires <10 % / 10–30 % / >30 % : 4 6 5 | durée moy 36.1 écart-type durée 4.0
+sans critiques ni esquives                   inversion moyenne 4.8 | paires <10 % / 10–30 % / >30 % : 14 0 1 | durée moy 43.3 écart-type durée 2.8
+sans forme, variation, critiques, esquives   inversion moyenne 1.0 | paires <10 % / 10–30 % / >30 % : 15 0 0 | durée moy 43.5 écart-type durée 1.7
+serré guerrier / mage (défaut) victoire A 44.0 | durée {"min":23.1,"p10":35.8,"med":39.7,"p90":45.5,"max":46.3} | vie restante du vainqueur min/méd/max 0.01 0.12 0.45
+penché mage / paladin (défaut) victoire A 82.0 | durée {"min":39.7,"p10":47,"med":57.3,"p90":66.5,"max":68.6} | vie restante du vainqueur min/méd/max 0.01 0.17 0.54
+réglé mage / guerrier victoire A 26.0 | durée {"min":18,"p10":19.6,"med":29.8,"p90":38.7,"max":43.6} | vie restante du vainqueur min/méd/max 0.00 0.18 0.67
+réglé archer / paladin victoire A 32.0 | durée {"min":14.5,"p10":21.6,"med":26.9,"p90":36.5,"max":40.8} | vie restante du vainqueur min/méd/max 0.02 0.31 0.65
+courbe défaut/défaut (toutes paires, 20 graines) ×0.9 3  ×0.95 21  ×1 56  ×1.03 76  ×1.05 85  ×1.08 91  ×1.1 97  ×1.15 99  ×1.2 100  ×1.3 100  ×1.5 100
+courbe réglé/réglé ×0.9 15  ×0.95 31  ×1 53  ×1.03 64  ×1.05 73  ×1.08 81  ×1.1 85  ×1.15 93  ×1.2 97  ×1.3 100  ×1.5 100

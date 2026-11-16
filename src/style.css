@@ -1,0 +1,241 @@
+/* Aguerri — charte « Enluminure et feu de torche » */
+:root{
+  --nuit:#17121C; --nuit2:#120E16; --encre:#2B1D14; --encre2:#5A4028;
+  --ivoire:#F6E8C8; --ivoire2:#E3D0A6;
+  --or:#FFD469; --or2:#D9A236; --or3:#A9700F; --or4:#3D2404;
+  --rouge:#B5301F; --rouge2:#8E2418; --vert:#34A866; --bleu:#1F3F8F; --violet:#7B4BB7; --orange:#F08A3C;
+  --f-titre:'Grenze Gotisch',Georgia,serif; --f-texte:'Alegreya Sans',system-ui,sans-serif;
+  --c-force:#B5301F; --c-precision:#2E9A5C; --c-intelligence:#1F3F8F; --c-reflexes:#F0B43C; --c-endurance:#D0453A; --c-memoire:#7B4BB7;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0B090E;color:var(--ivoire);font-family:var(--f-texte);font-size:16px;line-height:1.3;overscroll-behavior:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-user-select:none;user-select:none}
+button:disabled{cursor:default;filter:grayscale(.7) brightness(.7)}
+img{-webkit-user-drag:none;user-select:none}
+a{color:var(--rouge2)}
+#app{position:relative;margin:0 auto;width:100%;max-width:430px;height:100%;min-height:400px;overflow:hidden;background:var(--nuit) url(img/x_pierre.jpg) top center/100% auto;display:flex;flex-direction:column;box-shadow:0 0 60px rgba(0,0,0,.8)}
+.ecran{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ecran::-webkit-scrollbar{display:none}
+.marge{padding:0 16px}
+/* matières */
+.parch{background:url(img/x_parchemin.jpg) center/cover padding-box,linear-gradient(160deg,#FFE9A6,#B87A1A 35%,#FFE08A 55%,#7A4A0C) border-box;border:3px solid transparent;border-radius:10px;box-shadow:inset 0 0 20px rgba(120,66,16,.4),0 6px 14px rgba(0,0,0,.55);color:var(--encre)}
+.bois{background:url(img/x_bois.jpg) center/cover padding-box,linear-gradient(180deg,#B58648,#2A180D) border-box;border:2px solid transparent;border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,220,160,.22),inset 0 0 16px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.5);color:var(--ivoire)}
+.or{background:linear-gradient(180deg,#FFF0B8 0%,#F6C650 34%,#DE9C2C 62%,#A9700F 100%);border:1px solid #5A3606;border-radius:10px;box-shadow:inset 0 1px 0 #FFF8DC,inset 0 -3px 0 rgba(120,72,8,.6),0 4px 0 #3D2404,0 9px 16px rgba(0,0,0,.55);color:#3A2108;text-shadow:0 1px 0 rgba(255,246,208,.75);font-weight:800}
+.fer{background:linear-gradient(180deg,#7A6E80 0%,#4C4352 45%,#2E2733 100%);border:1px solid #120E16;border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -3px 0 rgba(0,0,0,.35),0 4px 0 #120E16,0 9px 16px rgba(0,0,0,.5);color:var(--ivoire);text-shadow:0 1px 0 rgba(0,0,0,.6);font-weight:700}
+.or:active:not(:disabled),.fer:active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 #120E16}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:6px 14px;font-size:18px;text-align:center;line-height:1.1}
+.btn.petit{min-height:44px;font-size:16px;padding:4px 12px}
+.btn.large{width:100%}
+.titre{font-family:var(--f-titre);font-weight:800;color:var(--or);text-shadow:0 2px 0 var(--or4),0 0 22px rgba(255,190,70,.45);margin:0;line-height:1.05}
+.t1{font-size:30px}.t2{font-size:24px}.t3{font-size:20px}
+.gotique{font-family:var(--f-titre);font-weight:800;line-height:1.05}
+.doux{color:var(--ivoire2)}.parch .doux{color:var(--encre2)}
+.jauge{height:14px;border-radius:7px;background:#6F6286;box-shadow:inset 0 2px 4px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.16);overflow:hidden}
+.jauge>i{display:block;height:100%;border-radius:7px;transition:width .35s;border-right:2px solid rgba(255,248,220,.85)}
+.jauge.verte>i{background:linear-gradient(180deg,#A8F7C8,#34A866 55%,#1C6A3E);box-shadow:0 0 10px rgba(95,220,140,.8)}
+.jauge.doree>i{background:linear-gradient(180deg,#FFF0B8,#F0B43C 55%,#B37A12);box-shadow:0 0 10px rgba(255,200,80,.8)}
+.jauge.rouge>i{background:linear-gradient(180deg,#FFB0A0,#D0453A 55%,#8E1F16);box-shadow:0 0 10px rgba(240,100,80,.8)}
+.jauge.bleue>i{background:linear-gradient(180deg,#B8D8FF,#4F86F0 55%,#1C3A8A);box-shadow:0 0 10px rgba(100,150,255,.8)}
+.ligne{display:flex;align-items:center;gap:10px}.col{display:flex;flex-direction:column;gap:8px}.entre{justify-content:space-between}.grandir{flex:1 1 auto;min-width:0}
+.grille2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grille3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.grille4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vide{background:none;border:none;padding:0}
+.tete{display:block;flex-shrink:0;border-radius:50%;border:3px solid var(--or3);box-shadow:0 3px 8px rgba(0,0,0,.55);object-fit:cover;background:#2E2733}
+.pastille-or{display:flex;align-items:center;gap:6px;background:rgba(18,12,20,.8);border:1px solid var(--or2);border-radius:20px;padding:3px 12px 3px 4px;font-weight:800;font-size:17px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.etiquette{display:inline-flex;align-items:center;border-radius:6px;padding:1px 7px;font-size:12.5px;font-weight:800;white-space:nowrap}
+/* barre de navigation */
+.nav{flex:0 0 auto;background:url(img/x_bois.jpg) center/cover;border-top:2px solid var(--or2);box-shadow:0 -8px 18px rgba(0,0,0,.65),inset 0 2px 0 rgba(255,230,170,.25);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px 2px calc(8px + env(safe-area-inset-bottom,0px));font-size:12.5px;font-weight:700;letter-spacing:-.01em;z-index:5}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;color:var(--ivoire2);background:none;border:none;padding:0}
+.nav button[aria-current=page]{color:var(--or);text-shadow:0 0 10px rgba(255,190,70,.9)}
+.nav button[aria-current=page] svg{filter:drop-shadow(0 0 5px rgba(255,190,70,.9))}
+/* en-tête d'écran */
+.entete{display:flex;align-items:center;gap:12px;padding:18px 16px 0;flex-shrink:0}
+.retour{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;padding:0}
+/* onglets */
+.onglets{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px}
+.onglets button{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:0;padding:0 4px;line-height:1.1;border-radius:8px;font-size:15px;font-weight:700;color:var(--ivoire);background:none;border:none}
+.onglets button[aria-pressed=true]{background:linear-gradient(180deg,#FFF0B8 0%,#F6C650 34%,#DE9C2C 62%,#A9700F 100%);color:#3A2108;font-weight:800;box-shadow:inset 0 1px 0 #FFF8DC,0 2px 0 #3D2404}
+/* modale et toast */
+.voile{position:absolute;inset:0;background:rgba(8,5,10,.72);z-index:40;display:flex;align-items:center;justify-content:center;padding:18px;animation:ag-fondu .18s}
+.modale{width:100%;max-height:92%;overflow:hidden;padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.modale>*{flex-shrink:0}
+.modale>.modale-corps{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.toasts{position:absolute;left:0;right:0;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.toast{background:rgba(18,12,20,.96);border:1px solid var(--or2);border-radius:18px;padding:9px 18px;font-weight:700;font-size:15px;box-shadow:0 6px 16px rgba(0,0,0,.6);animation:ag-toast 2.5s forwards;max-width:92%;pointer-events:auto;text-align:center}
+@keyframes ag-fondu{from{opacity:0}to{opacity:1}}
+@keyframes ag-toast{0%{opacity:0;transform:translateY(10px)}8%,84%{opacity:1;transform:none}100%{opacity:0;transform:translateY(6px)}}
+.choisi{border-color:var(--or)!important;box-shadow:0 0 0 1px var(--or),0 0 16px rgba(255,190,70,.75),inset 0 0 16px rgba(0,0,0,.55)!important}
+/* qualités d'objet */
+
+/* --- mini-jeux : cadre commun (HUD) --- */
+.jeu{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.jeu-hud{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px 8px}
+.jeu-niv{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:58px;padding:3px 8px 4px;line-height:1}
+.jeu-niv small{font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.jeu-niv b{font-family:var(--f-titre);font-size:28px;font-weight:800}
+.jeu-centre{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
+.jeu-centre .l1{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700}
+.jeu-vies{display:flex;gap:3px;font-size:16px;color:#E8533F;text-shadow:0 0 6px rgba(240,90,60,.7)}
+.jeu-vies .perdue{color:#3a2f3f;text-shadow:none}
+.jeu-zone{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.jeu-msg{position:absolute;left:0;right:0;top:34%;text-align:center;font-family:var(--f-titre);font-weight:800;font-size:40px;color:var(--or);text-shadow:0 3px 0 var(--or4),0 0 26px rgba(255,190,70,.8);pointer-events:none;opacity:0;z-index:20}
+.jeu-msg.vu{animation:ag-msg .9s}
+.jeu-msg.mauvais{color:#FF8A70;text-shadow:0 3px 0 #4a0f08,0 0 26px rgba(240,80,60,.8)}
+@keyframes ag-msg{0%{opacity:0;transform:scale(.6)}18%{opacity:1;transform:scale(1.08)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05)}}
+.jeu-decompte{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--f-titre);font-weight:800;font-size:120px;color:var(--or);text-shadow:0 5px 0 var(--or4),0 0 40px rgba(255,190,70,.8);z-index:25;pointer-events:none}
+/* mots de jeu touchables et bulle de définition (glossaire.js) */
+.terme{position:relative;border-bottom:2px dotted currentColor;cursor:help}
+.terme::after{content:'';position:absolute;left:-3px;right:-3px;top:-9px;bottom:-9px}
+.bulle{position:absolute;z-index:70;display:flex;flex-direction:column;gap:4px;padding:10px 14px 4px;background:url(img/x_bois.jpg) center/cover;border:2px solid var(--or2);border-radius:10px;color:var(--ivoire);font-size:15px;line-height:1.3;box-shadow:0 0 0 1px var(--or4),0 10px 24px rgba(0,0,0,.7);animation:ag-fondu .15s}
+/* guidage du débutant : élément mis en avant, bandeau de consigne */
+.mise-en-avant{outline:3px solid var(--or);outline-offset:3px;animation:ag-pulse 1.5s ease-in-out infinite}
+@keyframes ag-pulse{0%,100%{outline-color:rgba(255,212,105,.35);outline-offset:2px}50%{outline-color:#FFD469;outline-offset:5px}}
+.guide{margin:12px 16px 0;padding:10px 12px 8px;display:flex;flex-direction:column;gap:6px;border-color:var(--or2)}
+.guide .g-haut{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:800;color:var(--or)}
+.guide .g-points{display:flex;gap:4px}.guide .g-points i{width:14px;height:6px;border-radius:3px;background:rgba(246,232,200,.3)}.guide .g-points i.fait{background:var(--or)}
+.guide .g-texte{font-size:16.5px;font-weight:600;line-height:1.25}
+.guide .g-bas{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.guide .g-masquer{white-space:nowrap;min-height:44px;padding:0 4px;color:var(--ivoire2);font-size:14px;text-decoration:underline;background:none;border:none}
+.aide-hud{position:absolute;left:14px;right:56px;top:70px;z-index:28;padding:8px 12px;border-radius:10px;background:rgba(18,12,20,.92);border:1px solid var(--or2);font-size:14px;pointer-events:none;animation:ag-aide 7s forwards}
+@keyframes ag-aide{0%{opacity:0}6%,85%{opacity:1}100%{opacity:0}}
+/* progression visible */
+.jauge.fine{height:8px;border-radius:4px}.jauge.fine>i{border-radius:4px}
+.gain-vol{position:absolute;right:10px;top:34px;font-family:var(--f-titre);font-weight:800;font-size:28px;color:#1C6A3E;text-shadow:0 1px 0 #FFF3D0,0 0 10px rgba(255,243,208,.9);pointer-events:none;animation:ag-gain 2.2s ease-out forwards}
+@keyframes ag-gain{0%{opacity:0;transform:translateY(14px) scale(.7)}18%{opacity:1;transform:translateY(0) scale(1.15)}70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-22px)}}
+@media (prefers-reduced-motion:reduce){.mise-en-avant{animation:none}.gain-vol{animation:none;opacity:1}.aide-hud{animation:none}}
+.btn.h44{min-height:44px}
+/* boutons d'une fenêtre : toujours atteignables, même quand le texte dépasse (petits écrans) */
+.modale .actions{position:sticky;bottom:-16px;margin:0 -16px -16px;padding:12px 16px 16px;z-index:2}
+.parch.modale .actions{background:linear-gradient(rgba(231,208,164,0),#E7D0A4 22%)}
+.bois.modale .actions{background:linear-gradient(rgba(58,36,20,0),#3A2414 22%)}
+/* jauges sur parchemin : piste gravée plutôt que noir pur */
+.parch .jauge{background:#4A3322;box-shadow:inset 0 2px 4px rgba(0,0,0,.75),0 0 0 1px rgba(90,54,6,.75),0 1px 0 rgba(255,246,208,.6)}
+
+/* ===================== finition : jetons et composants communs ===================== */
+:root{
+  /* qualités d'objet : Commun, Rare, Épique, Légendaire, Mythique.
+     --ql : nom lisible sur parchemin (>= 5:1 sur le coin le plus sombre du fond) ; --qd : nom lisible sur bois ou pierre (>= 7:1) ;
+     --qb : couleur vive pour liseré, icône et lueur (jamais pour du texte). Le Mythique est rose grenat, jamais rouge : le rouge est réservé aux erreurs. */
+  --ql0:#4E4944; --ql1:#18459D; --ql2:#6622AA; --ql3:#7A4200; --ql4:#960F6C;
+  --qd0:#DDD6CB; --qd1:#92B8FF; --qd2:#D4AEFF; --qd3:#FFBE55; --qd4:#FF8FCB;
+  --qb0:#B9B2A6; --qb1:#4F86F0; --qb2:#B06CF0; --qb3:#F0A030; --qb4:#E9559E;
+  --erreur-clair:#8E2418; --erreur-sombre:#FF9E8A;
+}
+.q0{--q:var(--qb0);--qc:var(--ql0);--qs:var(--qd0)}
+.q1{--q:var(--qb1);--qc:var(--ql1);--qs:var(--qd1)}
+.q2{--q:var(--qb2);--qc:var(--ql2);--qs:var(--qd2)}
+.q3{--q:var(--qb3);--qc:var(--ql3);--qs:var(--qd3)}
+.q4{--q:var(--qb4);--qc:var(--ql4);--qs:var(--qd4)}
+.nq{color:var(--qs,var(--qd0))}
+.bois .nq,.nuit .nq{color:var(--qs,var(--qd0))}
+.parch .nq{color:var(--qc,var(--ql0))}
+.parch .nq.sur-sombre,.bois .nq.sur-sombre{color:var(--qs,var(--qd0))}
+.nq.sur-clair{color:var(--qc,var(--ql0))}
+/* texte d'erreur et raisons de blocage : toujours visibles, rouge brique sur clair, saumon sur sombre */
+.raison{display:block;margin:0;color:var(--erreur-clair);font-weight:800;font-size:14px;line-height:1.25}
+.bois .raison,.fer .raison,.voile .bois .raison,.nuit .raison,.raison.sur-sombre{color:var(--erreur-sombre)}
+.bouton-raison{display:flex;flex-direction:column;gap:6px}
+.bouton-raison>.btn{width:100%}
+/* bouton destructif : fer rougi */
+.fer.danger,.btn.danger{background:linear-gradient(180deg,#B8544A 0%,#8E2418 48%,#5E140C 100%);border-color:#2E0A06;color:#FFF3E8}
+/* pastille de nombre (notification, compteur) */
+.pastille-n{min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--rouge);border:2px solid var(--or);color:#fff;font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex-shrink:0}
+.pastille-n.coin{position:absolute;top:-8px;right:-4px}
+/* prix : pièce + montant ; l'or (couleur) ne sert qu'aux titres, au choix en cours et à l'action principale */
+.prix{display:inline-flex;align-items:center;gap:4px;font-weight:800;white-space:nowrap}
+.prix.manque{color:var(--erreur-clair)}
+.bois .prix.manque{color:var(--erreur-sombre)}
+/* état vide : une phrase et le bouton qui permet d'avancer */
+.etat-vide{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:20px 18px}
+.etat-vide p{margin:0;font-size:15px;line-height:1.3}
+.etat-vide .btn{width:100%;max-width:320px}
+/* titre de section dans une carte */
+.t-carte{font-family:var(--f-titre);font-weight:800;font-size:22px;line-height:1.05;margin:0}
+.bois .t-carte{color:var(--or)}
+/* section repliable (ui.section) */
+.sec{padding:0;overflow:hidden}
+.sec-h{margin:0;font-size:inherit}
+.sec-tete{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 14px;text-align:left;background:none;border:0;color:inherit}
+.sec-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sec-titre{font-family:var(--f-titre);font-weight:800;font-size:22px;line-height:1.05}
+.bois .sec-titre{color:var(--or)}
+.sec-resume{display:block;font-size:14px;font-weight:600;line-height:1.25;color:var(--encre2)}
+.bois .sec-resume{color:var(--ivoire2)}
+.sec-chev{flex-shrink:0;transition:transform .18s}
+.sec-tete[aria-expanded=true] .sec-chev{transform:rotate(90deg)}
+.sec-corps{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.sec-corps[hidden]{display:none}
+.sec-droite{flex-shrink:0;font-weight:800}
+/* rangée défilante horizontalement : fondu de bord (ui.defile ajuste --mg et --md) et barre fine visible */
+.defile{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--or2) transparent;--mg:0px;--md:30px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--mg),#000 calc(100% - var(--md)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--mg),#000 calc(100% - var(--md)),transparent)}
+.defile::-webkit-scrollbar{height:4px}.defile::-webkit-scrollbar-thumb{background:var(--or2);border-radius:2px}
+.defile>*{flex-shrink:0}
+/* en-tête : le titre se réduit avant de se faire écraser par la bourse */
+.entete .titre.t1{font-size:clamp(23px,6.6vw,30px);overflow-wrap:break-word;hyphens:none;min-width:0}
+.entete>.grandir{min-width:0}
+@media (max-width:400px){.pastille-or{font-size:15px;padding:2px 9px 2px 3px;gap:4px}.pastille-or img{width:24px;height:24px}}
+/* toast : cible de 44 px au moins */
+.toast{min-height:44px;display:flex;align-items:center;justify-content:center}
+/* focus clavier visible : anneau doré sur fond sombre, rouge brique sur parchemin */
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.parch :focus-visible,.parch:focus-visible{outline-color:var(--rouge2)}
+.parch .fer:focus-visible,.parch .or:focus-visible{outline-color:var(--rouge2)}
+.terme:focus-visible{outline-offset:1px;border-radius:3px}
+input:focus-visible,select:focus-visible{outline-offset:0}
+/* cibles : plancher de 44 px sur tout ce qui se touche (hors zone de jeu) */
+:where(#app) :where(button,summary,select,input:not([type=checkbox]):not([type=radio]),[role=button]){min-height:44px}
+.jeu-zone button{min-height:0}
+/* arrivée d'un écran : fondu léger (navigation seulement) */
+.ecran.entree{animation:ag-entree .22s ease-out}
+@keyframes ag-entree{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* mouvement réduit : plus d'animation d'ornement (les retours de jeu et de combat gardent leurs règles propres) */
+@media (prefers-reduced-motion:reduce){
+  .ecran.entree,.voile,.toast,.bulle,.ob-feuille,.ev-feuille,.ob-forge.flash,.cp-carte.flash,.cb-fin,.sec-chev,.mise-en-avant,.jauge>i{animation:none!important;transition:none!important}
+  .toast{opacity:1}
+}
+.onglets.defile{display:grid;grid-auto-flow:column}
+/* bouton « ? » : ouvre une explication */
+.aide-rond{width:44px;height:44px;border-radius:50%;padding:0;font-family:var(--f-titre);font-weight:800;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+/* valeur d'une caractéristique sur une carte */
+.stat-val{font-size:clamp(26px,8vw,34px);line-height:1;white-space:nowrap}
+.nav button span{max-width:100%;white-space:nowrap}
+/* bouton à icône et étiquette visible, posé sur une image (réglages dans la chambre) */
+.pastille-bouton{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:22px;background:rgba(18,12,20,.82);border:1px solid var(--or2);color:var(--ivoire);font-size:15px;font-weight:700;white-space:nowrap}
+/* petits écrans : libellés plus serrés pour éviter les coupures et les boutons sur deux lignes */
+@media (max-width:400px){
+  .nav button span{letter-spacing:-.075em}
+  .ev-tabs{padding:3px;gap:2px}.ev-tabs button[aria-pressed=true]{font-weight:700}.ev-tabs button{padding:0}
+  .onglets button{font-size:14px;padding:0 2px}
+  .btn{font-size:16.5px;padding:6px 8px}
+  .ob-filtre svg{display:none}
+  .btn.petit{white-space:nowrap}
+}
+:where(.ecran)>*{flex-shrink:0}
+/* rangées d'onglets : un mot n'est jamais rogné, la rangée défile (avec fondu) quand le texte est zoomé */
+.ob-onglets5,.ev-tabs{grid-auto-columns:minmax(max-content,1fr);overflow-x:auto;overflow-y:hidden}
+.ob-onglets5 button,.ev-tabs button{padding-inline:6px}
+/* identité : matière sur les éléments qui faisaient « prototype » (revue §4) */
+.nav svg,.tuile svg{stroke-width:2.6;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+.jauge{border:1px solid rgba(255,220,160,.3)}
+.jauge>i{position:relative}
+.jauge>i::after{content:"";position:absolute;left:0;right:0;top:0;height:45%;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0))}
+.onglets button:not([aria-pressed=true]){background:rgba(0,0,0,.22);box-shadow:inset 0 1px 0 rgba(255,230,170,.2),inset 0 -2px 0 rgba(0,0,0,.4)}
+.ob-tuile.vide{border-style:solid!important;background:rgba(43,29,20,.16)!important;box-shadow:inset 0 3px 6px rgba(43,29,20,.45),inset 0 -1px 0 rgba(255,240,200,.5)!important}
+.sec-corps>.cp-carte{margin:0}
+
+/* ===================== seconde passe d'interface ===================== */
+/* pied de fenêtre : sous le corps défilant, jamais par-dessus ; le corps garde de la place pour ne rien cacher */
+.modale>.actions.pied{position:static;margin:0;padding:10px 0 0;background:none!important;border-top:1px solid rgba(90,54,6,.4)}
+.bois.modale>.actions.pied{border-top-color:rgba(255,220,160,.25)}
+.modale .modale-corps>.actions{position:static;margin:0;padding:6px 0 0;background:none}
+/* dépliant discret (ui.plus) */
+.pl-bouton{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:44px;padding:0 4px;background:none;border:none;color:var(--encre);font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.bois .pl-bouton,.cb-fin .pl-bouton,.voile .bois .pl-bouton{color:var(--or)}
+.pl-bouton[aria-expanded=true] .sec-chev{transform:rotate(90deg)}
+.pl-corps[hidden]{display:none}
+/* tour : barre d'action toujours visible, collée en bas de l'écran */
+.tr-action{margin-top:auto;position:sticky;bottom:0;z-index:4;display:flex;flex-direction:column;gap:4px;padding:8px 16px 10px;background:linear-gradient(rgba(23,18,28,0),rgba(23,18,28,.94) 24%)}
+.tr-action .ligne{gap:10px}
+/* mots touchables : plus de repères */
+.terme{border-bottom-width:2px}

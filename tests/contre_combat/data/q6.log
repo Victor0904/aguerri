@@ -1,0 +1,126 @@
+guerrier 10 défaut 96 inversé 97 +10% 100 réglé 100 décalé 99
+guerrier 20 défaut 99 inversé 96 +10% 100 réglé 100 décalé 100
+guerrier 30 défaut 100 inversé 100 +10% 100 réglé 100 décalé 100
+guerrier 40 défaut 98 inversé 95 +10% 100 réglé 99 décalé 100
+guerrier 50 défaut 87 inversé 76 +10% 100 réglé 100 décalé 97
+guerrier 60 défaut 98 inversé 97 +10% 100 réglé 100 décalé 98
+guerrier 70 défaut 99 inversé 99 +10% 100 réglé 100 décalé 100
+guerrier 80 défaut 56 inversé 4 +10% 100 réglé 100 décalé 100
+guerrier 90 défaut 97 inversé 86 +10% 100 réglé 100 décalé 99
+guerrier 100 défaut 100 inversé 98 +10% 100 réglé 100 décalé 100
+assassin 10 défaut 91 inversé 91 +10% 99 réglé 97 décalé 98
+assassin 20 défaut 96 inversé 97 +10% 100 réglé 100 décalé 99
+assassin 30 défaut 100 inversé 100 +10% 100 réglé 100 décalé 100
+assassin 40 défaut 96 inversé 95 +10% 100 réglé 99 décalé 94
+assassin 50 défaut 82 inversé 77 +10% 99 réglé 99 décalé 97
+assassin 60 défaut 97 inversé 99 +10% 100 réglé 100 décalé 100
+assassin 70 défaut 96 inversé 99 +10% 100 réglé 100 décalé 100
+assassin 80 défaut 91 inversé 97 +10% 100 réglé 100 décalé 100
+assassin 90 défaut 99 inversé 100 +10% 100 réglé 99 décalé 100
+assassin 100 défaut 97 inversé 98 +10% 100 réglé 100 décalé 100
+archer 10 défaut 96 inversé 95 +10% 100 réglé 99 décalé 100
+archer 20 défaut 98 inversé 99 +10% 100 réglé 100 décalé 100
+archer 30 défaut 100 inversé 100 +10% 100 réglé 100 décalé 100
+archer 40 défaut 93 inversé 89 +10% 99 réglé 96 décalé 96
+archer 50 défaut 92 inversé 82 +10% 100 réglé 100 décalé 94
+archer 60 défaut 98 inversé 97 +10% 100 réglé 100 décalé 100
+archer 70 défaut 98 inversé 96 +10% 100 réglé 100 décalé 99
+archer 80 défaut 100 inversé 100 +10% 100 réglé 100 décalé 100
+archer 90 défaut 98 inversé 93 +10% 100 réglé 100 décalé 100
+archer 100 défaut 98 inversé 95 +10% 100 réglé 100 décalé 100
+barde 10 défaut 98 inversé 98 +10% 100 réglé 99 décalé 99
+barde 20 défaut 100 inversé 100 +10% 100 réglé 100 décalé 100
+barde 30 défaut 100 inversé 100 +10% 100 réglé 100 décalé 100
+barde 40 défaut 95 inversé 91 +10% 100 réglé 100 décalé 99
+barde 50 défaut 98 inversé 100 +10% 100 réglé 100 décalé 100
+barde 60 défaut 100 inversé 100 +10% 100 réglé 100 décalé 100
+barde 70 défaut 99 inversé 100 +10% 100 réglé 100 décalé 100
+barde 80 défaut 100 inversé 100 +10% 100 réglé 100 décalé 100
+barde 90 défaut 100 inversé 99 +10% 100 réglé 100 décalé 100
+barde 100 défaut 100 inversé 100 +10% 100 réglé 100 décalé 100
+mage 10 défaut 97 inversé 97 +10% 99 réglé 99 décalé 95
+mage 20 défaut 100 inversé 100 +10% 100 réglé 100 décalé 98
+mage 30 défaut 100 inversé 100 +10% 100 réglé 100 décalé 100
+mage 40 défaut 98 inversé 95 +10% 100 réglé 100 décalé 97
+mage 50 défaut 92 inversé 86 +10% 100 réglé 92 décalé 92
+mage 60 défaut 100 inversé 99 +10% 100 réglé 100 décalé 100
+mage 70 défaut 100 inversé 99 +10% 100 réglé 100 décalé 100
+mage 80 défaut 100 inversé 100 +10% 100 réglé 100 décalé 100
+mage 90 défaut 98 inversé 93 +10% 100 réglé 100 décalé 99
+mage 100 défaut 100 inversé 98 +10% 100 réglé 100 décalé 100
+paladin 10 défaut 97 inversé 97 +10% 100 réglé 98 décalé 99
+paladin 20 défaut 99 inversé 99 +10% 100 réglé 100 décalé 100
+paladin 30 défaut 98 inversé 94 +10% 100 réglé 100 décalé 100
+paladin 40 défaut 86 inversé 70 +10% 99 réglé 99 décalé 99
+paladin 50 défaut 78 inversé 73 +10% 98 réglé 94 décalé 81
+paladin 60 défaut 100 inversé 100 +10% 100 réglé 100 décalé 100
+paladin 70 défaut 100 inversé 100 +10% 100 réglé 100 décalé 100
+paladin 80 défaut 85 inversé 45 +10% 100 réglé 100 décalé 97
+paladin 90 défaut 88 inversé 52 +10% 99 réglé 95 décalé 95
+paladin 100 défaut 98 inversé 96 +10% 100 réglé 100 décalé 100
+guerrier 10 rage:4 applique 1 95 -> 94 | Sous 35 % de vie, il entre en rage : ne lance ta compétence qui consomme un état
+guerrier 20 bouclier_periodique:4 applique 1 100 -> 100 | Son bouclier se lève 3,5 s toutes les 10 s, tes coups sont alors presque annulés
+guerrier 30 bouclier_periodique:4 applique 1 100 -> 100 | Son bouclier se lève 4 s toutes les 10 s, tes coups sont alors presque annulés :
+guerrier 40 silence:3 applique 1 100 -> 99 | Elle te réduit au silence 3,5 s toutes les 11 s : mets ta compétence qui pose un
+guerrier 50 regeneration:1 applique 1 88 -> 95 | Sa vie remonte dès qu'aucun état ne pèse sur elle : ne lance ta compétence qui c
+guerrier 60 neutre applique 0 98 -> 98 | Il arme un coup terrible toutes les 9 s et renvoie une part des coups reçus.
+guerrier 70 riposte:1 applique 1 100 -> 100 | Elle riposte à chaque compétence qui la touche : ne lance ta compétence qui cons
+guerrier 80 soin_canalise:4 applique 1 56 -> 65 | Il prépare un soin toutes les 12 s, pendant 2,5 s : un étourdissement l'interrom
+guerrier 90 fureur:4 applique 1 97 -> 98 | Ses dégâts montent de 1,5 % par seconde : ne lance ta compétence qui consomme un
+guerrier 100 rage:4 applique 1 100 -> 100 | Sous 40 % de vie, il entre en rage : ne lance ta compétence qui consomme un état
+assassin 10 rage:3 applique 1 91 -> 94 | Sous 35 % de vie, il entre en rage : mets ta compétence qui pose un état en prio
+assassin 20 boss:20 applique 1 95 -> 98 | Elle commence protégée, puis lève son bouclier 3,5 s toutes les 10 s : use sa pr
+assassin 30 boss:30 applique 1 100 -> 100 | Son bouclier se lève 4 s toutes les 10 s et elle renaît une fois de ses cendres 
+assassin 40 neutre applique 0 97 -> 97 | Elle impose 3,5 s de silence toutes les 11 s et frappe plus fort quand tu es Gel
+assassin 50 regeneration:1 applique 1 82 -> 85 | Sa vie remonte dès qu'aucun état ne pèse sur elle : ne lance ta compétence qui c
+assassin 60 boss:60 applique 1 98 -> 98 | Il arme un coup terrible toutes les 9 s et renvoie une part des coups reçus : rè
+assassin 70 riposte:1 applique 1 98 -> 99 | Elle riposte à chaque compétence qui la touche : ne lance ta compétence qui cons
+assassin 80 soin_canalise:4 applique 1 93 -> 94 | Il prépare un soin toutes les 12 s, pendant 2,5 s : un étourdissement l'interrom
+assassin 90 fureur:4 applique 1 99 -> 99 | Ses dégâts montent de 1,5 % par seconde : ne lance ta compétence qui consomme un
+assassin 100 rage:3 applique 1 98 -> 99 | Sous 40 % de vie, il entre en rage : mets ta compétence qui pose un état en prio
+archer 10 rage:3 applique 1 98 -> 96 | Sous 35 % de vie, il entre en rage : mets ta compétence qui pose un état en prio
+archer 20 boss:20 applique 1 98 -> 98 | Elle commence protégée, puis lève son bouclier 3,5 s toutes les 10 s : use sa pr
+archer 30 bouclier_periodique:4 applique 1 100 -> 100 | Son bouclier se lève 4 s toutes les 10 s, tes coups sont alors presque annulés :
+archer 40 neutre applique 0 95 -> 95 | Elle impose 3,5 s de silence toutes les 11 s et frappe plus fort quand tu es Gel
+archer 50 regeneration:1 applique 2 92 -> 94 | Sa vie remonte dès qu'aucun état ne pèse sur elle : ne lance ta compétence qui c
+archer 60 neutre applique 0 98 -> 98 | Il arme un coup terrible toutes les 9 s et renvoie une part des coups reçus.
+archer 70 riposte:1 applique 2 97 -> 98 | Elle riposte à chaque compétence qui la touche : ne lance ta compétence qui cons
+archer 80 soin_canalise:3 applique 1 100 -> 100 | Il prépare un soin toutes les 12 s, pendant 2,5 s : un étourdissement l'interrom
+archer 90 fureur:4 applique 2 96 -> 96 | Ses dégâts montent de 1,5 % par seconde : ne lance ta compétence qui consomme un
+archer 100 rage:3 applique 1 98 -> 98 | Sous 40 % de vie, il entre en rage : mets ta compétence qui pose un état en prio
+barde 10 rage:1 applique 1 97 -> 98 | Sous 35 % de vie, il entre en rage : mets ta compétence la plus forte en priorit
+barde 20 bouclier_periodique:2 applique 1 100 -> 100 | Son bouclier se lève 3,5 s toutes les 10 s, tes coups sont alors presque annulés
+barde 30 bouclier_periodique:2 applique 1 100 -> 100 | Son bouclier se lève 4 s toutes les 10 s, tes coups sont alors presque annulés :
+barde 40 silence:3 applique 1 97 -> 90 | Elle te réduit au silence 3,5 s toutes les 11 s : mets ta compétence qui pose un
+barde 50 regeneration:0 applique 1 99 -> 98 | Sa vie remonte dès qu'aucun état ne pèse sur elle : mets ta compétence qui pose 
+barde 60 coup_charge:4 applique 1 100 -> 100 | Il arme un coup terrible toutes les 9 s (il part 1,5 s après l'annonce) : mets t
+barde 70 boss:70 applique 2 100 -> 98 | Elle riposte à chaque compétence qui la touche : n'équipe que tes coups les plus
+barde 80 soin_canalise:3 applique 1 100 -> 100 | Il prépare un soin toutes les 12 s, pendant 2,5 s : un étourdissement l'interrom
+barde 90 fureur:0 applique 1 99 -> 100 | Ses dégâts montent de 1,5 % par seconde : mets ta compétence de bonus en priorit
+barde 100 rage:3 applique 1 100 -> 100 | Sous 40 % de vie, il entre en rage : mets ta compétence qui pose un état en prio
+mage 10 rage:4 applique 1 96 -> 96 | Sous 35 % de vie, il entre en rage : ne lance ta compétence qui consomme un état
+mage 20 neutre applique 0 100 -> 100 | Elle commence protégée, puis lève son bouclier 3,5 s toutes les 10 s : pendant c
+mage 30 neutre applique 0 100 -> 100 | Son bouclier se lève 4 s toutes les 10 s et elle renaît une fois de ses cendres 
+mage 40 silence:4 applique 1 97 -> 97 | Elle te réduit au silence 3,5 s toutes les 11 s : ne lance ta compétence qui con
+mage 50 neutre applique 0 94 -> 94 | Ses ronces renvoient une part de chaque coup et elle se régénère tant qu'aucun é
+mage 60 neutre applique 0 100 -> 100 | Il arme un coup terrible toutes les 9 s et renvoie une part des coups reçus.
+mage 70 neutre applique 0 99 -> 99 | Elle riposte à chaque compétence qui la touche.
+mage 80 soin_canalise:4 applique 2 100 -> 100 | Il prépare un soin toutes les 12 s, pendant 2,5 s : un étourdissement l'interrom
+mage 90 fureur:4 applique 2 99 -> 99 | Ses dégâts montent de 1,5 % par seconde : ne lance ta compétence qui consomme un
+mage 100 rage:4 applique 2 100 -> 100 | Sous 40 % de vie, il entre en rage : ne lance ta compétence qui consomme un état
+paladin 10 rage:4 applique 1 99 -> 98 | Sous 35 % de vie, il entre en rage : ne lance ta compétence qui consomme un état
+paladin 20 boss:20 applique 1 99 -> 100 | Elle commence protégée, puis lève son bouclier 3,5 s toutes les 10 s : use sa pr
+paladin 30 boss:30 applique 1 99 -> 100 | Son bouclier se lève 4 s toutes les 10 s et elle renaît une fois de ses cendres 
+paladin 40 silence:4 applique 1 85 -> 88 | Elle te réduit au silence 3,5 s toutes les 11 s : ne lance ta compétence qui con
+paladin 50 regeneration:1 applique 1 80 -> 85 | Sa vie remonte dès qu'aucun état ne pèse sur elle : ne lance ta compétence qui c
+paladin 60 neutre applique 0 100 -> 100 | Il arme un coup terrible toutes les 9 s et renvoie une part des coups reçus.
+paladin 70 riposte:1 applique 1 100 -> 100 | Elle riposte à chaque compétence qui la touche : ne lance ta compétence qui cons
+paladin 80 soin_canalise:4 applique 1 87 -> 88 | Il prépare un soin toutes les 12 s, pendant 2,5 s : un étourdissement l'interrom
+paladin 90 neutre applique 0 86 -> 86 | Chaque seconde la rend plus dangereuse et ses coups lui rendent de la vie.
+paladin 100 rage:4 applique 1 98 -> 100 | Sous 40 % de vie, il entre en rage : ne lance ta compétence qui consomme un état
+guerrier 99 90 98 95 97 97 95 90 96 96
+assassin 99 95 90 94 94 97 95 97 95 96
+archer 100 97 97 97 98 93 95 94 97 93
+barde 100 99 97 94 98 98 97 98 99 98
+mage 100 96 98 97 97 96 98 95 96 95
+paladin 100 92 93 92 90 89 93 90 90 95

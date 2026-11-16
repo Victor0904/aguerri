@@ -1,0 +1,1 @@
+{"cfg":[{"id":"jarret_tranche","mode":"auto","debut":0,"intervalle":0,"cond":null},{"id":"rafale_de_lames","mode":"auto","debut":0,"intervalle":0,"cond":{"t":"apres","v":"jarret_tranche"}},{"id":"coupe_gorge","mode":"auto","debut":0,"intervalle":0,"cond":{"t":"etat","v":"brise"}},{"id":"lame_aiguisee","mode":"timer","debut":6.5,"intervalle":30.5,"cond":null}]}

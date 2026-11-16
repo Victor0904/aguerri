@@ -1,0 +1,19 @@
+fit3 guerrier 3 1 9457 ms
+fit3 assassin 3 1 9620 ms
+fit3 archer 3 1 6053 ms
+fit3 barde 3 1 6199 ms
+fit3 mage 3 1 5684 ms
+fit3 paladin 3 1 9980 ms
+fit3 guerrier 4 1 8366 ms
+fit3 assassin 4 1 8886 ms
+fit3 archer 4 1 7293 ms
+fit3 mage 4 1 6739 ms
+fit3 barde 4 1 10845 ms
+fit3 paladin 4 1 10198 ms
+fit3 guerrier 5 1 12975 ms
+fit3 assassin 5 1 7847 ms
+fit3 archer 5 1 7097 ms
+fit3 barde 5 1 7691 ms
+fit3 mage 5 1 7542 ms
+fit3 paladin 5 1 9373 ms
+FINI

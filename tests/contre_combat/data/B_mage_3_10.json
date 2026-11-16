@@ -1,0 +1,1 @@
+{"cfg":[{"id":"foudre","mode":"timer","debut":0,"intervalle":18,"cond":null},{"id":"lance_de_glace","mode":"auto","cond":null},{"id":"trait_de_givre","mode":"auto","debut":0,"intervalle":0,"cond":{"t":"vide","v":null}}]}

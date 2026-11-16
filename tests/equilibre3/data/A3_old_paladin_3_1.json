@@ -1,0 +1,1 @@
+{"tag":"old","cls":"paladin","nb":3,"niv":1,"cfg":[{"id":"lumiere_purificatrice","mode":"auto","debut":0,"intervalle":0,"cond":null},{"id":"sceau_du_croise","mode":"timer","debut":0.5,"intervalle":8,"cond":null},{"id":"verdict","mode":"auto","debut":0,"intervalle":0,"cond":null}]}

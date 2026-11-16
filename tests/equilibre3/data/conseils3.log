@@ -1,0 +1,65 @@
+10 guerrier  défaut 66 -> conseil 66 (cherché 66) 
+10 assassin  défaut 70 -> conseil 80 (cherché 80) règle Pas de l'ombre en timer : premier lancer à 1 s, puis toutes les 17 s
+10 archer    défaut 77 -> conseil 77 (cherché 81) 
+10 barde     défaut 65 -> conseil 75 (cherché 75) règle Fausse note en timer : premier lancer à 4,5 s, puis toutes les 8 s ; mets Crescendo en priorité 1
+10 mage      défaut 67 -> conseil 67 (cherché 67) 
+10 paladin   défaut 69 -> conseil 83 (cherché 83) règle Jugement en timer : premier lancer à 2,5 s, puis toutes les 9,5 s
+20 guerrier  défaut 92 -> conseil 100 (cherché 100) équipe Garde de fer à la place de Cri de guerre, en timer : premier lancer à 0,5 s, puis toutes les 13 s
+20 assassin  défaut 35 -> conseil 99 (cherché 100) équipe Rafale de lames à la place de Pas de l'ombre, en timer : premier lancer à 3,5 s, puis toutes les 3,5 s
+20 archer    défaut 90 -> conseil 97 (cherché 98) règle Marque du chasseur en timer : premier lancer à 3,5 s, puis toutes les 2 s
+20 barde     défaut 100 -> conseil 100 (cherché 100) 
+20 mage      défaut 98 -> conseil 98 (cherché 100) 
+20 paladin   défaut 10 -> conseil 100 (cherché 100) règle Jugement en timer : premier lancer à 3,5 s, puis toutes les 3 s
+30 guerrier  défaut 79 -> conseil 79 (cherché 97) 
+30 assassin  défaut 39 -> conseil 93 (cherché 93) règle Point faible en timer : premier lancer à 4,5 s, puis toutes les 8,5 s ; règle Rafale de lames en automatique, seulement quand il est Marqué ; règle Pas de l'ombre en automatique, seulement quand il est Enflammé
+30 archer    défaut 87 -> conseil 99 (cherché 99) équipe Tir chargé à la place de Œil de faucon, en automatique, seulement quand il est Enflammé
+30 barde     défaut 96 -> conseil 98 (cherché 98) règle Hymne de vaillance en timer : premier lancer à 1,5 s, puis toutes les 14 s
+30 mage      défaut 100 -> conseil 100 (cherché 100) 
+30 paladin   défaut 27 -> conseil 99 (cherché 99) règle Jugement en timer : premier lancer à 5,5 s, puis toutes les 9 s ; règle Châtiment en automatique, seulement quand il est Marqué ; règle Bouclier sacré en timer : premier lancer à 5 s, puis toutes les 8,5 s
+40 guerrier  défaut 75 -> conseil 95 (cherché 98) équipe Coup de bouclier à la place de Cri de guerre, en automatique
+40 assassin  défaut 84 -> conseil 99 (cherché 99) équipe Danse des lames à la place de Pas de l'ombre, en automatique
+40 archer    défaut 81 -> conseil 97 (cherché 99) équipe Tir chargé à la place de Volée, en automatique
+40 barde     défaut 71 -> conseil 99 (cherché 99) équipe Note finale à la place de Hymne de vaillance, en timer : premier lancer à 1 s, puis toutes les 8 s
+40 mage      défaut 58 -> conseil 91 (cherché 89) équipe Foudre à la place de Barrière arcanique, en automatique
+40 paladin   défaut 75 -> conseil 83 (cherché 86) équipe Marteau de justice à la place de Imposition des mains, en automatique
+50 guerrier  défaut 4 -> conseil 100 (cherché 100) équipe Brise-garde à la place de Exécution, en timer : premier lancer à 1 s, puis toutes les 4 s
+50 assassin  défaut 53 -> conseil 99 (cherché 99) équipe Rafale de lames à la place de Poudre aveuglante, en automatique
+50 archer    défaut 89 -> conseil 100 (cherché 100) équipe Marque du chasseur à la place de Œil de faucon, en timer : premier lancer à 0 s, puis toutes les 6,5 s
+50 barde     défaut 96 -> conseil 99 (cherché 100) équipe Chant ardent à la place de Crescendo, en automatique
+50 mage      défaut 92 -> conseil 99 (cherché 100) équipe Choc thermique à la place de Foudre, en timer : premier lancer à 1 s, puis toutes les 8 s
+50 paladin   défaut 98 -> conseil 100 (cherché 100) équipe Sceau du croisé à la place de Aura de dévotion, en timer : premier lancer à 0 s, puis toutes les 9 s
+60 guerrier  défaut 71 -> conseil 100 (cherché 100) équipe Entaille ardente à la place de Exécution, en automatique
+60 assassin  défaut 28 -> conseil 99 (cherché 100) équipe Lame aiguisée à la place de Pas de l'ombre, en timer : premier lancer à 0,5 s, puis toutes les 15,5 s
+60 archer    défaut 85 -> conseil 100 (cherché 100) équipe Flèche glacée à la place de Tir chargé, en automatique
+60 barde     défaut 78 -> conseil 83 (cherché 100) mets Note finale en priorité 1
+60 mage      défaut 86 -> conseil 99 (cherché 100) règle Foudre en timer : premier lancer à 9 s, puis toutes les 16,5 s ; règle Trait de givre en timer : premier lancer à 1 s, puis toutes les 3,5 s
+60 paladin   défaut 85 -> conseil 100 (cherché 100) équipe Châtiment à la place de Imposition des mains, en automatique
+70 guerrier  défaut 80 -> conseil 100 (cherché 100) équipe Entaille ardente à la place de Frappe lourde, en timer : premier lancer à 3 s, puis toutes les 11,5 s
+70 assassin  défaut 66 -> conseil 99 (cherché 100) équipe Lame aiguisée à la place de Pas de l'ombre, en automatique
+70 archer    défaut 69 -> conseil 99 (cherché 100) équipe Flèche glacée à la place de Tir chargé, en automatique
+70 barde     défaut 67 -> conseil 67 (cherché 93) 
+70 mage      défaut 55 -> conseil 95 (cherché 100) équipe Barrière arcanique à la place de Déflagration, en timer : premier lancer à 0 s, puis toutes les 10 s
+70 paladin   défaut 98 -> conseil 100 (cherché 100) équipe Verdict à la place de Jugement, en automatique, seulement quand il est Brisé
+80 guerrier  défaut 38 -> conseil 99 (cherché 100) équipe Entaille ardente à la place de Coup de bouclier, en timer : premier lancer à 10 s, puis toutes les 14 s
+80 assassin  défaut 35 -> conseil 100 (cherché 100) équipe Jarret tranché à la place de Poudre aveuglante, en timer : premier lancer à 2 s, puis toutes les 11,5 s
+80 archer    défaut 78 -> conseil 100 (cherché 100) équipe Coup de maître à la place de Tir chargé, en automatique, seulement même sans état à consommer
+80 barde     défaut 95 -> conseil 100 (cherché 100) équipe Chant ardent à la place de Complainte, en automatique
+80 mage      défaut 99 -> conseil 99 (cherché 100) 
+80 paladin   défaut 97 -> conseil 100 (cherché 100) équipe Châtiment à la place de Aura de dévotion, en automatique
+90 guerrier  défaut 40 -> conseil 100 (cherché 100) équipe Riposte de fer à la place de Frappe lourde, en timer : premier lancer à 0,5 s, puis toutes les 16 s
+90 assassin  défaut 97 -> conseil 100 (cherché 100) équipe Voile de fumée à la place de Poudre aveuglante, en timer : premier lancer à 1,5 s, puis toutes les 10 s
+90 archer    défaut 79 -> conseil 99 (cherché 100) équipe Braise attisée à la place de Volée, en automatique
+90 barde     défaut 95 -> conseil 95 (cherché 94) 
+90 mage      défaut 62 -> conseil 96 (cherché 99) équipe Météore à la place de Déflagration, en automatique
+90 paladin   défaut 64 -> conseil 100 (cherché 100) équipe Châtiment à la place de Marteau de justice, en automatique
+100 guerrier  défaut 82 -> conseil 100 (cherché 100) équipe Entaille ardente à la place de Frappe lourde, en timer : premier lancer à 1,5 s, puis toutes les 8,5 s
+100 assassin  défaut 17 -> conseil 100 (cherché 100) équipe Rafale de lames à la place de Estocade, en automatique ; équipe Vol d'énergie à la place de Point faible, en timer : premier lancer à 0 s, puis toutes les 13,5 s ; équipe Jarret tranché à la place de Pas de l'ombre, en timer : premier lancer à 3,5 s, puis toutes les 2 s
+100 archer    défaut 96 -> conseil 96 (cherché 100) 
+100 barde     défaut 73 -> conseil 93 (cherché 100) équipe Hymne de vaillance à la place de Complainte, en timer : premier lancer à 0 s, puis toutes les 14 s ; règle Fausse note en timer : premier lancer à 0,5 s, puis toutes les 5 s
+100 mage      défaut 88 -> conseil 99 (cherché 100) équipe Siphon arcanique à la place de Foudre, en timer : premier lancer à 0 s, puis toutes les 3,5 s
+100 paladin   défaut 91 -> conseil 100 (cherché 100) équipe Verdict à la place de Marteau de justice, en automatique, seulement quand il est Brisé ; équipe Sceau du croisé à la place de Jugement, en automatique
+fait en 161 s
+
+real	2m41.213s
+user	2m41.564s
+sys	0m0.465s

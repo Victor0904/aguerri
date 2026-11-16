@@ -1,0 +1,1 @@
+{"cls":"paladin","pair":["jugement","chatiment"],"base":0.75625,"force1":{"cfg":[{"id":"aura_de_devotion","mode":"timer","debut":0,"intervalle":5},{"id":"jugement","mode":"auto"},{"id":"sceau_du_croise","mode":"timer","debut":0,"intervalle":2},{"id":"verdict","mode":"timer","debut":1,"intervalle":11.5},{"id":"chatiment","mode":"auto"}],"test":0.6986111111111111}}

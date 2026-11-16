@@ -1,0 +1,20 @@
+it 0 GLOBAL tag fit3 niv 1 : classes 29–80 | pire duel 100 | duels >=75: 19 >=70: 21 >80: 18 | <6s 0.00% min 8.0 s | temps limite 0.00%
+   nb3 59/39/51/45/59/47
+   nb4 52/58/44/53/37/56
+   nb5 49/58/46/37/29/80
+it 1 GLOBAL tag fit3 niv 1 : classes 32–73 | pire duel 99 | duels >=75: 18 >=70: 19 >80: 11 | <6s 0.00% min 8.0 s | temps limite 0.00%
+   nb3 73/42/46/49/57/32
+   nb4 51/55/43/44/52/54
+   nb5 50/35/41/43/59/72
+it 2 GLOBAL tag fit3 niv 1 : classes 36–64 | pire duel 99 | duels >=75: 15 >=70: 19 >80: 11 | <6s 0.00% min 8.0 s | temps limite 0.00%
+   nb3 64/47/49/46/55/39
+   nb4 50/55/44/46/55/51
+   nb5 45/36/53/46/56/64
+it 3 GLOBAL tag fit3 niv 1 : classes 37–59 | pire duel 100 | duels >=75: 14 >=70: 16 >80: 11 | <6s 0.00% min 8.0 s | temps limite 0.00%
+   nb3 52/47/49/50/57/44
+   nb4 47/53/49/44/52/54
+   nb5 59/56/44/37/53/49
+it 4 GLOBAL tag fit3 niv 1 : classes 23–65 | pire duel 100 | duels >=75: 13 >=70: 16 >80: 12 | <6s 0.00% min 8.7 s | temps limite 0.00%
+   nb3 53/46/51/53/54/43
+   nb4 45/52/49/46/51/56
+   nb5 64/51/35/62/65/23

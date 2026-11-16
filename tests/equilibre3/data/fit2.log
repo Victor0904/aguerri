@@ -1,0 +1,8 @@
+it 0 GLOBAL tag fit2 niv 1 : classes 10–97 | pire duel 100 | duels >=75: 35 >=70: 38 >80: 34 | <6s 0.00% min 8.8 s | temps limite 0.00%
+   nb3 77/43/13/25/54/88
+   nb4 82/31/13/53/75/47
+   nb5 46/29/10/97/71/48
+it 1 GLOBAL tag fit2 niv 1 : classes 10–97 | pire duel 100 | duels >=75: 33 >=70: 37 >80: 33 | <6s 0.00% min 8.7 s | temps limite 0.00%
+   nb3 84/37/13/26/52/87
+   nb4 76/37/13/50/67/58
+   nb5 35/28/10/97/81/50

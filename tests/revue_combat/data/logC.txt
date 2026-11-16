@@ -1,0 +1,6 @@
+C guerrier 5 diag 95 67 54 66 85 48 gén 59 49 42 38 6 16 96s
+C assassin 5 diag 81 55 40 52 68 89 gén 82 64 51 47 68 81 104s
+C barde 5 diag 99 90 84 82 94 97 gén 93 87 82 79 66 86 70s
+C archer 5 diag 85 88 73 93 81 84 gén 79 83 71 88 79 58 80s
+C mage 5 diag 98 78 52 71 85 77 gén 99 79 60 66 85 64 74s
+C paladin 5 diag 100 75 66 79 87 87 gén 93 59 55 77 85 28 116s

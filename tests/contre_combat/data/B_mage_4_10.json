@@ -1,0 +1,1 @@
+{"cfg":[{"id":"foudre","mode":"timer","debut":0,"intervalle":14,"cond":null},{"id":"trait_de_givre","mode":"timer","debut":0,"intervalle":9,"cond":null},{"id":"choc_thermique","mode":"timer","debut":0.5,"intervalle":10.5,"cond":null},{"id":"lance_de_glace","mode":"auto","debut":0,"intervalle":0,"cond":null}]}

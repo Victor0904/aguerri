@@ -1,0 +1,1 @@
+{"cfg":[{"id":"fleche_enflammee","mode":"timer","debut":6,"intervalle":4,"cond":null},{"id":"coup_de_maitre","mode":"auto","cond":null},{"id":"marque_du_chasseur","mode":"timer","debut":0,"intervalle":2,"cond":null},{"id":"tir_charge","mode":"auto","cond":{"t":"apres","v":"marque_du_chasseur"}}]}

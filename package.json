@@ -1,0 +1,15 @@
+{
+  "name": "aguerri",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aguerri : RPG web d'entraînement par mini-jeux, combats automatiques, tour, arène, guildes, enchères.",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "construire": "node outils/construire.js",
+    "serveur": "node --disable-warning=ExperimentalWarning serveur/index.js",
+    "demarrer": "node outils/construire.js && node --disable-warning=ExperimentalWarning serveur/index.js",
+    "start": "node outils/construire.js && node --disable-warning=ExperimentalWarning serveur/index.js",
+    "test": "node --disable-warning=ExperimentalWarning tests/serveur/tout.js"
+  }
+}

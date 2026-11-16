@@ -1,0 +1,1 @@
+{"cfg":[{"id":"coup_de_bouclier","mode":"auto","debut":0,"intervalle":0,"cond":{"t":"vide","v":null}},{"id":"brise_garde","mode":"timer","debut":1,"intervalle":11,"cond":null},{"id":"charge_brutale","mode":"timer","debut":1,"intervalle":10,"cond":null},{"id":"sacrifice_de_sang","mode":"auto","cond":{"t":"etourdi","v":null}}]}

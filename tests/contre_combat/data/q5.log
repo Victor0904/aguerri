@@ -1,0 +1,15 @@
+guerrier étage 25 (ordre inversé, 3 empl.) | base 97 | conseils(tout) 98 (1 applicables/1) | outil annoncé 99→99 vrai 97 meilleur? false 365 ms | mien 100
+guerrier étage 20 (défaut, 3 empl.) | base 99 | conseils(tout) 99 (0 applicables/1) | outil annoncé 100→100 vrai 99 meilleur? false 226 ms | mien 100
+assassin étage 33 (ordre inversé, 4 empl.) | base 88 | conseils(tout) 72 (2 applicables/2) | outil annoncé 83→100 vrai 97 meilleur? true 304 ms | mien 98
+assassin étage 40 (défaut, 4 empl.) | base 98 | conseils(tout) 98 (0 applicables/1) | outil annoncé 95→100 vrai 97 meilleur? true 213 ms | mien 99
+archer étage 47 (ordre inversé, 4 empl.) | base 98 | conseils(tout) 98 (0 applicables/1) | outil annoncé 98→100 vrai 100 meilleur? true 154 ms | mien 100
+archer étage 60 (défaut, 5 empl.) | base 100 | conseils(tout) 100 (1 applicables/1) | outil annoncé 100→100 vrai 100 meilleur? false 211 ms | mien 100
+barde étage 58 (ordre inversé, 5 empl.) | base 100 | conseils(tout) 100 (0 applicables/1) | outil annoncé 100→100 vrai 100 meilleur? false 384 ms | mien 100
+barde étage 80 (défaut, 5 empl.) | base 100 | conseils(tout) 100 (1 applicables/1) | outil annoncé 100→100 vrai 100 meilleur? false 387 ms | mien 100
+mage étage 66 (ordre inversé, 5 empl.) | base 98 | conseils(tout) 96 (2 applicables/2) | outil annoncé 96→100 vrai 100 meilleur? true 419 ms | mien 100
+mage étage 70 (défaut, 5 empl.) | base 100 | conseils(tout) 99 (1 applicables/1) | outil annoncé 100→100 vrai 100 meilleur? false 360 ms | mien 100
+paladin étage 12 (ordre inversé, 3 empl.) | base 91 | conseils(tout) 91 (0 applicables/1) | outil annoncé 94→100 vrai 96 meilleur? true 245 ms | mien 98
+paladin étage 30 (défaut, 4 empl.) | base 99 | conseils(tout) 99 (0 applicables/1) | outil annoncé 94→100 vrai 100 meilleur? true 962 ms | mien 100
+archer défaut contre archer réglé (écart grand) vrai écart 22.7 | n=20 {"couvertureEcart":0.93,"couvertureP1":0.9425,"couvertureP2":0.86,"significatif":0.39,"mauvaisSens":0.0025} | n=100 {"couvertureEcart":0.9525,"couvertureP1":0.955,"couvertureP2":0.96,"significatif":0.9525,"mauvaisSens":0}
+archer défaut contre deux premières permutées vrai écart -11.7 | n=20 {"couvertureEcart":0.955,"couvertureP1":0.8925,"couvertureP2":0.9125,"significatif":0.1475,"mauvaisSens":0} | n=100 {"couvertureEcart":0.9625,"couvertureP1":0.955,"couvertureP2":0.935,"significatif":0.4675,"mauvaisSens":0}
+archer défaut contre variante sans effet mesurable vrai écart 1.5 | n=20 {"couvertureEcart":0.785,"couvertureP1":0.8925,"couvertureP2":0.8875,"significatif":0.0075,"mauvaisSens":0} | n=100 {"couvertureEcart":0.965,"couvertureP1":0.955,"couvertureP2":0.935,"significatif":0.0475,"mauvaisSens":0.0025}

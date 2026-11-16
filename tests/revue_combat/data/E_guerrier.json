@@ -1,0 +1,1 @@
+{"cls":"guerrier","pair":["brise_garde","frappe_lourde"],"base":0.6256944444444444,"force1":{"cfg":[{"id":"garde_de_fer","mode":"auto"},{"id":"riposte_de_fer","mode":"auto"},{"id":"entaille_ardente","mode":"timer","debut":0,"intervalle":11.5},{"id":"brise_garde","mode":"auto"},{"id":"frappe_lourde","mode":"auto"}],"test":0.6381944444444444}}

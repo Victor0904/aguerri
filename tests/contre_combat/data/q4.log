@@ -1,0 +1,110 @@
+{
+ "series": [
+  {
+   "duel": "guerrier>assassin",
+   "win": 0.6,
+   "durMin": 11.5,
+   "durMed": 24.5,
+   "durMax": 31.1,
+   "hpVainqueurMed": 0.24313487241798298,
+   "temps": 0
+  },
+  {
+   "duel": "archer>barde",
+   "win": 0.46,
+   "durMin": 9.4,
+   "durMed": 15.1,
+   "durMax": 18.2,
+   "hpVainqueurMed": 0.1969029334004784,
+   "temps": 0
+  },
+  {
+   "duel": "mage>paladin",
+   "win": 0.7,
+   "durMin": 18.7,
+   "durMed": 27.5,
+   "durMax": 38,
+   "hpVainqueurMed": 0.2189913675601999,
+   "temps": 0
+  },
+  {
+   "duel": "guerrier>mage",
+   "win": 0.48,
+   "durMin": 14.2,
+   "durMed": 22.3,
+   "durMax": 28.1,
+   "hpVainqueurMed": 0.1210813266696956,
+   "temps": 0
+  },
+  {
+   "duel": "assassin>archer",
+   "win": 0.42,
+   "durMin": 11.7,
+   "durMed": 16.2,
+   "durMax": 25.6,
+   "hpVainqueurMed": 0.17168894289185904,
+   "temps": 0
+  },
+  {
+   "duel": "barde>paladin",
+   "win": 0.42,
+   "durMin": 10.6,
+   "durMed": 27,
+   "durMax": 39.2,
+   "hpVainqueurMed": 0.2104229138661979,
+   "temps": 0
+  }
+ ],
+ "ablation": [
+  "tout: 41.1 % (0/15)",
+  "sans forme du jour: 41.6 % (0/15)",
+  "sans variation des dégâts: 41.5 % (0/15)",
+  "sans critiques: 23.9 % (3/15)",
+  "sans esquives: 24.0 % (1/15)",
+  "sans critiques ni esquives: 9.4 % (8/15)",
+  "sans les quatre: 4.8 % (13/15)"
+ ],
+ "largeur": [
+  "guerrier>assassin 7.1 / 14.3",
+  "archer>barde 7.7 / 15.4",
+  "mage>paladin 7.7 / 15.5",
+  "guerrier>mage 6.9 / 13.8",
+  "assassin>archer 8.5 / 17.0",
+  "barde>paladin 7.9 / 15.9"
+ ],
+ "cal": {
+  "crits": 78299,
+  "att": 81610.00516950531,
+  "coups": 361889,
+  "esq": 32810,
+  "esqAtt": 37492.61937034686,
+  "tent": 394699,
+  "theoCrit": 81610.00516950553,
+  "theoEsq": 37492.61937034686,
+  "n": 7200
+ },
+ "ind": {
+  "n": 3600,
+  "moyenneZ": 0.007021038329948635,
+  "ecartTypeZ": 0.621703277994073,
+  "verdicts": {
+   "favorable": [
+    197,
+    174
+   ],
+   "moyen": [
+    3196,
+    1662
+   ],
+   "defavorable": [
+    207,
+    20
+   ]
+  },
+  "ecartCritMoyen": -0.4123285873578081,
+  "ecartEsqMoyen": -0.6053772054953014,
+  "evtsCritJournal": 25632,
+  "critsMoteur": 25662,
+  "victoireGlobale": 0.5155555555555555
+ }
+}

@@ -1,0 +1,1 @@
+{"cfg":[{"id":"coup_de_maitre","mode":"timer","debut":0.5,"intervalle":15.5,"cond":null},{"id":"fleche_glacee","mode":"timer","debut":0,"intervalle":8.5,"cond":null},{"id":"tir_brise_glace","mode":"timer","debut":1,"intervalle":7,"cond":null}]}

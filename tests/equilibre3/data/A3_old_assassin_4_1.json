@@ -1,0 +1,1 @@
+{"tag":"old","cls":"assassin","nb":4,"niv":1,"cfg":[{"id":"voile_de_fumee","mode":"auto","debut":0,"intervalle":0,"cond":{"t":"vide","v":null}},{"id":"lame_aiguisee","mode":"timer","debut":0.5,"intervalle":14,"cond":null},{"id":"jarret_tranche","mode":"auto","debut":0,"intervalle":0,"cond":null},{"id":"rafale_de_lames","mode":"auto","debut":0,"intervalle":0,"cond":null}]}

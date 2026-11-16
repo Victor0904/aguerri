@@ -1,0 +1,152 @@
+
+== défaut 3 empl. (total 300) — global 48/49/51/49/47/56 ; pire duel assassin>guerrier 70.7 ; duels ≥70 % : 1/15, ≥80 % : 0/15
+             guerr assas arche barde  mage palad
+guerrier        –.   29    48    59    53    52 
+assassin       71     –.   36    48    56    36 
+archer         52    64     –.   48    58    32 
+barde          41    52    52     –.   41    57 
+mage           47    44    42    59     –.   45 
+paladin        48    64    68    43    55     –.
+
+== réglé A 3 empl. (total 300) — global 43/36/58/44/35/84 ; pire duel paladin>guerrier 93.3 ; duels ≥70 % : 6/15, ≥80 % : 3/15
+             guerr assas arche barde  mage palad
+guerrier        –.   63    38    53    57     7 
+assassin       37     –.   26    44    51    22 
+archer         62    74     –.   60    69    24 
+barde          47    56    40     –.   64    12 
+mage           43    49    31    36     –.   15 
+paladin        93    78    76    88    85     –.
+
+== réglé B (méta) 3 empl. (total 300) — global 38/41/70/44/30/77 ; pire duel paladin>mage 91.3 ; duels ≥70 % : 8/15, ≥80 % : 4/15
+             guerr assas arche barde  mage palad
+guerrier        –.   57    17    38    59    17 
+assassin       43     –.   24    44    71    24 
+archer         83    76     –.   70    81    41 
+barde          62    56    30     –.   48    24 
+mage           41    29    19    52     –.    9 
+paladin        83    76    59    76    91     –.
+
+== défaut 3 empl. (total 1000) — global 48/49/51/49/47/56 ; pire duel assassin>guerrier 70.7 ; duels ≥70 % : 1/15, ≥80 % : 0/15
+             guerr assas arche barde  mage palad
+guerrier        –.   29    48    59    53    52 
+assassin       71     –.   36    48    56    36 
+archer         52    64     –.   48    58    32 
+barde          41    52    52     –.   41    57 
+mage           47    44    42    59     –.   45 
+paladin        48    64    68    43    55     –.
+
+== réglé A 3 empl. (total 1000) — global 43/36/58/44/35/84 ; pire duel paladin>guerrier 93.7 ; duels ≥70 % : 6/15, ≥80 % : 3/15
+             guerr assas arche barde  mage palad
+guerrier        –.   63    38    53    57     6 
+assassin       37     –.   26    44    51    22 
+archer         62    74     –.   60    69    24 
+barde          47    56    40     –.   64    12 
+mage           43    49    31    36     –.   15 
+paladin        94    78    76    88    85     –.
+
+== réglé B (méta) 3 empl. (total 1000) — global 38/41/70/44/30/77 ; pire duel paladin>mage 91.3 ; duels ≥70 % : 8/15, ≥80 % : 4/15
+             guerr assas arche barde  mage palad
+guerrier        –.   57    17    38    59    17 
+assassin       43     –.   24    44    71    24 
+archer         83    76     –.   70    81    41 
+barde          62    56    30     –.   48    24 
+mage           41    29    19    52     –.    9 
+paladin        83    76    59    76    91     –.
+
+== défaut 4 empl. (total 300) — global 47/47/46/57/51/52 ; pire duel barde>paladin 78.0 ; duels ≥70 % : 4/15, ≥80 % : 0/15
+             guerr assas arche barde  mage palad
+guerrier        –.   51    60    51    49    24 
+assassin       49     –.   37    51    62    36 
+archer         40    63     –.   47    54    27 
+barde          49    49    53     –.   56    78 
+mage           51    38    46    44     –.   77 
+paladin        76    64    73    22    23     –.
+
+== réglé A 4 empl. (total 300) — global 42/45/55/51/43/65 ; pire duel paladin>guerrier 95.7 ; duels ≥70 % : 6/15, ≥80 % : 2/15
+             guerr assas arche barde  mage palad
+guerrier        –.   46    30    58    70     4 
+assassin       54     –.   36    35    67    31 
+archer         70    64     –.   52    62    26 
+barde          42    65    48     –.   74    25 
+mage           30    33    38    26     –.   87 
+paladin        96    69    74    75    13     –.
+
+== réglé B (méta) 4 empl. (total 300) — global 25/39/70/56/48/62 ; pire duel archer>guerrier 88.7 ; duels ≥70 % : 7/15, ≥80 % : 2/15
+             guerr assas arche barde  mage palad
+guerrier        –.   34    11    23    35    22 
+assassin       66     –.   42    25    43    21 
+archer         89    58     –.   71    80    51 
+barde          77    75    29     –.   60    37 
+mage           65    57    20    40     –.   59 
+paladin        78    79    49    63    41     –.
+
+== défaut 4 empl. (total 1000) — global 47/47/46/57/51/52 ; pire duel barde>paladin 78.0 ; duels ≥70 % : 4/15, ≥80 % : 0/15
+             guerr assas arche barde  mage palad
+guerrier        –.   51    60    51    49    24 
+assassin       49     –.   37    51    62    36 
+archer         40    63     –.   47    53    27 
+barde          49    49    53     –.   56    78 
+mage           51    38    47    44     –.   77 
+paladin        76    64    73    22    23     –.
+
+== réglé A 4 empl. (total 1000) — global 42/45/55/51/43/65 ; pire duel paladin>guerrier 95.7 ; duels ≥70 % : 6/15, ≥80 % : 2/15
+             guerr assas arche barde  mage palad
+guerrier        –.   46    31    58    70     4 
+assassin       54     –.   36    35    67    31 
+archer         69    64     –.   52    62    26 
+barde          42    65    48     –.   74    25 
+mage           30    33    38    26     –.   87 
+paladin        96    69    74    75    13     –.
+
+== réglé B (méta) 4 empl. (total 1000) — global 25/39/70/56/48/62 ; pire duel archer>guerrier 88.7 ; duels ≥70 % : 7/15, ≥80 % : 2/15
+             guerr assas arche barde  mage palad
+guerrier        –.   34    11    23    35    22 
+assassin       66     –.   42    25    43    21 
+archer         89    58     –.   71    80    51 
+barde          77    75    29     –.   60    37 
+mage           65    57    20    40     –.   59 
+paladin        78    79    49    63    41     –.
+
+== défaut 5 empl. (total 300) — global 54/51/51/49/43/52 ; pire duel guerrier>mage 73.0 ; duels ≥70 % : 1/15, ≥80 % : 0/15
+             guerr assas arche barde  mage palad
+guerrier        –.   46    55    59    73    36 
+assassin       54     –.   37    46    60    61 
+archer         45    63     –.   40    58    50 
+barde          41    54    60     –.   44    45 
+mage           27    40    42    56     –.   50 
+paladin        64    39    50    55    50     –.
+
+== réglé A 5 empl. (total 300) — global 22/51/67/66/49/46 ; pire duel mage>guerrier 92.0 ; duels ≥70 % : 7/15, ≥80 % : 3/15
+             guerr assas arche barde  mage palad
+guerrier        –.   42    38    10     8    10 
+assassin       58     –.   28    39    61    68 
+archer         62    72     –.   73    69    60 
+barde          90    61    27     –.   75    74 
+mage           92    39    31    25     –.   60 
+paladin        90    32    40    26    40     –.
+
+== réglé B (méta) 5 empl. (total 300) — global 14/43/73/54/57/60 ; pire duel barde>guerrier 96.7 ; duels ≥70 % : 8/15, ≥80 % : 4/15
+             guerr assas arche barde  mage palad
+guerrier        –.   14    23     3     4    25 
+assassin       86     –.   23    31    35    40 
+archer         77    77     –.   82    72    54 
+barde          97    69    18     –.   47    37 
+mage           96    65    28    53     –.   44 
+paladin        75    60    46    63    56     –.
+
+== défaut 5 empl. (total 1000) — global 54/51/51/49/43/52 ; pire duel guerrier>mage 73.0 ; duels ≥70 % : 1/15, ≥80 % : 0/15
+             guerr assas arche barde  mage palad
+guerrier        –.   46    55    59    73    35 
+assassin       54     –.   37    46    60    61 
+archer         45    63     –.   40    58    50 
+barde          41    54    60     –.   44    45 
+mage           27    40    42    56     –.   50 
+paladin        65    39    50    55    50     –.
+
+== réglé A 5 empl. (total 1000) — global 22/51/67/66/49/46 ; pire duel mage>guerrier 92.0 ; duels ≥70 % : 7/15, ≥80 % : 3/15
+             guerr assas arche barde  mage palad
+guerrier        –.   42    38    10     8    10 
+assassin       58     –.   28    39    61    68 
+archer         62    72     –.   73    69    60 
+barde          90    61    27     –.   75    74 
+mage           92    39    31    25     –.   60 

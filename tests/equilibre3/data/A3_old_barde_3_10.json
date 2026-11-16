@@ -1,0 +1,1 @@
+{"tag":"old","cls":"barde","nb":3,"niv":10,"cfg":[{"id":"note_finale","mode":"auto","debut":0,"intervalle":0,"cond":{"t":"etat","v":"marque"}},{"id":"chant_ardent","mode":"timer","debut":0,"intervalle":10,"cond":null},{"id":"refrain_moqueur","mode":"timer","debut":0,"intervalle":8,"cond":null}]}

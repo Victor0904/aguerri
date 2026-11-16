@@ -1,0 +1,46 @@
+brise_garde niv1                         annoncé     462.4  mesuré     413.0  ratio 0.893  texte: Inflige 160 % des dégâts d'attaque et pose Brisé pendant 6 s. | rapport à (1-résistance)=0.976
+sacrifice_de_sang niv1                   annoncé    1341.6  mesuré    1342.0  ratio 1.000  texte: Inflige 520 % des dégâts d'attaque. Te coûte 8 % de ta vie maximale (jamais mortel). | rapport à (1-résistance)=0.872
+rafale_de_lames niv1                     annoncé    1251.9  mesuré    1251.0  ratio 0.999  texte: Porte 3 coups à 130 % des dégâts d'attaque chacun. | rapport à (1-résistance)=0.873
+blizzard niv1                            annoncé     950.4  mesuré     949.0  ratio 0.999  texte: Incantation de 1,5 s : l'effet part à la fin, et un étourdissement subi l'interrompt. Inflige 320 % des dégâts d'attaque | rapport à (1-résistance)=0.873
+meteore niv1                             annoncé    2079.0  mesuré    2076.0  ratio 0.999  texte: Incantation de 2,5 s : l'effet part à la fin, et un étourdissement subi l'interrompt. Inflige 700 % des dégâts d'attaque | rapport à (1-résistance)=0.873
+foudre niv1                              annoncé    1128.6  mesuré    1127.0  ratio 0.999  texte: Inflige 380 % des dégâts d'attaque et étourdit l'adversaire 1,2 s (il subit alors 30 % de dégâts en plus). | rapport à (1-résistance)=0.873
+frappe_lourde niv1                       annoncé    1387.0  mesuré    1554.0  ratio 1.120  texte: Inflige 128 % des dégâts d'attaque. Consomme Brisé pour frapper à 538 %. | rapport à (1-résistance)=0.872 | consomme Brisé: +12 % non annoncé ? ratio/1.12=1.000
+brise_garde.duree niv1                   annoncé       6.0  mesuré       6.0  ratio 1.000  
+jarret_tranche.duree niv1                annoncé       5.0  mesuré       5.0  ratio 1.000  
+coup_de_bouclier.etourdit niv1           annoncé       1.8  mesuré       1.8  ratio 1.000  
+fleche_de_silence.silence niv1           annoncé       2.5  mesuré       2.5  ratio 1.000  
+mot_de_silence.silence niv1              annoncé       2.5  mesuré       2.5  ratio 1.000  
+marteau_de_justice.etourdit niv1         annoncé       1.6  mesuré       1.6  ratio 1.000  
+siphon_arcanique.volMana niv1            annoncé       8.0  mesuré       8.0  ratio 1.000  description: Vole 8 mana à l'adversaire. | R.VOL_MANA=1 ; borné par le mana restant de la cible (mannequin)
+vol_d_energie.volMana niv1               annoncé       7.0  mesuré       7.0  ratio 1.000  description: Vole 7 mana à l'adversaire. | R.VOL_MANA=1 ; borné par le mana restant de la cible (mannequin)
+harmonie_volee.volMana niv1              annoncé       7.0  mesuré       7.0  ratio 1.000  description: Vole 7 mana à l'adversaire. | R.VOL_MANA=1 ; borné par le mana restant de la cible (mannequin)
+garde_de_fer.bouclier niv1               annoncé    1700.0  mesuré    1700.0  ratio 1.000  
+bouclier_sacre.bouclier niv1             annoncé    1257.0  mesuré    1257.0  ratio 1.000  
+barriere_arcanique.bouclier niv1         annoncé     840.0  mesuré     840.0  ratio 1.000  
+imposition_des_mains.soin niv1           annoncé    1218.0  mesuré    1218.0  ratio 1.000  borné par la vie manquante (soin réel)
+brise_garde niv10                        annoncé     670.5  mesuré     599.0  ratio 0.893  texte: Inflige 232 % des dégâts d'attaque et pose Brisé pendant 6 s. | rapport à (1-résistance)=0.976
+sacrifice_de_sang niv10                  annoncé    1945.3  mesuré    1946.0  ratio 1.000  texte: Inflige 754 % des dégâts d'attaque. Te coûte 8 % de ta vie maximale (jamais mortel). | rapport à (1-résistance)=0.872
+rafale_de_lames niv10                    annoncé    1815.3  mesuré    1812.0  ratio 0.998  texte: Porte 3 coups à 189 % des dégâts d'attaque chacun. | rapport à (1-résistance)=0.873
+blizzard niv10                           annoncé    1378.1  mesuré    1376.0  ratio 0.998  texte: Incantation de 1,5 s : l'effet part à la fin, et un étourdissement subi l'interrompt. Inflige 464 % des dégâts d'attaque | rapport à (1-résistance)=0.873
+meteore niv10                            annoncé    3014.6  mesuré    3010.0  ratio 0.998  texte: Incantation de 2,5 s : l'effet part à la fin, et un étourdissement subi l'interrompt. Inflige 1015 % des dégâts d'attaqu | rapport à (1-résistance)=0.873
+foudre niv10                             annoncé    1636.5  mesuré    1634.0  ratio 0.998  texte: Inflige 551 % des dégâts d'attaque et étourdit l'adversaire 1,2 s (il subit alors 30 % de dégâts en plus). | rapport à (1-résistance)=0.873
+frappe_lourde niv10                      annoncé    2011.2  mesuré    2254.0  ratio 1.121  texte: Inflige 186 % des dégâts d'attaque. Consomme Brisé pour frapper à 780 %. | rapport à (1-résistance)=0.872 | consomme Brisé: +12 % non annoncé ? ratio/1.12=1.001
+brise_garde.duree niv10                  annoncé       6.0  mesuré       6.0  ratio 1.000  
+jarret_tranche.duree niv10               annoncé       5.0  mesuré       5.0  ratio 1.000  
+coup_de_bouclier.etourdit niv10          annoncé       1.8  mesuré       1.8  ratio 1.000  
+fleche_de_silence.silence niv10          annoncé       2.5  mesuré       2.5  ratio 1.000  
+mot_de_silence.silence niv10             annoncé       2.5  mesuré       2.5  ratio 1.000  
+marteau_de_justice.etourdit niv10        annoncé       1.6  mesuré       1.6  ratio 1.000  
+siphon_arcanique.volMana niv10           annoncé      12.0  mesuré      12.0  ratio 1.000  description: Vole 12 mana à l'adversaire. | R.VOL_MANA=1 ; borné par le mana restant de la cible (mannequin)
+vol_d_energie.volMana niv10              annoncé      10.0  mesuré      10.0  ratio 1.000  description: Vole 10 mana à l'adversaire. | R.VOL_MANA=1 ; borné par le mana restant de la cible (mannequin)
+harmonie_volee.volMana niv10             annoncé      10.0  mesuré      10.0  ratio 1.000  description: Vole 10 mana à l'adversaire. | R.VOL_MANA=1 ; borné par le mana restant de la cible (mannequin)
+garde_de_fer.bouclier niv10              annoncé    2464.0  mesuré    2464.0  ratio 1.000  
+bouclier_sacre.bouclier niv10            annoncé    1823.0  mesuré    1823.0  ratio 1.000  
+barriere_arcanique.bouclier niv10        annoncé    1218.0  mesuré    1218.0  ratio 1.000  
+imposition_des_mains.soin niv10          annoncé    1766.0  mesuré    1766.0  ratio 1.000  borné par la vie manquante (soin réel)
+colere_divine (mannequin étourdi) niv1   annoncé    2703.4  mesuré    2703.0  ratio 1.000  mannequin étourdi : texte annonce ×3.2 ; Sonné +30 % s'ajoute : ratio 1.000 (fenêtre ok)
+danse_des_lames (vitesse d'attaque +100 %)                   annoncé 2 mesuré 1.793 cadence pendant / hors effet, 80 graines
+hymne_de_vaillance (vitesse d'attaque +25 %)                 annoncé 1.25 mesuré 1.017 cadence pendant / hors effet, 80 graines
+Gelé : attaque 25 % moins vite                               annoncé 0.75 mesuré 0.966 cadence gelé / libre, 80 graines
+Sonné : +30 % de dégâts sur étourdi (attaques de base)       annoncé 1.3 mesuré 1.301 n étourdi=18 normal=259
+Enflammé : soins reçus -60 % (soin / valeur nominale)        annoncé 0.4 mesuré 0.400 enflammé n=152 ; sans état: 0.400 n=168

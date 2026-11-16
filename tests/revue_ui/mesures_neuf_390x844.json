@@ -1,0 +1,601 @@
+{
+ "persos": {
+  "petites": [
+   {
+    "t": "Supprimer",
+    "w": 64,
+    "h": 28
+   }
+  ],
+  "texte": [],
+  "cache": [],
+  "minfs": 12.5,
+  "tiny": [
+   "12.5|En jeu"
+  ],
+  "nav": 0,
+  "sw": 390,
+  "cw": 390,
+  "scroll": []
+ },
+ "chambre": {
+  "petites": [
+   {
+    "t": "vide",
+    "w": 40,
+    "h": 40
+   }
+  ],
+  "texte": [],
+  "cache": [],
+  "minfs": 12,
+  "tiny": [
+   "12|Chambre",
+   "12|Entraînement",
+   "12|Tour",
+   "12|Arène",
+   "12|Guilde"
+  ],
+  "nav": 779,
+  "sw": 390,
+  "cw": 390,
+  "scroll": [
+   "vue:779/832"
+  ]
+ },
+ "entrainement": {
+  "petites": [],
+  "texte": [],
+  "cache": [],
+  "minfs": 12,
+  "tiny": [
+   "12.5|Gain 100 %",
+   "12|Chambre",
+   "12|Entraînement",
+   "12|Tour",
+   "12|Arène",
+   "12|Guilde"
+  ],
+  "nav": 779,
+  "sw": 390,
+  "cw": 390,
+  "scroll": []
+ },
+ "repos": {
+  "petites": [
+   {
+    "t": "1 h",
+    "w": 75,
+    "h": 40
+   },
+   {
+    "t": "2 h",
+    "w": 75,
+    "h": 40
+   },
+   {
+    "t": "3 h",
+    "w": 75,
+    "h": 40
+   },
+   {
+    "t": "4 h",
+    "w": 75,
+    "h": 40
+   },
+   {
+    "t": "5 h",
+    "w": 75,
+    "h": 40
+   },
+   {
+    "t": "6 h",
+    "w": 75,
+    "h": 40
+   },
+   {
+    "t": "7 h",
+    "w": 75,
+    "h": 40
+   },
+   {
+    "t": "8 h",
+    "w": 75,
+    "h": 40
+   }
+  ],
+  "texte": [],
+  "cache": [],
+  "minfs": 12,
+  "tiny": [
+   "12|Chambre",
+   "12|Entraînement",
+   "12|Tour",
+   "12|Arène",
+   "12|Guilde"
+  ],
+  "nav": 779,
+  "sw": 390,
+  "cw": 390,
+  "scroll": []
+ },
+ "profil": {
+  "petites": [],
+  "texte": [],
+  "cache": [],
+  "minfs": 9.5,
+  "tiny": [
+   "12.5|Puissance",
+   "12.5|Étage de la tour",
+   "12.5|Ligue d'arène",
+   "12.5|Guilde",
+   "12.5|Principale",
+   "12.5|Race, +5 %",
+   "12.5|Niveau exigé à l'épr",
+   "12.5|Emplacements"
+  ],
+  "nav": 0,
+  "sw": 390,
+  "cw": 390,
+  "scroll": [
+   "vue:844/3744"
+  ]
+ },
+ "quetes": {
+  "petites": [
+   {
+    "t": "Recevoir",
+    "w": 91,
+    "h": 40
+   },
+   {
+    "t": "Recevoir",
+    "w": 91,
+    "h": 40
+   },
+   {
+    "t": "Recevoir",
+    "w": 91,
+    "h": 40
+   }
+  ],
+  "texte": [],
+  "cache": [],
+  "minfs": 14.5,
+  "tiny": [],
+  "nav": 0,
+  "sw": 390,
+  "cw": 390,
+  "scroll": []
+ },
+ "reglages": {
+  "petites": [
+   {
+    "t": "Activé",
+    "w": 100,
+    "h": 40
+   },
+   {
+    "t": "Tout effacer",
+    "w": 326,
+    "h": 40
+   }
+  ],
+  "texte": [],
+  "cache": [],
+  "minfs": 13.5,
+  "tiny": [],
+  "nav": 0,
+  "sw": 390,
+  "cw": 390,
+  "scroll": []
+ },
+ "tour": {
+  "petites": [],
+  "texte": [],
+  "cache": [],
+  "minfs": 12,
+  "tiny": [
+   "12|Boss",
+   "12|À toi",
+   "12|Chambre",
+   "12|Entraînement",
+   "12|Tour",
+   "12|Arène",
+   "12|Guilde"
+  ],
+  "nav": 779,
+  "sw": 390,
+  "cw": 390,
+  "scroll": []
+ },
+ "competences": {
+  "petites": [
+   {
+    "t": "Attaque",
+    "w": 171,
+    "h": 40
+   },
+   {
+    "t": "Défense en arène",
+    "w": 171,
+    "h": 40
+   },
+   {
+    "t": "Cri de guerre/Auto, pr",
+    "w": 320,
+    "h": 24
+   },
+   {
+    "t": "Brise-garde/Auto, prio",
+    "w": 320,
+    "h": 24
+   },
+   {
+    "t": "Frappe lourde/Auto, pr",
+    "w": 320,
+    "h": 24
+   }
+  ],
+  "texte": [],
+  "cache": [],
+  "minfs": 12,
+  "tiny": [
+   "12|Cri de guerre",
+   "12|Auto 1",
+   "12|Brise-garde",
+   "12|Auto 2",
+   "12|Frappe lourde",
+   "12|Auto 3",
+   "12|0",
+   "12|10"
+  ],
+  "nav": 0,
+  "sw": 390,
+  "cw": 390,
+  "scroll": [
+   "vue:844/3036"
+  ]
+ },
+ "equipement": {
+  "petites": [],
+  "texte": [],
+  "cache": [],
+  "minfs": 12,
+  "tiny": [
+   "12|Arme",
+   "12|Casque",
+   "12|Armure",
+   "12|Gants",
+   "12|Bottes",
+   "12|Anneau",
+   "12|Amulette"
+  ],
+  "nav": 0,
+  "sw": 390,
+  "cw": 390,
+  "scroll": [
+   "vue:844/1217"
+  ]
+ },
+ "encheres": {
+  "petites": [
+   {
+    "t": "Acheter",
+    "w": 84,
+    "h": 40
+   },
+   {
+    "t": "Mes offres",
+    "w": 84,
+    "h": 40
+   },
+   {
+    "t": "Vendre",
+    "w": 84,
+    "h": 40
+   },
+   {
+    "t": "À récupérer",
+    "w": 84,
+    "h": 40
+   }
+  ],
+  "texte": [],
+  "cache": [],
+  "minfs": 13,
+  "tiny": [],
+  "nav": 0,
+  "sw": 390,
+  "cw": 390,
+  "scroll": [
+   "vue:844/4957"
+  ]
+ },
+ "arene": {
+  "petites": [
+   {
+    "t": "Combattre",
+    "w": 113,
+    "h": 40
+   },
+   {
+    "t": "Journal",
+    "w": 113,
+    "h": 40
+   },
+   {
+    "t": "Classement",
+    "w": 113,
+    "h": 40
+   },
+   {
+    "t": "Attaquer",
+    "w": 91,
+    "h": 40
+   },
+   {
+    "t": "Attaquer",
+    "w": 91,
+    "h": 40
+   },
+   {
+    "t": "Attaquer",
+    "w": 91,
+    "h": 40
+   },
+   {
+    "t": "Autres adversaires",
+    "w": 174,
+    "h": 40
+   },
+   {
+    "t": "Ma défense",
+    "w": 174,
+    "h": 40
+   }
+  ],
+  "texte": [],
+  "cache": [],
+  "minfs": 12,
+  "tiny": [
+   "12|Chambre",
+   "12|Entraînement",
+   "12|Tour",
+   "12|Arène",
+   "12|Guilde"
+  ],
+  "nav": 779,
+  "sw": 390,
+  "cw": 390,
+  "scroll": []
+ },
+ "guilde": {
+  "petites": [
+   {
+    "t": "Rejoindre",
+    "w": 328,
+    "h": 40
+   },
+   {
+    "t": "Rejoindre",
+    "w": 328,
+    "h": 40
+   },
+   {
+    "t": "Rejoindre",
+    "w": 328,
+    "h": 40
+   },
+   {
+    "t": "Rejoindre",
+    "w": 328,
+    "h": 40
+   },
+   {
+    "t": "Rejoindre",
+    "w": 328,
+    "h": 40
+   }
+  ],
+  "texte": [],
+  "cache": [],
+  "minfs": 12,
+  "tiny": [
+   "12.5|Niveau 6",
+   "12.5|Niveau 5",
+   "12.5|Niveau 4",
+   "12.5|Niveau 7",
+   "12|Chambre",
+   "12|Entraînement",
+   "12|Tour",
+   "12|Arène"
+  ],
+  "nav": 779,
+  "sw": 390,
+  "cw": 390,
+  "scroll": [
+   "vue:779/895"
+  ]
+ },
+ "classements": {
+  "petites": [
+   {
+    "t": "Rang",
+    "w": 84,
+    "h": 40
+   },
+   {
+    "t": "Arène",
+    "w": 84,
+    "h": 40
+   },
+   {
+    "t": "Tour",
+    "w": 84,
+    "h": 40
+   },
+   {
+    "t": "Guildes",
+    "w": 84,
+    "h": 40
+   },
+   {
+    "t": "Monde",
+    "w": 114,
+    "h": 40
+   },
+   {
+    "t": "Amis",
+    "w": 114,
+    "h": 40
+   },
+   {
+    "t": "Guilde",
+    "w": 114,
+    "h": 40
+   }
+  ],
+  "texte": [],
+  "cache": [],
+  "minfs": 10,
+  "tiny": [
+   "10|SSSS+",
+   "10|SSS"
+  ],
+  "nav": 0,
+  "sw": 390,
+  "cw": 390,
+  "scroll": [
+   "vue:844/2641"
+  ]
+ },
+ "amis": {
+  "petites": [
+   {
+    "t": "Chercher",
+    "w": 95,
+    "h": 40
+   }
+  ],
+  "texte": [],
+  "cache": [],
+  "minfs": 15,
+  "tiny": [],
+  "nav": 0,
+  "sw": 390,
+  "cw": 390,
+  "scroll": []
+ },
+ "epreuve": {
+  "petites": [],
+  "texte": [],
+  "cache": [],
+  "minfs": 16,
+  "tiny": [],
+  "nav": 0,
+  "sw": 390,
+  "cw": 390,
+  "scroll": []
+ },
+ "equip_Porté": {
+  "petites": [],
+  "texte": [],
+  "cache": [],
+  "minfs": 12,
+  "tiny": [
+   "12|Arme",
+   "12|Casque",
+   "12|Armure",
+   "12|Gants",
+   "12|Bottes",
+   "12|Anneau",
+   "12|Amulette"
+  ],
+  "nav": 0,
+  "sw": 390,
+  "cw": 390,
+  "scroll": [
+   "vue:844/1217"
+  ]
+ },
+ "equip_Coffre": {
+  "petites": [],
+  "texte": [],
+  "cache": [],
+  "minfs": 13.5,
+  "tiny": [],
+  "nav": 0,
+  "sw": 390,
+  "cw": 390,
+  "scroll": []
+ },
+ "equip_Forge": {
+  "petites": [],
+  "texte": [],
+  "cache": [],
+  "minfs": 14,
+  "tiny": [],
+  "nav": 0,
+  "sw": 390,
+  "cw": 390,
+  "scroll": []
+ },
+ "equip_Boutique": {
+  "petites": [
+   {
+    "t": "Acheter",
+    "w": 85,
+    "h": 40
+   },
+   {
+    "t": "Acheter",
+    "w": 85,
+    "h": 40
+   },
+   {
+    "t": "Acheter",
+    "w": 85,
+    "h": 40
+   }
+  ],
+  "texte": [],
+  "cache": [],
+  "minfs": 12.5,
+  "tiny": [
+   "12.5|Emplacement libre"
+  ],
+  "nav": 0,
+  "sw": 390,
+  "cw": 390,
+  "scroll": [
+   "vue:844/1301"
+  ]
+ },
+ "equip_Mystère": {
+  "petites": [
+   {
+    "t": "Mon niveau (5)",
+    "w": 328,
+    "h": 40
+   }
+  ],
+  "texte": [],
+  "cache": [],
+  "minfs": 12.5,
+  "tiny": [
+   "12.5|Rang D",
+   "12.5|110 or",
+   "12.5|500 or",
+   "12.5|1 030 or",
+   "12.5|Rang B requis",
+   "12.5|Rang S requis"
+  ],
+  "nav": 0,
+  "sw": 390,
+  "cw": 390,
+  "scroll": [
+   "vue:844/986"
+  ]
+ }
+}

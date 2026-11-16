@@ -1,0 +1,16 @@
+import sys; sys.path.insert(0,'.')
+from lib import *
+w,h = int(sys.argv[1]), int(sys.argv[2])
+with sync_playwright() as pw:
+    nav,page,err = ouvrir(pw,w,h)
+    page.wait_for_selector('text=Créer mon personnage', timeout=15000); page.wait_for_timeout(500)
+    cap(page,'a1_%d_accueil'%w); print('ACCUEIL', texte(page)); print(visibles(page))
+    page.tap('text=Créer mon personnage'); page.wait_for_selector('#nom'); page.wait_for_timeout(400)
+    cap(page,'a1_%d_creation'%w); print('CREATION', texte(page)); print(visibles(page))
+    page.fill('#nom','Ysolde'); page.wait_for_timeout(200); cap(page,'a1_%d_creation2'%w)
+    page.tap('text=Créer le personnage'); page.wait_for_timeout(1200)
+    cap(page,'a1_%d_chambre'%w); print('CHAMBRE', texte(page)); print(visibles(page))
+    print(page.evaluate("(()=>{const e=document.querySelector('.ecran');return [e.scrollHeight,e.clientHeight,innerHeight]})()"))
+    page.evaluate("document.querySelector('.ecran').scrollTop=9999"); page.wait_for_timeout(300); cap(page,'a1_%d_chambre_bas'%w)
+    print(err)
+    nav.close()

@@ -1,0 +1,24 @@
+guerrier tour 25 (inverse, 3 empl.) | mult 0.88 | base 54 | conseils(tout) 42 (1/1 avec gestes) | outil 53→93 vrai 90 (meilleur, 443 ms) | mien 96 | autres graines outil: 86,96
+    conseils dits : Cale Cri de guerre sur tes combos
+guerrier duel mage (defaut, 4 empl.) | mult 1.00 | base 53 | conseils(tout) 56 (1/1 avec gestes) | outil 57→98 vrai 94 (meilleur, 347 ms) | mien 87 | autres graines outil: 90,74
+    conseils dits : Cale Cri de guerre sur tes combos
+assassin boss 40 (defaut, 4 empl.) | mult 0.85 | base 48 | conseils(tout) 48 (0/1 avec gestes) | outil 49→76 vrai 67 (meilleur, 484 ms) | mien 80 | autres graines outil: 59,60
+    conseils dits : Pas de défaut visible, mais pas comparé
+assassin duel archer (timers, 3 empl.) | mult 1.23 | base 46 | conseils(tout) 95 (1/1 avec gestes) | outil 45→100 vrai 100 (meilleur, 223 ms) | mien 100 | autres graines outil: 100,100
+    conseils dits : Cale Estocade sur Point faible
+archer tour 47 (timers, 4 empl.) | mult 0.94 | base 51 | conseils(tout) 74 (1/1 avec gestes) | outil 55→98 vrai 95 (meilleur, 855 ms) | mien 98 | autres graines outil: 95,96
+    conseils dits : Cale Tir chargé sur Marque du chasseur
+archer duel barde (partiel, 5 empl.) | mult 1.07 | base 44 | conseils(tout) 44 (0/1 avec gestes) | outil 51→57 vrai 62 (meilleur, 174 ms) | mien 83 | autres graines outil: 79,79
+    conseils dits : Pas de défaut visible, mais pas comparé
+barde boss 80 (defaut, 5 empl.) | mult 0.83 | base 45 | conseils(tout) 83 (3/3 avec gestes) | outil 34→100 vrai 100 (meilleur, 611 ms) | mien 100 | autres graines outil: 100,99
+    conseils dits : Consomme ce que Refrain moqueur pose ; Interromps ses soins ; Cale Hymne de vaillance sur tes combos
+barde duel paladin (inverse, 4 empl.) | mult 1.01 | base 40 | conseils(tout) 40 (0/1 avec gestes) | outil 40→90 vrai 89 (meilleur, 262 ms) | mien 99 | autres graines outil: 93,96
+    conseils dits : Pas de défaut visible, mais pas comparé
+mage tour 66 (partiel, 5 empl.) | mult 0.90 | base 46 | conseils(tout) 46 (0/1 avec gestes) | outil 46→100 vrai 100 (meilleur, 765 ms) | mien 97 | autres graines outil: 99,97
+    conseils dits : Pas de défaut visible, mais pas comparé
+mage boss 60 (defaut, 5 empl.) | mult 0.85 | base 43 | conseils(tout) 62 (1/1 avec gestes) | outil 44→44 vrai 43 (pas mieux, 379 ms) | mien 87 | autres graines outil: 43,43
+    conseils dits : Brise ses coups chargés
+paladin duel guerrier (defaut, 4 empl.) | mult 0.97 | base 40 | conseils(tout) 40 (0/1 avec gestes) | outil 45→80 vrai 74 (meilleur, 471 ms) | mien 78 | autres graines outil: 74,74
+    conseils dits : Pas de défaut visible, mais pas comparé
+paladin boss 30 (inverse, 4 empl.) | mult 0.88 | base 47 | conseils(tout) 47 (0/1 avec gestes) | outil 46→95 vrai 96 (meilleur, 502 ms) | mien 100 | autres graines outil: 99,100
+    conseils dits : Pas de défaut visible, mais pas comparé

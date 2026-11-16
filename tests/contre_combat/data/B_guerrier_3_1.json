@@ -1,0 +1,1 @@
+{"cfg":[{"id":"frappe_lourde","mode":"auto","cond":{"t":"apres","v":"charge_brutale"}},{"id":"brise_garde","mode":"timer","debut":0,"intervalle":13,"cond":null},{"id":"charge_brutale","mode":"auto","debut":0,"intervalle":0,"cond":null}]}

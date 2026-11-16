@@ -1,0 +1,63 @@
+
+##### Étage 20 — Commandante des remparts (bouclier_periodique) — 3 emplacements, 4 compétences connues
+conseil affiché : Elle commence protégée, puis lève son bouclier 3,5 s toutes les 10 s : use sa protection aux attaques de base et garde tes gros coups pour 14 s, 24 s, 34 s.
+guerrier  défaut  93 | conseil de l'étage à la lettre  49 () | conseils de l'analyse appliqués  92 | meilleur trouvé 100
+           config trouvée : brise_garde[4/2], garde_de_fer, frappe_lourde
+           titres des conseils : Cale Frappe lourde sur Brise-garde
+assassin  défaut  72 | conseil de l'étage à la lettre  94 () | conseils de l'analyse appliqués  69 | meilleur trouvé  99
+           config trouvée : point_faible[0.5/13], pas_de_l_ombre[0/17.5], rafale_de_lames[4.5/9.5]
+           titres des conseils : Cale Estocade sur Point faible
+archer    défaut  74 | conseil de l'étage à la lettre  82 () | conseils de l'analyse appliqués  78 | meilleur trouvé  99
+           config trouvée : tir_charge, marque_du_chasseur[3/8], fleche_enflammee
+           titres des conseils : Défaite d'un cheveu
+barde     défaut  83 | conseil de l'étage à la lettre  79 () | conseils de l'analyse appliqués  98 | meilleur trouvé  97
+           config trouvée : crescendo[3.5/8], hymne_de_vaillance, fausse_note
+           titres des conseils : Cale Crescendo sur Fausse note
+mage      défaut  78 | conseil de l'étage à la lettre  74 () | conseils de l'analyse appliqués  87 | meilleur trouvé  97
+           config trouvée : trait_de_givre[6/3], lance_de_glace[1/8.5], boule_de_feu[3.5/9]
+           titres des conseils : Cale Lance de glace sur Trait de givre ; Défaite d'un cheveu
+paladin   défaut  90 | conseil de l'étage à la lettre  98 () | conseils de l'analyse appliqués  90 | meilleur trouvé 100
+           config trouvée : imposition_des_mains[1/11], jugement[0/14.5], bouclier_sacre[0.5/13]
+           titres des conseils : Pas de meilleur réglage trouvé
+
+##### Étage 60 — Le Geôlier sans visage (coup_charge) — 5 emplacements, 8 compétences connues
+conseil affiché : Il arme un coup terrible toutes les 9 s et renvoie une part des coups reçus : règle un étourdissement ou une défense à 9,5 s, 18,5 s, 27,5 s.
+guerrier  défaut  87 | conseil de l'étage à la lettre  85 (timer sur Coup de bouclier) | conseils de l'analyse appliqués  89 | meilleur trouvé 100
+           config trouvée : entaille_ardente, garde_de_fer[10/26], frappe_lourde[4.5/2], brise_garde[0/6.5], riposte_de_fer[1/17]
+           titres des conseils : Réglage propre : 2 combos sur 2
+assassin  défaut  78 | conseil de l'étage à la lettre  70 (timer sur Pas de l'ombre) | conseils de l'analyse appliqués  78 | meilleur trouvé  97
+           config trouvée : lame_aiguisee, rafale_de_lames, pas_de_l_ombre[0/34.5], jarret_tranche[0/2], point_faible
+           titres des conseils : Réglage propre : 3 combos sur 3
+archer    défaut  75 | conseil de l'étage à la lettre   impossible (aucune compétence d'étourdissement ni de défense dans les 8 connues) | conseils de l'analyse appliqués  78 | meilleur trouvé  93
+           config trouvée : fleche_glacee[0.5/2], tir_brise_glace, fleche_enflammee, volee, marque_du_chasseur
+           titres des conseils : Réglage propre : 3 combos sur 3
+barde     défaut  81 | conseil de l'étage à la lettre   impossible (aucune compétence d'étourdissement ni de défense dans les 8 connues) | conseils de l'analyse appliqués  88 | meilleur trouvé  98
+           config trouvée : hymne_de_vaillance[0/22], refrain_moqueur, fausse_note, note_finale, crescendo
+           titres des conseils : Cale Crescendo sur Fausse note
+mage      défaut  76 | conseil de l'étage à la lettre  63 (timer sur Foudre) | conseils de l'analyse appliqués  73 | meilleur trouvé  98
+           config trouvée : barriere_arcanique[0/16.5], boule_de_feu[0/14.5], choc_thermique[0.5/7.5], lance_de_glace, trait_de_givre[0/5]
+           titres des conseils : Défaite d'un cheveu
+paladin   défaut  87 | conseil de l'étage à la lettre  92 (timer sur Marteau de justice) | conseils de l'analyse appliqués  85 | meilleur trouvé 100
+           config trouvée : aura_de_devotion, sceau_du_croise[1.5/7], verdict[5/9], marteau_de_justice, bouclier_sacre
+           titres des conseils : Pas de meilleur réglage trouvé
+
+##### Étage 80 — Grand Prieur (soin_canalise) — 5 emplacements, 10 compétences connues
+conseil affiché : Il prépare un grand soin à 12 s, 24 s, 36 s : pose un état ou étourdis-le à 12,5 s puis toutes les 12 s, et garde de quoi le finir après son second souffle.
+guerrier  défaut  58 | conseil de l'étage à la lettre  67 (timer sur Brise-garde) | conseils de l'analyse appliqués  55 | meilleur trouvé 100
+           config trouvée : execution[4/10.5], garde_de_fer[0/15.5], ecrasement[9.5/2], brise_garde[1.5/8.5], charge_brutale[1.5/7]
+           titres des conseils : Pas de meilleur réglage trouvé
+assassin  défaut  45 | conseil de l'étage à la lettre 100 (timer sur Point faible) | conseils de l'analyse appliqués  47 | meilleur trouvé 100
+           config trouvée : rafale_de_lames[0/8.5], jarret_tranche[12/12], point_faible[2/6.5], lame_aiguisee[10/18], pas_de_l_ombre
+           titres des conseils : Défaite : il manquait de la puissance
+archer    défaut  78 | conseil de l'étage à la lettre 100 (timer sur Marque du chasseur) | conseils de l'analyse appliqués  78 | meilleur trouvé 100
+           config trouvée : tir_brise_glace[7.5/6], fleche_glacee[2.5/8], coup_de_maitre, oeil_de_faucon[2/8], fleche_enflammee[2/10]
+           titres des conseils : Réglage propre : 7 combos sur 7
+barde     défaut 100 | conseil de l'étage à la lettre 100 (timer sur Fausse note) | conseils de l'analyse appliqués 100 | meilleur trouvé 100
+           config trouvée : fausse_note[3/9.5], crescendo[0/3], refrain_moqueur[1/7.5], note_finale, fugue
+           titres des conseils : Consomme ce que Refrain moqueur pose ; Cale Crescendo sur Fausse note
+mage      défaut  97 | conseil de l'étage à la lettre 100 (timer sur Trait de givre) | conseils de l'analyse appliqués  95 | meilleur trouvé 100
+           config trouvée : siphon_arcanique[0/4], barriere_arcanique[0/14], trait_de_givre, choc_thermique, boule_de_feu
+           titres des conseils : Cale Déflagration sur Boule de feu
+paladin   défaut   4 | conseil de l'étage à la lettre  95 (timer sur Jugement) | conseils de l'analyse appliqués  95 | meilleur trouvé 100
+           config trouvée : egide_reflechissante, bouclier_sacre, aura_de_devotion, verdict[10/7], sceau_du_croise[3.5/10]
+           titres des conseils : Interromps ses soins ; Défaite : il manquait de la puissance

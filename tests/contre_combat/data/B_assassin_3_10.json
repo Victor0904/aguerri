@@ -1,0 +1,1 @@
+{"cfg":[{"id":"danse_des_lames","mode":"timer","debut":7,"intervalle":5,"cond":null},{"id":"pas_de_l_ombre","mode":"timer","debut":0,"intervalle":17.5,"cond":null},{"id":"rafale_de_lames","mode":"auto","debut":0,"intervalle":0,"cond":null}]}

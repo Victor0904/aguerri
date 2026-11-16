@@ -1,0 +1,12 @@
+it 0 GLOBAL tag mana niv 1 : classes 9–87 | pire duel 100 | duels >=75: 23 >=70: 29 >80: 22 | <6s 0.00% min 8.5 s | temps limite 0.00%
+   nb3 47/47/53/55/54/44
+   nb4 45/70/73/14/52/45
+   nb5 59/51/36/9/58/87
+it 1 GLOBAL tag mana niv 1 : classes 26–99 | pire duel 100 | duels >=75: 19 >=70: 20 >80: 17 | <6s 0.00% min 8.7 s | temps limite 0.00%
+   nb3 49/43/54/51/52/51
+   nb4 65/48/60/30/49/48
+   nb5 99/49/26/38/32/57
+it 2 GLOBAL tag mana niv 1 : classes 25–70 | pire duel 100 | duels >=75: 17 >=70: 23 >80: 14 | <6s 0.00% min 8.7 s | temps limite 0.00%
+   nb3 52/55/41/50/56/47
+   nb4 62/52/61/42/52/30
+   nb5 70/54/25/47/37/67

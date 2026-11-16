@@ -1,0 +1,12 @@
+mana assassin 3 1 5201 ms
+mana guerrier 3 1 7027 ms
+mana barde 3 1 3254 ms
+mana archer 3 1 5464 ms
+mana mage 3 1 6389 ms
+mana paladin 3 1 8644 ms
+mana guerrier 4 1 5090 ms
+mana assassin 4 1 5603 ms
+mana archer 4 1 5438 ms
+mana barde 4 1 5068 ms
+mana mage 4 1 4943 ms
+FINI

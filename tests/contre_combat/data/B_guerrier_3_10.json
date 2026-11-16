@@ -1,0 +1,1 @@
+{"cfg":[{"id":"coup_de_bouclier","mode":"timer","debut":0,"intervalle":12.5,"cond":null},{"id":"charge_brutale","mode":"auto","debut":0,"intervalle":0,"cond":{"t":"apres","v":"coup_de_bouclier"}},{"id":"brise_garde","mode":"timer","debut":0,"intervalle":11.5,"cond":null}]}

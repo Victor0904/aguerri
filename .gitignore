@@ -1,0 +1,19 @@
+# produits de construction et données locales
+dist/
+donnees/
+node_modules/
+__pycache__/
+*.pyc
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# captures et résultats de mesure (se régénèrent en relançant les tests)
+tests/**/captures/
+tests/captures/
+tests/**/resultats/
+tests/finition/contrastes_*.json
+tests/**/*.png
+tests/**/*.jpg
+essai_jeu.html
+.env

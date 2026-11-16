@@ -1,0 +1,1 @@
+{"cfg":[{"id":"danse_des_lames","mode":"auto","debut":0,"intervalle":0,"cond":{"t":"vide","v":null}},{"id":"pas_de_l_ombre","mode":"timer","debut":0.5,"intervalle":20.5,"cond":null},{"id":"jarret_tranche","mode":"timer","debut":0.5,"intervalle":10,"cond":null},{"id":"coupe_gorge","mode":"auto","debut":0,"intervalle":0,"cond":{"t":"etat","v":"brise"}}]}

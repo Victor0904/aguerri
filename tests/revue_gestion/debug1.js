@@ -1,0 +1,10 @@
+var Sim = require('./sim.js'), X = require('./lib.js'), AG = X.AG, Ae = AG.encheres, O = X.O;
+var orig = Ae.mettreEnVente, nVentes = 0, sumV = 0, sumMise = 0, list = [];
+Ae.mettreEnVente = function (o, a) { var r = orig.apply(Ae, arguments); if (r.ok) { nVentes++; sumV += O.valeur(o); sumMise += a.mise; list.push({ q: o.qualite, niv: o.niv, V: O.valeur(o), mise: a.mise }); } return r; };
+var origR = Ae.recuperer, rec = 0; Ae.recuperer = function () { var r = origR.apply(Ae, arguments); rec += r.or; return r; };
+var S = Sim.run({ profil: 'acharne', mu: 7, sd: 2, jours: 60, seed: 107 });
+console.log('mises en vente', nVentes, 'valeur totale', Math.round(sumV), 'récupéré', rec);
+console.log(JSON.stringify(S.cumul.src), JSON.stringify(S.cumul.puits));
+var jr = Ae.journal(); console.log(jr.slice(0, 8).map(function (x) { return x.type + ' ' + x.txt; }).join('\n'));
+list.sort(function (a, b) { return b.V - a.V; }); console.log(list.slice(0, 8));
+console.log('mysteres', S.cumul.mysteres, 'mis_enchere', S.cumul.mis_enchere, 'pnj', S.cumul.vendusPnj);
