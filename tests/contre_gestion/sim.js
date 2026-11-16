@@ -238,6 +238,7 @@ function run(cfg) {
       var mp = So.moi(p).puissance; J.battus = So.bots().filter(function (b) { return b.puissance < mp; }).length; J.accessibles = So.bots().filter(function (b) { return b.puissance <= mp * 1.06; }).length;
     } catch (e) { J.err = String(e); }
     S.jours.push(J); S.cumul.temps += J.temps;
+    if (cfg.surJour) cfg.surJour(d, JSON.parse(JSON.stringify(AG.etat)), H.t);   // instantané de fin de journée (essais du contrôle des sauvegardes)
   }
   S.parts = parts; S.p = p; S.final = { total: R.total(p), rang: p.rang, etage: p.tour.max, or: AG.etat.or, puissance: R.puissance(p), fragments: R.fragments ? R.fragments() : 0, coffre: AG.etat.coffre.length, qualites: O.SLOTS.map(function (k) { return p.equip[k] ? p.equip[k].qualite : -1; }), compNiv: p.comps.equipees.map(function (c) { return R.nivComp(p, c.id); }), forgeNiv: O.SLOTS.map(function (k) { return p.equip[k] ? O.niveauForge(p.equip[k]) : 0; }), tirages: O.SLOTS.map(function (k) { return p.equip[k] ? p.equip[k].tirage : -1; }) };
   [90, 180, 330, 530, 780, 1080, 1430, 1830].forEach(function (t) { for (var i = 0; i < S.jours.length; i++) if (S.jours[i].total >= t) { S.premiers['t' + t] = i + 1; break; } });

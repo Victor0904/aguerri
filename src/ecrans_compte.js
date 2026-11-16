@@ -61,7 +61,7 @@
         el('span', { class: 'doux', text: creation ? 'Un compte garde ta partie en ligne : tu la retrouves sur ton téléphone comme sur ton ordinateur, et tu peux affronter les autres joueurs.' : 'Retrouve ta partie sur cet appareil.' }),
         champ({ id: 'cp-pseudo', nom: 'username', libelle: 'Pseudo', max: 20, auto: 'username', valeur: prm.pseudo || '', aide: creation ? '3 à 20 caractères. Les autres joueurs le verront.' : '' }),
         champ({ id: 'cp-mdp', nom: 'password', libelle: 'Mot de passe', type: 'password', max: 200, auto: creation ? 'new-password' : 'current-password', aide: creation ? 'Au moins 8 caractères.' : '' }),
-        creation ? champ({ id: 'cp-email', nom: 'email', libelle: 'E-mail (facultatif)', type: 'email', max: 120, auto: 'email', valeur: prm.email || '', aide: 'Sans e-mail, un mot de passe oublié ne peut pas être retrouvé.' }) : null,
+        creation ? champ({ id: 'cp-email', nom: 'email', libelle: 'E-mail (facultatif)', type: 'email', max: 120, auto: 'email', valeur: prm.email || '', aide: 'Si tu oublies ton mot de passe, il servira à prouver que le compte est à toi.' }) : null,
         erreur, bouton);
       v.appendChild(el('div', { style: 'flex:1;display:flex;flex-direction:column;background:#0d0a10 url(' + AG.img.decor('arene') + ') center top/cover' },
         el('div', { style: 'flex:1;display:flex;flex-direction:column;background:linear-gradient(0deg,#17121C 62%,rgba(23,18,28,.55));padding-bottom:18px' },

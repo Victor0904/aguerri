@@ -19,7 +19,7 @@ var MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; chars
 var COLLECTIONS = { arene: 1, journal: 1, encheres: 1 };
 var MAX_SAUVEGARDE = 1500000, MAX_PARTAGE = 120000, MAX_CORPS_COMPTE = 4000, COOKIE = 'ag_session';
 
-/** creer(options) -> { serveur, base, fermer } ; options : { base, dist, inscriptions, cookieSur, proxy, adminCle, maintenant } */
+/** creer(options) -> { serveur, base, fermer } ; options : { base, dist, inscriptions, cookieSur, proxy, adminCle, maintenant, sansDebit } */
 function creer(opt) {
   opt = opt || {};
   var base = require('./base.js').ouvrir(opt.base || ':memory:'), comptes = require('./comptes.js')(base), ctl = require('./controle.js'), AG = require('./regles.js');
@@ -29,12 +29,13 @@ function creer(opt) {
   // ---------- limites de débit, en mémoire (par adresse et par action)
   var debit = {};
   function limite(cle, max, fenetreMs) {
+    if (opt.sansDebit) return true;   // essais automatiques seulement
     var t = Date.now(), l = (debit[cle] || []).filter(function (x) { return t - x < fenetreMs; });
     if (l.length >= max) { debit[cle] = l; return false; }
     l.push(t); debit[cle] = l; return true;
   }
   /** Même compteur, sans consommer : vrai s'il reste de la place. */
-  function libre(cle, max, fenetreMs) { var t = Date.now(); return (debit[cle] || []).filter(function (x) { return t - x < fenetreMs; }).length < max; }
+  function libre(cle, max, fenetreMs) { if (opt.sansDebit) return true; var t = Date.now(); return (debit[cle] || []).filter(function (x) { return t - x < fenetreMs; }).length < max; }
   function compter(cle) { (debit[cle] = debit[cle] || []).push(Date.now()); }
   var menage = setInterval(function () {
     var t = Date.now(); Object.keys(debit).forEach(function (k) { if (!debit[k].length || t - debit[k][debit[k].length - 1] > 3600000) delete debit[k]; });
@@ -121,13 +122,15 @@ function creer(opt) {
     if (!etat || typeof etat !== 'object' || !Array.isArray(etat.persos)) throw comptes.erreur('sauvegarde', 'Sauvegarde illisible.', 422);
     var texte = JSON.stringify(etat);
     if (texte.length > MAX_SAUVEGARDE) throw comptes.erreur('trop_gros', 'Sauvegarde trop volumineuse.', 413);
-    var avant = q.sauvegarde.get(compte.id), ancien = null, t = maintenant();
-    if (avant) { try { ancien = JSON.parse(avant.etat); } catch (e) {} }
+    var avant = q.sauvegarde.get(compte.id), rep = q.repere.get(compte.id), ancien = null, t = maintenant();
+    if (rep) { try { ancien = JSON.parse(rep.etat); } catch (e) { rep = null; } }
     // une sauvegarde plus ancienne que celle du serveur n'écrase rien (deux appareils ouverts en même temps)
     var maj = Math.floor(Number(etat.maj) || 0);
     if (avant && maj < avant.maj) return { ok: true, garde: true, maj: avant.maj };
-    var alertes = ctl.controler(ancien, JSON.parse(texte), avant ? t - avant.recu : Infinity);
+    var alertes = ctl.controler(ancien, JSON.parse(texte), rep ? t - rep.quand : Infinity);
     q.ecrireSauvegarde.run(compte.id, texte, maj, t);
+    // le repère avance une fois par jour, ou dès qu'une anomalie est notée (elle n'est ainsi comptée qu'une fois)
+    if (!rep || alertes.length || t - rep.quand >= 86400000) q.ecrireRepere.run(compte.id, texte, t);
     var suspect = noterAlertes(compte, alertes);
     return { ok: true, maj: maj, suspect: suspect || undefined };
   }

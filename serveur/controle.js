@@ -12,17 +12,20 @@
 var AG = require('./regles.js'), R = AG.regles, O = AG.objets;
 var HEURE = 3600000, JOUR = 86400000;
 
-/** Bornes volontairement larges : un joueur réel, même excellent, reste très en dessous. */
+/** Bornes larges, mais mesurées : tests/serveur/honnetes.js fait jouer des joueurs honnêtes simulés (jusqu'à l'acharné très fort aux mini-jeux)
+    et vérifie qu'aucun n'approche ces bornes (le plus extrême reste sous la moitié). */
 var B = {
   energieParHeure: 12.5,     // un repos de 8 h rend 100 : c'est le meilleur rendement possible
   energieMarge: 60,          // énergie éveillée, arrondis, retour après une absence
   gainSeanceMax: 5,          // plafond écrit dans R.calculGain
-  gainJourMax: 60,           // les parts décroissantes du jour ne laissent pas plus, toutes caractéristiques confondues
-  orParCombat: 1.5,          // récompense d'un boss de l'étage atteint (4 étages ordinaires) × 1,5 (jour de combat) : majorant de tout combat de la tour
-  orForfait: 3000,           // quêtes, objectifs, hauts faits, arène, boss de guilde
-  orForfaitEtages: 30,       // … et la même chose exprimée en récompenses d'étage, par jour
+  gainJourMax: 45,           // les parts décroissantes du jour ne laissent pas plus, toutes caractéristiques confondues
+  etagesParCombat: 0.25,     // au plus un nouvel étage tous les quatre combats possibles (plancher : 6 étages)
+  orParCombat: 0.4,          // part de la récompense d'un boss de l'étage atteint, par combat possible
+  orForfait: 1500,           // quêtes, objectifs, hauts faits, arène, boss de guilde
+  orForfaitEtages: 12,       // … et la même chose exprimée en récompenses d'étage, par jour
   objetMarge: 1.25,          // tolérance sur les bonus d'un objet
-  graines: 12                // combats rejoués pour vérifier un étage
+  graines: 12,               // combats rejoués pour vérifier un étage
+  resteMax: 0.4              // … et part de vie que l'ennemi ne doit pas garder dans tous ces rejeux
 };
 
 function fini(x) { return typeof x === 'number' && isFinite(x); }
@@ -83,20 +86,25 @@ function objetsDe(etat) {
 function valeurObjets(l) { var t = 0; l.forEach(function (o) { try { t += O.valeur(o) || 0; } catch (e) {} }); return t; }
 
 // ---------- combat rejoué
-function gagneEtage(p, n) {
-  var c, e; try { c = R.combattant(p, { usage: 'tour' }); e = AG.tour.etage(n).combattant; } catch (x) { return true; }
+/** Rejoue l'étage n avec le personnage reçu et renvoie la plus petite part de vie laissée à l'ennemi (0 = au moins une victoire).
+    Un joueur honnête a pu gagner sur un coup de chance qu'aucun rejeu ne retrouve : on ne s'inquiète que si l'ennemi garde beaucoup de vie dans TOUS les rejeux. */
+function resteEnnemi(p, n) {
+  var c, e, mini = 1; try { c = R.combattant(p, { usage: 'tour' }); e = AG.tour.etage(n).combattant; } catch (x) { return 0; }
   for (var g = 0; g < B.graines; g++) {
-    var r; try { r = AG.combat.simuler(c, e, 90001 + 7919 * g + n, { sansJournal: true }); } catch (x) { return true; }
-    if (r.vainqueur === 'a') return true;
+    var r; try { r = AG.combat.simuler(c, e, 90001 + 7919 * g + n, { sansJournal: true }); } catch (x) { return 0; }
+    if (r.vainqueur === 'a') return 0;
+    var f = r.b && r.b.pvMax ? r.b.pvFin / r.b.pvMax : 0; if (f < mini) mini = f;
   }
-  return false;
+  return mini;
 }
 
 function persoNeuf() { var s = {}; AG.STATS.forEach(function (k) { s[k] = 5; }); return { stats: s, energie: AG.ENERGIE_MAX, rang: 0, tour: { max: 0 } }; }
 
-/** controler(ancien, neuf, dtMs) -> [ { gravite, motif, detail } ]
-    `ancien` : dernier état accepté (ou null), `neuf` : état reçu, `dtMs` : temps écoulé au serveur depuis l'ancien (Infinity pour un premier envoi). */
-function controler(ancien, neuf, dtMs) {
+/** controler(repere, neuf, dtMs) -> [ { gravite, motif, detail } ]
+    `repere` : état de référence gardé par le serveur (ou null), `neuf` : état reçu, `dtMs` : temps écoulé AU SERVEUR depuis le repère (Infinity pour un premier envoi).
+    Le repère n'est pas la sauvegarde précédente mais un état fixé au plus une fois par jour : les gains sont donc comptés en cumulé sur la journée,
+    et découper une triche en mille petites sauvegardes ne la fait pas passer. `mesure`, s'il est fourni, reçoit les rapports gain / borne (essais). */
+function controler(ancien, neuf, dtMs, mesure) {
   var al = [], gardeEtat = AG.etat;
   try {
     if (!neuf || typeof neuf !== 'object' || !Array.isArray(neuf.persos)) { A(al, 2, 'sauvegarde illisible'); return al; }
@@ -130,23 +138,28 @@ function controler(ancien, neuf, dtMs) {
       for (var id in niv) if (!fini(niv[id]) || niv[id] < 0 || niv[id] > 20) { A(al, 2, 'niveau de compétence impossible', nom + ' : ' + id + ' ' + niv[id]); break; }
 
       if (premier) {   // premier envoi : rien à comparer, seul un état cohérent en lui-même est exigé
-        if (max > 0 && !gagneEtage(p, max)) A(al, 1, 'étage hors de portée du personnage', nom + ' : étage ' + max);
+        if (max > 0 && resteEnnemi(p, max) > B.resteMax) A(al, 1, 'étage hors de portée du personnage', nom + ' : étage ' + max);
         return;
       }
       // énergie disponible depuis la dernière sauvegarde -> nombre d'actions possibles
-      var energie = (fini(a.energie) ? a.energie : AG.ENERGIE_MAX) + B.energieParHeure * heures + B.energieMarge;
+      var energie = AG.ENERGIE_MAX + B.energieParHeure * heures + B.energieMarge;   // jamais l'énergie écrite dans la sauvegarde : le joueur pourrait la modifier
       var seances = Math.floor(energie / AG.COUT_SEANCE) + 2, combats = Math.floor(energie / AG.COUT_COMBAT) + 2;
       combatsMax += combats;
       // caractéristiques
-      var dTot = tot - totalDe(a), borneTot = Math.min(seances * B.gainSeanceMax, B.gainJourMax * (jours + 1)) + 5;
+      var dTot = tot - totalDe(a), borneTot = Math.min(seances * B.gainSeanceMax, B.gainJourMax * (jours + 0.5)) + 10;
+      if (mesure) { mesure.stats = Math.max(mesure.stats || 0, dTot / borneTot); mesure.etages = Math.max(mesure.etages || 0, (max - Math.floor(Number(a.tour && a.tour.max) || 0)) / Math.max(6, Math.ceil(combats * B.etagesParCombat))); }
       if (dTot > borneTot * 3) A(al, 2, 'caractéristiques gagnées trop vite', nom + ' : +' + dTot.toFixed(1) + ' en ' + heures.toFixed(1) + ' h (au plus ' + borneTot.toFixed(0) + ')');
       else if (dTot > borneTot) A(al, 1, 'caractéristiques gagnées très vite', nom + ' : +' + dTot.toFixed(1) + ' en ' + heures.toFixed(1) + ' h (au plus ' + borneTot.toFixed(0) + ')');
       AG.STATS.forEach(function (s) { if (fini(a.stats[s]) && p.stats[s] < a.stats[s] - 0.011) A(al, 1, 'caractéristique en baisse', nom + ' : ' + s); });
       // tour
       var dMax = max - Math.floor(Number(a.tour && a.tour.max) || 0);
-      if (dMax > combats * 3) A(al, 2, 'étages gravis trop vite', nom + ' : +' + dMax + ' en ' + heures.toFixed(1) + ' h');
-      else if (dMax > combats) A(al, 1, 'étages gravis très vite', nom + ' : +' + dMax + ' en ' + heures.toFixed(1) + ' h');
-      if (dMax > 0 && !gagneEtage(p, max)) A(al, 1, 'étage hors de portée du personnage', nom + ' : étage ' + max + ', aucune victoire sur ' + B.graines + ' combats rejoués');
+      var borneEt = Math.max(6, Math.ceil(combats * B.etagesParCombat));
+      if (dMax > borneEt * 3) A(al, 2, 'étages gravis trop vite', nom + ' : +' + dMax + ' en ' + heures.toFixed(1) + ' h (au plus ' + borneEt + ')');
+      else if (dMax > borneEt) A(al, 1, 'étages gravis très vite', nom + ' : +' + dMax + ' en ' + heures.toFixed(1) + ' h (au plus ' + borneEt + ')');
+      if (dMax > 0) {
+        var reste = resteEnnemi(p, max); if (mesure) mesure.reste = Math.max(mesure.reste || 0, reste);
+        if (reste > B.resteMax) A(al, 1, 'étage hors de portée du personnage', nom + ' : étage ' + max + ', l\'ennemi garde au moins ' + Math.round(reste * 100) + ' % de sa vie sur ' + B.graines + ' combats rejoués');
+      }
     });
 
     // objets
@@ -165,6 +178,7 @@ function controler(ancien, neuf, dtMs) {
       objets.forEach(function (o) { if (o && o.id) restes[o.id] = 1; });
       objetsDe(ancien).forEach(function (o) { if (o && o.id && !restes[o.id]) partis.push(o); });
       var borneOr = combatsMax * recMax * B.orParCombat + valeurObjets(partis) * 2 + (B.orForfait + B.orForfaitEtages * recMax / 4) * (jours + 1);
+      if (mesure) mesure.or = Math.max(mesure.or || 0, dOr / borneOr);
       if (dOr > borneOr * 5 && dOr > 20000) A(al, 2, 'or gagné trop vite', '+' + Math.round(dOr) + ' en ' + heures.toFixed(1) + ' h (au plus ' + Math.round(borneOr) + ')');
       else if (dOr > borneOr) A(al, 1, 'or gagné très vite', '+' + Math.round(dOr) + ' en ' + heures.toFixed(1) + ' h (au plus ' + Math.round(borneOr) + ')');
     }

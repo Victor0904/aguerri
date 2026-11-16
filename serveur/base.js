@@ -1,5 +1,5 @@
 /* Aguerri — base de données du serveur (SQLite intégré à Node, un seul fichier).
-   Tables : comptes, sessions, sauvegardes (une par compte), partages (documents publics : arène, journal, enchères), controles (journal de l'anti-triche). */
+   Tables : comptes, sessions, sauvegardes (une par compte), reperes (état de référence du contrôle, un par compte), partages (documents publics : arène, journal, enchères), controles (journal de l'anti-triche). */
 'use strict';
 var fs = require('fs'), path = require('path');
 var DatabaseSync;
@@ -11,6 +11,7 @@ var SCHEMA = [
   'CREATE TABLE IF NOT EXISTS sessions (jeton TEXT PRIMARY KEY, compte TEXT NOT NULL, cree INTEGER NOT NULL, expire INTEGER NOT NULL)',
   'CREATE INDEX IF NOT EXISTS sessions_compte ON sessions (compte)',
   'CREATE TABLE IF NOT EXISTS sauvegardes (compte TEXT PRIMARY KEY, etat TEXT NOT NULL, maj INTEGER NOT NULL, recu INTEGER NOT NULL)',
+  'CREATE TABLE IF NOT EXISTS reperes (compte TEXT PRIMARY KEY, etat TEXT NOT NULL, quand INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS partages (collection TEXT NOT NULL, compte TEXT NOT NULL, donnees TEXT NOT NULL, maj INTEGER NOT NULL, PRIMARY KEY (collection, compte))',
   'CREATE TABLE IF NOT EXISTS controles (id INTEGER PRIMARY KEY AUTOINCREMENT, compte TEXT NOT NULL, quand INTEGER NOT NULL, gravite INTEGER NOT NULL, motif TEXT NOT NULL, detail TEXT)',
   'CREATE INDEX IF NOT EXISTS controles_compte ON controles (compte, quand)'
@@ -39,6 +40,9 @@ exports.ouvrir = function (chemin) {
   P('sauvegarde', 'SELECT etat, maj, recu FROM sauvegardes WHERE compte = ?');
   P('ecrireSauvegarde', 'INSERT INTO sauvegardes (compte, etat, maj, recu) VALUES (?, ?, ?, ?) ON CONFLICT (compte) DO UPDATE SET etat = excluded.etat, maj = excluded.maj, recu = excluded.recu');
   P('supprimerSauvegarde', 'DELETE FROM sauvegardes WHERE compte = ?');
+  P('repere', 'SELECT etat, quand FROM reperes WHERE compte = ?');
+  P('ecrireRepere', 'INSERT INTO reperes (compte, etat, quand) VALUES (?, ?, ?) ON CONFLICT (compte) DO UPDATE SET etat = excluded.etat, quand = excluded.quand');
+  P('supprimerRepere', 'DELETE FROM reperes WHERE compte = ?');
   P('ecrirePartage', 'INSERT INTO partages (collection, compte, donnees, maj) VALUES (?, ?, ?, ?) ON CONFLICT (collection, compte) DO UPDATE SET donnees = excluded.donnees, maj = excluded.maj');
   P('partages', 'SELECT p.compte, p.donnees, p.maj FROM partages p JOIN comptes c ON c.id = p.compte WHERE p.collection = ? AND (c.suspect = 0 OR p.compte = ?) ORDER BY p.maj DESC LIMIT ?');
   P('supprimerPartages', 'DELETE FROM partages WHERE compte = ?');
@@ -54,7 +58,7 @@ exports.ouvrir = function (chemin) {
     /** Efface un compte et tout ce qui lui appartient. */
     effacerCompte: function (id) {
       db.exec('BEGIN');
-      try { q.fermerSessions.run(id); q.supprimerSauvegarde.run(id); q.supprimerPartages.run(id); q.supprimerControles.run(id); q.supprimerCompte.run(id); db.exec('COMMIT'); }
+      try { q.fermerSessions.run(id); q.supprimerSauvegarde.run(id); q.supprimerRepere.run(id); q.supprimerPartages.run(id); q.supprimerControles.run(id); q.supprimerCompte.run(id); db.exec('COMMIT'); }
       catch (e) { db.exec('ROLLBACK'); throw e; }
     }
   };
