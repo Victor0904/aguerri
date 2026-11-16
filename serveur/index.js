@@ -107,6 +107,24 @@ function creer(opt) {
     });
   }
 
+  /** Nettoie tout document publié aux autres joueurs : chaque chaîne perd ses chevrons et ses caractères de contrôle et est raccourcie ;
+      profondeur et taille des listes bornées. Les écrans écrivent déjà ces textes sans les interpréter : c'est une seconde barrière. */
+  function nettoyer(v, prof) {
+    prof = prof || 0;
+    if (typeof v === 'string') return v.replace(/[<>\u0000-\u001f\u007f\u2028\u2029]/g, '').slice(0, 200);
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    if (typeof v === 'boolean' || v === null) return v;
+    if (prof > 8 || typeof v !== 'object') return null;
+    if (Array.isArray(v)) return v.slice(0, 200).map(function (x) { return nettoyer(x, prof + 1); });
+    var o = {}, n = 0;
+    for (var k in v) { if (!Object.prototype.hasOwnProperty.call(v, k) || k === '__proto__' || k === 'constructor' || k === 'prototype' || ++n > 80) continue; o[nettoyer(String(k)).slice(0, 40)] = nettoyer(v[k], prof + 1); }
+    return o;
+  }
+  function memeCle(a, b) {
+    var x = Buffer.from(String(a || '')), y = Buffer.from(String(b || ''));
+    return x.length === y.length && x.length > 0 && require('crypto').timingSafeEqual(x, y);
+  }
+
   // ---------- sauvegarde et contrôle
   function noterAlertes(compte, alertes) {
     if (!alertes.length) return false;
@@ -148,7 +166,7 @@ function creer(opt) {
       }) };
     }
     if (!doc) throw comptes.erreur('partage', 'Document refusé.', 422);
-    doc.maj = maintenant();
+    doc = nettoyer(doc); doc.maj = maintenant();
     var texte = JSON.stringify(doc);
     if (texte.length > MAX_PARTAGE) throw comptes.erreur('trop_gros', 'Document trop volumineux.', 413);
     q.ecrirePartage.run(collection, compte.id, texte, doc.maj);
@@ -181,7 +199,7 @@ function creer(opt) {
 
     // administration : journal de l'anti-triche
     if (chemin.indexOf('/api/admin/') === 0) {
-      if (!opt.adminCle || req.headers['x-admin-cle'] !== opt.adminCle) return refus(res, 404, 'introuvable', 'Page introuvable.');
+      if (!opt.adminCle || !memeCle(req.headers['x-admin-cle'], opt.adminCle)) return refus(res, 404, 'introuvable', 'Page introuvable.');
       if (chemin === '/api/admin/controles' && m === 'GET') return json(res, 200, { suspects: q.suspects.all(), controles: q.controles.all(200), comptes: q.nbComptes.get().n });
       if (chemin === '/api/admin/blanchir' && m === 'POST') { var cb = await lireCorps(req, 2000); q.marquer.run(0, null, String(cb.compte || '')); q.supprimerControles.run(String(cb.compte || '')); return json(res, 200, { ok: true }); }
       return refus(res, 404, 'introuvable', 'Page introuvable.');

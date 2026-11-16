@@ -95,6 +95,12 @@ function partieNeuve(nom, cls) {
   ok(de && de.ventes.length === 1 && de.ventes[0].objet.niv === 3 && de.ventes[0].mise === 50, 'vente publiée telle qu\'elle est dans la sauvegarde ; la vente inventée est écartée');
   ok(de && de.offres.length === 0, 'offre sans or engagé écartée');
 
+  // un nom de personnage piégé ne sort pas tel quel vers les autres joueurs
+  var cx = new Client(); await cx.appel('POST', '/api/inscription', { pseudo: 'Maelle', motDePasse: 'motdepasse3' });
+  var eX = partieNeuve('<img src=x onerror=alert(1)>'); await cx.appel('PUT', '/api/sauvegarde', { etat: eX }); await cx.appel('PUT', '/api/partage/arene', { donnees: {} });
+  r = await b.appel('GET', '/api/partage/arene'); var fx = r.corps.docs.filter(function (d) { return /onerror/.test(d.nom); })[0];
+  ok(fx && fx.nom.indexOf('<') < 0 && fx.nom.indexOf('>') < 0 && JSON.stringify(fx).indexOf('<img') < 0, 'un nom de personnage piégé est nettoyé avant publication (' + (fx && fx.nom) + ')');
+
   console.log('=== anti-triche ===');
   horloge.t += 3600000;   // une heure plus tard
   var legit = JSON.parse(JSON.stringify(eA)); legit.maj = horloge.t; legit.persos[0].stats.force += 0.6; legit.persos[0].tour.max = 1; legit.or += 26;

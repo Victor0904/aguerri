@@ -23,7 +23,7 @@ def creer_perso(page, nom):
 
 port = port_libre(); base = os.path.join(tempfile.mkdtemp(), 'essai.sqlite'); URL = 'http://127.0.0.1:%d/' % port
 subprocess.run(['node', os.path.join(RACINE, 'outils', 'construire.js')], check=True, stdout=subprocess.DEVNULL)
-srv = subprocess.Popen(['node', '--disable-warning=ExperimentalWarning', os.path.join(RACINE, 'serveur', 'index.js')], env=dict(os.environ, PORT=str(port), AG_BASE=base), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+srv = subprocess.Popen(['node', '--disable-warning=ExperimentalWarning', os.path.join(RACINE, 'serveur', 'index.js')], env=dict(os.environ, PORT=str(port), AG_BASE=base, AG_ADMIN_CLE='cle-essai'), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 for _ in range(50):
     try: urllib.request.urlopen(URL + 'api/sante', timeout=1); break
     except Exception: time.sleep(0.2)
@@ -101,6 +101,8 @@ try:
         verifier('compte supprimé : écran de compte', ecran(p3) == 'compte' and api(p3, 'api/moi')['compte'] is None, ecran(p3))
         toucher(p3, 'J\'ai déjà un compte'); remplir(p3, '#cp-pseudo', 'Garin'); remplir(p3, '#cp-mdp', 'motdepasse-garin'); toucher(p3, 'Me connecter', 1200)
         verifier('le compte supprimé n\'existe plus', ecran(p3) == 'compte' and 'incorrect' in p3.locator('#cp-erreur').inner_text())
+        req = urllib.request.Request(URL + 'api/admin/controles', headers={'X-Admin-Cle': 'cle-essai'}); adm = json.loads(urllib.request.urlopen(req, timeout=5).read())
+        verifier('aucun de ces joueurs honnêtes n\'a été inquiété par l\'anti-triche', not adm['controles'] and not adm['suspects'], json.dumps(adm['controles'])[:300])
         verifier('aucune erreur de console', not (e1 + e2 + e3 + e4), str((e1 + e2 + e3 + e4)[:4]))
         nav.close()
 finally:

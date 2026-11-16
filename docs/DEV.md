@@ -301,3 +301,21 @@ Nouveaux champs d'état, tous facultatifs et tolérés absents : `AG.etat.vu` (d
 - Compétences : niveau maximal 20 (`NIV_MAX` dans competences.js) ; au-delà de 10, le coût monte de 20 % par niveau ; les niveaux 11 à 20 comptent dans la puissance affichée, les 48 personnages gérés et le boss.
 - Social : les 48 bots progressent chaque jour de façon déterministe (`So.bots()`, rythmes `RYTHMES`, aucun plafond commun, même les « stagnants » avancent lentement ; un débutant a au moins 2 adversaires à sa portée sur 3 pendant ses 30 premiers combats, `So.aPortee`) ; boss de guilde (points de vie calculés sur un personnage standard du rang, non manipulables : `So._pvBoss`) avec prime (`So.primeBoss`, `So.verifierBoss`).
 - Objectifs : `AG.objectifs` (`semaine(p)`, `reclamer`, `reclamerTout`, `hautsFaits`, `aRecuperer`, `signal(p, type, n)`) ; les événements viennent de `AG.quetes.signal` et de `etat.js`. Écran `objectifs`, accessible depuis la chambre.
+
+## 12. Serveur du jeu (comptes, sauvegarde, anti-triche)
+
+Le jeu tourne dans l'artefact Claude ou derrière son propre serveur (`serveur/`, Node sans dépendance, SQLite intégré). Le navigateur ne voit
+qu'une seule interface, `AG.store` (src/etat.js) : `initNuage`, `pousser`, `publier(collection, donnees)`, `lister(collection)`.
+`AG.store.mode` vaut `'artefact'` ou `'serveur'` ; `AG.store.nuage` vaut `'attente'`, `'actif'`, `'absent'` ou `'deconnecte'`
+(serveur joignable, personne de connecté). Tout nouveau besoin de données partagées passe par ces quatre fonctions, jamais par un appel direct.
+
+- **Routes** (`serveur/index.js`) : `/api/moi`, `/api/inscription`, `/api/connexion`, `/api/deconnexion`, `/api/mot-de-passe`, `/api/compte`,
+  `/api/sauvegarde` (GET, PUT), `/api/partage/<arene|journal|encheres>` (GET, PUT), `/api/admin/controles`.
+  Toute écriture exige l'en-tête `X-Aguerri: 1` et la même origine.
+- **Écrans** : `src/ecrans_compte.js` (écran `compte`, `AG.blocCompte()` dans les réglages). Ils n'apparaissent qu'en mode serveur.
+- **Règles côté serveur** : `serveur/regles.js` charge les fichiers de `src/` sans écran. Une règle modifiée dans `src/` l'est donc aussi
+  pour le contrôle : relancer `node tests/serveur/honnetes.js` après tout changement de progression (gains, énergie, récompenses, objets),
+  car une règle plus généreuse peut rapprocher un joueur honnête des bornes de `serveur/controle.js`.
+- **Contrôle** (`serveur/controle.js`) : bornes dans `B`, mesurées par `tests/serveur/honnetes.js` (aucune alerte tolérée) et
+  `tests/serveur/tricheurs.js`. Une sauvegarde n'est jamais refusée ; les anomalies vont dans la table `controles`.
+- **Nouvelle collection partagée** : l'ajouter à `COLLECTIONS` et à `recevoirPartage` (serveur/index.js), et la déclarer dans l'artefact.

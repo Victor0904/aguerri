@@ -1,0 +1,8 @@
+node_modules
+dist
+donnees
+tests
+docs
+images_sources
+.git
+*.sqlite*
