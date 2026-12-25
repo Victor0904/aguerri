@@ -69,7 +69,7 @@ def parcours(pw, w, h):
     toucher(page, 'Combattre', attente=1500); cap(page, 'combat', w)
     toucher(page, 'Passer', attente=1200); cap(page, 'combat_fin', w)
     corps = page.inner_text('#app').replace('\n', ' | ')
-    verifier('fin de combat : objectif suivant', 'Objectif' in corps and 'épreuve du rang C' in corps, corps[-260:])
+    verifier('fin de combat : objectif suivant', 'Objectif' in corps and 'épreuve du rang C' in corps.replace('\u00a0', ' '), corps[-260:])
     page.evaluate("document.querySelectorAll('.voile').forEach(v => v.remove()); AG.aller('chambre', null, {racine: true})"); page.wait_for_timeout(500)
     page.evaluate("(() => { const p = AG.perso(), O = AG.objets; if (!O.SLOTS.some(sl => !p.equip[sl] && AG.etat.coffre.some(o => o.slot === sl))) { const sl = O.SLOTS.find(x => !p.equip[x]); if (sl) AG.etat.coffre.push(O.generer({rang: 0, niv: 1, qualite: 1, slot: sl, graine: 31})); } AG.aller('chambre', null, {racine: true}); })()"); page.wait_for_timeout(500)
     if 'étape 3 sur 5' in (guide(page) or ''):
