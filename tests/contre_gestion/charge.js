@@ -4,7 +4,7 @@ process.env.TZ = 'Europe/Paris';
 global.window = global;
 global.localStorage = { getItem: function () { return null; }, setItem: function () {}, removeItem: function () {} };
 var path = require('path'), AVANT = !!process.env.AVANT, src = process.env.SRC ? path.resolve(process.env.SRC) : AVANT ? path.join(__dirname, '..', '..', '..', 'sauvegarde_avant_corrections', 'src') : path.join(__dirname, '..', '..', 'src');
-['base.js', 'combat.js', 'competences.js', 'tour.js', 'objets.js', 'etat.js', 'profondeurs.js', 'social.js', 'encheres.js', 'objectifs.js'].forEach(function (f) { if (AVANT && (f === 'objectifs.js' || f === 'profondeurs.js')) return; require(path.join(src, f)); });
+['base.js', 'combat.js', 'competences.js', 'tour.js', 'objets.js', 'etat.js', 'profondeurs.js', 'bestiaire.js', 'social.js', 'encheres.js', 'objectifs.js'].forEach(function (f) { if (AVANT && (f === 'objectifs.js' || f === 'profondeurs.js' || f === 'bestiaire.js')) return; require(path.join(src, f)); });
 var AG = global.AG;
 var T0 = new Date(2026, 10, 16, 8, 0, 0).getTime();   // lundi 16 nov. 2026, 8 h
 var H = { t: T0 };

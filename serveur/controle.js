@@ -115,7 +115,7 @@ function controler(ancien, neuf, dtMs, mesure) {
     if (!fini(neuf.or) || neuf.or < 0 || neuf.or > 1e9) A(al, 2, 'or illisible', String(neuf.or));
     if (neuf.fragments != null && (!fini(neuf.fragments) || neuf.fragments < 0 || neuf.fragments > 1e8)) A(al, 2, 'fragments illisibles', String(neuf.fragments));
 
-    var combatsMax = 0, recMax = orEtage(1), rangMax = 0, anciens = {};
+    var combatsMax = 0, orEtoiles = 0, recMax = orEtage(1), rangMax = 0, anciens = {};
     if (!premier) ancien.persos.forEach(function (p) { if (p && p.id) anciens[p.id] = p; });
     neuf.persos.forEach(function (p) {
       if (!p || typeof p !== 'object' || !p.stats || !p.tour) { A(al, 2, 'personnage illisible'); return; }
@@ -131,6 +131,14 @@ function controler(ancien, neuf, dtMs, mesure) {
       // l'étage demande son rang
       if (max > 0 && AG.tour.rangRequis(max) > rang) A(al, 2, 'étage sans le rang requis', nom + ' : étage ' + max + ' au rang ' + AG.RANGS[rang]);
       if (max > 0) recMax = Math.max(recMax, orEtage(max + 1));
+      // étoiles : trois au plus par étage vaincu, et aucune récompense de palier sans les étoiles qu'elle demande
+      var et = p.tour.et, rs = p.tour.rs && typeof p.tour.rs === 'object' ? p.tour.rs : {}, sansEtoiles = false;
+      if (et != null && (typeof et !== 'string' || !/^[0-7]*$/.test(et) || et.replace(/0+$/, '').length > max)) A(al, 2, 'étoiles impossibles', nom);
+      Object.keys(rs).forEach(function (k) {
+        var m = /^([0-9])\.([01])$/.exec(k); if (!m || AG.bestiaire.section(p, +m[1]) < AG.bestiaire.PALIERS[+m[2]]) { sansEtoiles = true; return; }
+        if (!(a.tour && a.tour.rs && a.tour.rs[k])) orEtoiles += AG.bestiaire.recompense(+m[1], +m[2]).or;
+      });
+      if (sansEtoiles) A(al, 2, 'récompense d\'étoiles sans les étoiles', nom);
       // reliques et compétences
       var nr = Math.floor(Number(p.reliques) || 0);
       if (nr < 0 || nr > AG.RELIQUES.length || (nr > 0 && AG.RELIQUES[nr - 1].rang > rang)) A(al, 2, 'relique sans le rang requis', nom);
@@ -156,6 +164,9 @@ function controler(ancien, neuf, dtMs, mesure) {
       var borneEt = Math.max(6, Math.ceil(combats * B.etagesParCombat));
       if (dMax > borneEt * 3) A(al, 2, 'étages gravis trop vite', nom + ' : +' + dMax + ' en ' + heures.toFixed(1) + ' h (au plus ' + borneEt + ')');
       else if (dMax > borneEt) A(al, 1, 'étages gravis très vite', nom + ' : +' + dMax + ' en ' + heures.toFixed(1) + ' h (au plus ' + borneEt + ')');
+      var changes = 0; for (var ne = 1; ne <= Math.min(max, 100); ne++) if (AG.bestiaire.etoiles(p, ne) !== (a.tour ? AG.bestiaire.etoiles(a, ne) : 0)) changes++;
+      if (mesure) mesure.etoiles = Math.max(mesure.etoiles || 0, changes / combats);
+      if (changes > combats + dMax) A(al, 1, 'étoiles gagnées trop vite', nom + ' : ' + changes + ' étages en ' + heures.toFixed(1) + ' h (au plus ' + (combats + dMax) + ')');
       if (dMax > 0) {
         var reste = resteEnnemi(p, max); if (mesure) mesure.reste = Math.max(mesure.reste || 0, reste);
         if (reste > B.resteMax) A(al, 1, 'étage hors de portée du personnage', nom + ' : étage ' + max + ', l\'ennemi garde au moins ' + Math.round(reste * 100) + ' % de sa vie sur ' + B.graines + ' combats rejoués');
@@ -177,7 +188,7 @@ function controler(ancien, neuf, dtMs, mesure) {
       var dOr = neuf.or - ancien.or, restes = {}, partis = [];
       objets.forEach(function (o) { if (o && o.id) restes[o.id] = 1; });
       objetsDe(ancien).forEach(function (o) { if (o && o.id && !restes[o.id]) partis.push(o); });
-      var borneOr = combatsMax * recMax * B.orParCombat + valeurObjets(partis) * 2 + (B.orForfait + B.orForfaitEtages * recMax / 4) * (jours + 1);
+      var borneOr = combatsMax * recMax * B.orParCombat + valeurObjets(partis) * 2 + (B.orForfait + B.orForfaitEtages * recMax / 4) * (jours + 1) + orEtoiles;
       if (mesure) mesure.or = Math.max(mesure.or || 0, dOr / borneOr);
       if (dOr > borneOr * 5 && dOr > 20000) A(al, 2, 'or gagné trop vite', '+' + Math.round(dOr) + ' en ' + heures.toFixed(1) + ' h (au plus ' + Math.round(borneOr) + ')');
       else if (dOr > borneOr) A(al, 1, 'or gagné très vite', '+' + Math.round(dOr) + ' en ' + heures.toFixed(1) + ' h (au plus ' + Math.round(borneOr) + ')');

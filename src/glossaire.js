@@ -79,7 +79,7 @@
   var GROUPES = [
     ['Progression', ['caractéristique', 'rang', 'épreuve', 'énergie', 'séance', 'niveau', 'part du jour', 'programme du jour', 'bien reposé', 'avantage de race', 'bonus de guilde', 'puissance', 'classe', 'quête', 'objectif de la semaine', 'haut fait']],
     ['Combat', ['points de vie', 'mana', 'recharge', 'coup critique', 'esquive', 'bouclier', 'compétence', 'emplacement', 'préréglage', 'état', 'marqué', 'gelé', 'brisé', 'enflammé', 'sonné', 'épuisement', 'combo', 'lancer à vide', 'mode automatique', 'priorité', 'timer', 'condition de lancer']],
-    ['Tour et arène', ['tour', 'étage', 'étage du jour', 'boss', 'section', 'butin', 'mannequin', 'profondeurs', 'gardien', 'écho', 'besace', 'bénédiction', 'résonance', 'pacte', 'arène', 'ligue', 'guilde']],
+    ['Tour et arène', ['tour', 'étage', 'étage du jour', 'boss', 'section', 'butin', 'étoiles', 'bestiaire', 'mannequin', 'profondeurs', 'gardien', 'écho', 'besace', 'bénédiction', 'résonance', 'pacte', 'arène', 'ligue', 'guilde']],
     ['Équipement', ['coffre', 'qualité', 'niveau d\'objet', 'tirage', 'prérequis', 'forge', 'fragments de forge', 'objet mystère', 'hôtel des ventes']]
   ];
 
@@ -137,6 +137,8 @@
     'mannequin': ['Mannequin', 'Un adversaire d\'entraînement qui n\'attaque pas, pour tester tes réglages de compétences sans risque.'],
     'profondeurs': ['Profondeurs', function () { var P = AG.profondeurs; return 'La descente sous la tour, ouverte après l\'étage ' + P.OUVERTURE + '. Tu enchaînes les profondeurs sans récupérer ta vie, et tu remontes quand tu veux. Une descente par jour est récompensée (' + P.COUT + ' énergie) ; les autres sont libres.'; }],
     'gardien': ['Gardien', function () { return 'Un boss de la tour qui barre la route toutes les ' + AG.profondeurs.GARDIEN + ' profondeurs. Sa chute rapporte beaucoup d\'or, des fragments ou un objet, et une bénédiction rare ou épique.'; }],
+    'étoiles': ['Étoiles', function () { return 'Trois par étage de la tour : vaincre, garder au moins la moitié de sa vie, finir assez vite (la durée dépend de ta classe). Elles peuvent venir de combats différents. À ' + AG.bestiaire.PALIERS[0] + ' puis ' + AG.bestiaire.PALIERS[1] + ' étoiles, un chapitre offre une récompense.'; }],
+    'bestiaire': ['Bestiaire', 'Le livre des cent adversaires de la tour, en dix chapitres. Une page s\'écrit la première fois que tu vaincs quelqu\'un, dans la tour ou dans les Profondeurs.'],
     'écho': ['Écho', 'Le reflet d\'un ennemi de la tour, croisé dans les Profondeurs. Il garde sa mécanique, mais sa force dépend de la profondeur et de ton propre niveau.'],
     'besace': ['Besace', function () { return 'L\'or ramassé pendant une descente. Remonter le met tout entier dans ta bourse ; tomber n\'en laisse que ' + pc(AG.profondeurs.CHUTE) + '.'; }],
     'bénédiction': ['Bénédiction', 'Un don reçu après chaque combat des Profondeurs, à choisir parmi trois. Il dure jusqu\'à la fin de la descente ; certaines bénédictions se renforcent si tu les reprends.'],

@@ -350,3 +350,16 @@ Pièces modales écrites en notes (`chant`, `accords`) et jouées par des instru
 Silence pendant les mini-jeux et quand la page est cachée. Réglages facultatifs : `reglages.musique`, `volMusique`, `volSons`, `vibrations` ;
 après un changement, appeler `AG.musique.appliquer()`. `AG.vibrer(motif)` est sans effet si l'appareil ne vibre pas ou si le joueur l'a coupé.
 Mesure des niveaux : `python3 tests/musique.py [dossier]` (écrit aussi les pièces en .wav).
+
+## 16. Bestiaire, étoiles et récit (`src/bestiaire.js`, `src/ecrans_bestiaire.js`)
+
+- **Étoiles** : trois par étage de 1 à 100 (vaincre ; garder la moitié de sa vie ; finir en `duree(n, classe)` secondes), cumulées d'un combat à l'autre.
+  `R.finEtage` appelle `AG.bestiaire.noter` et renvoie `etoiles: { masque, nouvelles }`. État facultatif : `p.tour.et` (un chiffre 0 à 7 par étage).
+  Une ancienne sauvegarde vaut une étoile par étage vaincu. Mesure des seuils : `node tests/etoiles.js` (environ 4 % de triples au premier passage, 45 % à
+  1,2 fois le total attendu, 85 % à 1,5 fois ; les classes lentes ont plus de temps, `RYTHME`).
+- **Paliers** : à 15 et 30 étoiles d'une section, `recevoir(p, section, palier)` (or et fragments, puis or et objet Épique ou mieux ; voir `recompense`).
+  Reçus dans `p.tour.rs`. Le serveur vérifie que les étoiles existent et ajoute l'or des paliers à sa borne (`serveur/controle.js`).
+- **Récit** : `SECTIONS[s]` = `recit` (arrivée), `avant` (réplique du boss, montrée dans la fiche et au début du combat par `o.replique`), `apres` (bilan de
+  la première victoire). `p.tour.lu` = nombre de chapitres lus. `B.lore(n)` : portrait de chaque adversaire.
+- **Interface** : `ui.etoiles(masque, taille, nouvelles)`, `ui.conditionsEtoiles(n, masque, classe)`. Écran `bestiaire`, paramètre `section` (0 à 9), classes `bt-*`.
+- Essais : `node tests/bestiaire.js`, `python3 tests/bestiaire_ui.py [largeur] [hauteur]`.

@@ -101,8 +101,9 @@ Limites connues :
 
 ```
 npm test                         essais du serveur (API, anti-triche, parcours navigateur si Python + Playwright sont installés)
-bash tests/tout.sh               les 22 parcours automatiques du jeu (Python + Playwright + Chrome)
+bash tests/tout.sh               les 24 parcours automatiques du jeu (Python + Playwright + Chrome)
 node tests/profondeurs.js 60       règles et équilibre des Profondeurs
+node tests/bestiaire.js           règles du bestiaire et des étoiles
 python3 tests/musique.py         niveaux de la musique et pièce de chaque écran
 node tests/equilibre.js classes 150 60,300,1000,2000 3,4,5      équilibre des classes
 ```

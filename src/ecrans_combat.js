@@ -73,6 +73,9 @@
     '@keyframes cb-bond{0%{opacity:0;margin-top:10px;scale:.3}14%{opacity:1;scale:1.55}26%{scale:.9}38%{scale:1.14}50%{scale:1}78%{opacity:1}100%{opacity:0;margin-top:-62px}}',
     '@keyframes cb-vole-rm{0%{opacity:0}15%{opacity:1}75%{opacity:1}100%{opacity:0}}',
     '.cb-ban-c{position:absolute;top:44px;left:50%;z-index:6;display:flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border-radius:8px;background:linear-gradient(180deg,rgba(64,40,22,.95),rgba(30,18,12,.95));border:2px solid var(--or2);color:var(--or);font-weight:800;font-size:14px;line-height:20px;white-space:nowrap;max-width:49%;box-sizing:border-box;box-shadow:0 3px 8px rgba(0,0,0,.6);opacity:0;pointer-events:none;will-change:transform,opacity}',
+    '.cb-dit{position:absolute;z-index:5;right:10px;bottom:16px;max-width:min(72%,270px);padding:9px 12px;border-radius:9px;background:linear-gradient(180deg,#F3E2B8,#DDBF85);border:2px solid #5A3606;color:#3A2108;font-size:14.5px;font-style:italic;font-weight:600;line-height:1.3;box-shadow:0 5px 12px rgba(0,0,0,.55);pointer-events:none;animation:cb-dit 4.2s linear both}',
+    '.cb-dit::after{content:"";position:absolute;right:62px;top:-9px;width:14px;height:14px;background:#F3E2B8;border:solid #5A3606;border-width:2px 0 0 2px;transform:rotate(45deg)}',
+    '@keyframes cb-dit{0%{opacity:0;transform:translateY(6px)}7%{opacity:1;transform:none}88%{opacity:1}100%{opacity:0}}',
     '.cb-ban-c span{min-width:0;overflow:hidden;text-overflow:ellipsis}',
     '.cb-ban-c.b{border-color:#F08A4B;color:#FFD9B8}',
     '.cb-titre-c{position:absolute;left:50%;top:40%;z-index:7;font-size:58px;white-space:nowrap;pointer-events:none;opacity:0;will-change:transform,opacity;text-shadow:0 4px 0 var(--or4),0 0 30px rgba(255,150,40,.9),0 0 4px #000}',
@@ -1530,8 +1533,9 @@
     if (!rm) { d.cB = el('canvas', { class: 'cb-cv b', 'aria-hidden': 'true' }); d.cF = el('canvas', { class: 'cb-cv f', 'aria-hidden': 'true' }); d.xB = d.cB.getContext('2d'); d.xF = d.cF.getContext('2d'); }
     d.fond = AG.decors.calques(ambiance(o), 'cb-fond');
     d.monde = el('div', { class: 'cb-monde' }, d.fond, d.cB || null, pers('a', o.spriteA, null), pers('b', o.spriteB, o.teinteB || null), d.cF || null);
-    d.scene = el('div', { class: 'cb-scene', role: 'img', 'aria-label': o.a.nom + ' affronte ' + o.b.nom },
-      d.monde, d.flash, d.chrono, d.vols, d.ban.a.n, d.ban.b.n, d.titre, rm ? null : defsSVG());
+    var rep = o.replique && !V.fini && V.t <= -AMORCE + 1e-6 ? el('div', { class: 'cb-dit', text: o.replique, on: { animationend: function () { if (rep.parentNode) rep.parentNode.removeChild(rep); } } }) : null;   // réplique du boss, au premier affichage seulement
+    d.scene = el('div', { class: 'cb-scene', role: 'img', 'aria-label': o.a.nom + ' affronte ' + o.b.nom + (o.replique ? '. ' + o.replique : '') },
+      d.monde, rep, d.flash, d.chrono, d.vols, d.ban.a.n, d.ban.b.n, d.titre, rm ? null : defsSVG());
     // compétences équipées du joueur
     var equipees = (o.a.competences || []).filter(function (x) { return AG.competences.liste[x.id]; }).slice(0, 5);
     var rang = el('div', { class: 'cb-comps', style: 'grid-template-columns:repeat(' + Math.max(1, equipees.length) + ',minmax(0,1fr))' });

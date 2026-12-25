@@ -1,7 +1,7 @@
 /* Aguerri — écran de la tour : colonne des étages, fiche de l'étage choisi, combat et bilan. */
 (function () {
   'use strict';
-  var AG = window.AG, U = AG.util, el = AG.el, ui = AG.ui, R = AG.regles, T = AG.tour, O = AG.objets, PF = AG.profondeurs;
+  var AG = window.AG, U = AG.util, el = AG.el, ui = AG.ui, R = AG.regles, T = AG.tour, O = AG.objets, PF = AG.profondeurs, B = AG.bestiaire;
 
   // ---------- style
   var CSS = [
@@ -13,7 +13,11 @@
     '.tr-tete .titre{font-size:36px}',
     '.tr-sous{font-size:16px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.95)}',
     '.tr-sect{font-size:14px;font-style:italic;text-shadow:0 1px 3px rgba(0,0,0,.95);color:var(--ivoire)}',
+    '.tr-sect.vide{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-6px 0 -10px;padding:0;text-align:left;font-family:inherit}',
     '.tr-energie{margin-left:auto}',
+    '.tr-dit{padding:9px 12px;border-left:3px solid #8E2418;background:rgba(142,36,24,.1);font-size:15px;font-style:italic;line-height:1.35}',
+    '.tr-bilan .et{display:flex;align-items:center;gap:12px;font-size:14.5px;line-height:1.25}',
+    '.tr-bilan .rec{padding:10px 12px;border-radius:8px;background:rgba(90,58,22,.14);border:1px solid rgba(90,58,22,.45);display:flex;flex-direction:column;gap:6px;line-height:1.38}',
     '.tr-colonne{margin:8px auto 0;width:100%;max-width:300px;display:flex;flex-direction:column;align-items:center;gap:3px}',
     '.tr-cren{display:block;margin-bottom:-3px}',
     '.tr-dalle{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid #1B1622;border-radius:3px;',
@@ -95,8 +99,8 @@
     var nb = Math.max(L.nb, n0 - choix), bas = Math.max(1, n0 - nb);
     for (i = n0 - 1; i >= bas; i--) (function (n) {
       var e = T.etage(n);
-      col.appendChild(dalle('tr-fait', n, e.nom, e.boss ? 'Boss' : null, el('span', { style: 'display:flex;align-items:center;gap:8px' }, el('span', { class: 'tr-lueur' }), ui.icone('coche', 18, '#8FF0B4')), function () { choisir(n); }, choix === n ? 'choisi' : ''));
-      col.lastChild.setAttribute('aria-label', 'Étage ' + n + ', vaincu');
+      col.appendChild(dalle('tr-fait', n, e.nom, e.boss ? 'Boss' : null, n <= T.MAX ? ui.etoiles(B.etoiles(p, n), 17) : ui.icone('coche', 18, '#8FF0B4'), function () { choisir(n); }, choix === n ? 'choisi' : ''));
+      col.lastChild.setAttribute('aria-label', 'Étage ' + n + ', vaincu' + (n <= T.MAX ? ', ' + B.nombre(B.etoiles(p, n)) + (B.nombre(B.etoiles(p, n)) > 1 ? ' étoiles' : ' étoile') + ' sur 3' : ''));
     })(i);
     if (bas > 1) col.appendChild(ui.bouton('Étages précédents', { style: 'fer', petit: true, classe: 'tr-plus', surClic: function () { L.nb = Math.min(n0 - 1, nb + 10); AG.rafraichir(); } }));
     return col;
@@ -130,8 +134,9 @@
             el('span', { style: 'font-size:14px;font-weight:700', class: 'doux', text: 'Étage ' + et.n }),
             et.boss ? el('span', { class: 'etiquette', style: 'background:var(--rouge2);color:#fff', text: 'Boss' }) : null),
           el('span', { style: 'font-size:15px;line-height:1.25', text: et.conseil }))),
+      et.boss && !vaincu && et.n <= T.MAX ? el('div', { class: 'tr-dit', text: '« ' + B.SECTIONS[et.n / 10 - 1].avant + ' »' }) : null,
       el('div', { class: 'tr-chips' }, chips),
-      et.boss && vaincu ? el('span', { class: 'doux', style: 'font-size:14px', text: 'Boss déjà vaincu' }) : null);
+      et.n <= T.MAX && (vaincu || p.tour.max > 0) ? ui.conditionsEtoiles(et.n, B.etoiles(p, et.n), p.cls) : null);
   }
   /** Barre d'action collée en bas de l'écran : « Combattre » reste toujours visible, quelle que soit la taille de l'écran et le guide affiché. */
   function barreAction(p, et) {
@@ -181,17 +186,31 @@
     if (!R.depenser(p, AG.COUT_COMBAT)) return;
     AG.sauver();
     jouerCombat({
-      titre: 'Tour, étage ' + et.n, a: R.combattant(p), b: et.combattant, spriteA: AG.sprite(p), spriteB: et.sprite, teinteB: et.teinte, decor: 'combat', ambiance: AG.decors.deEtage(et.n), musique: et.boss ? 'boss' : 'combat',
+      titre: 'Tour, étage ' + et.n, a: R.combattant(p), b: et.combattant, spriteA: AG.sprite(p), spriteB: et.sprite, teinteB: et.teinte, decor: 'combat', ambiance: AG.decors.deEtage(et.n), musique: et.boss ? 'boss' : 'combat', replique: et.boss && et.n <= T.MAX ? B.SECTIONS[et.n / 10 - 1].avant : null,
       surFin: function (resultat, graine) { return bilan(p, et, R.finEtage(p, et, resultat, graine)); }
     });
+  }
+  /** Étoiles de l'étage après un combat gagné : celles qui viennent de tomber, et ce qu'il reste à faire. */
+  function etoilesDuCombat(p, et, x) {
+    var m = x.masque, reste = [];
+    if (!(m & 2)) reste.push('garder la moitié de ta vie'); if (!(m & 4)) reste.push('gagner en ' + B.duree(et.n, p.cls) + ' secondes');
+    return el('div', { class: 'et' }, ui.etoiles(m, 30, x.nouvelles), el('span', { class: 'doux', text: reste.length ? 'Il te reste à ' + reste.join(' et ') + '.' : x.nouvelles ? 'Les trois étoiles sont à toi.' : 'Trois étoiles.' }));
+  }
+  /** Fin de chapitre : les mots du boss vaincu, puis l'arrivée dans la section suivante. s : nombre de chapitres finis. */
+  function chapitre(p, s) {
+    var suite = B.SECTIONS[s]; p.tour.lu = Math.max(p.tour.lu || 0, suite ? s + 1 : s); AG.sauver();
+    return el('div', { class: 'rec' }, el('span', { style: 'font-style:italic', text: B.SECTIONS[s - 1].apres }),
+      suite ? el('b', { class: 'gotique', style: 'font-size:20px', text: 'Chapitre ' + (s + 1) + ' : ' + T.etage(s * 10 + 1).section }) : null, el('span', { text: suite ? suite.recit : B.EPILOGUE }));
   }
   function bilan(p, et, fin) {
     var l = [], actions = [], suivant = et.n + 1;
     if (fin.gagne) {
       l.push(el('b', { style: 'font-size:17px', text: fin.premiere ? 'Étage ' + et.n + ' vaincu pour la première fois.' : 'Étage ' + et.n + ' vaincu de nouveau.' }));
       l.push(el('div', { class: 'ligne entre' }, el('span', { text: fin.premiere ? 'Récompense' : fin.jour ? 'Récompense (étage du jour)' : 'Récompense (' + Math.max(1, Math.round((fin.mult || 0.25) * 100)) + ' %, déjà vaincu)' }), ui.prix(fin.or)));
+      if (fin.etoiles) l.splice(1, 0, etoilesDuCombat(p, et, fin.etoiles));
       if (fin.objet) l.push(ui.objetGagne(fin.objet)); else l.push(el('span', { class: 'doux', text: 'Pas de butin cette fois.' }));
       if (fin.debloque) l.push(el('div', { class: 'ligne', style: 'gap:8px;color:#1C6A3E;font-weight:800' }, ui.icone(fin.debloque.icone || 'etoile', 22), el('span', { text: 'Compétence débloquée : ' + fin.debloque.nom })));
+      if (fin.premiere && et.boss && et.n <= T.MAX) l.push(chapitre(p, et.n / 10));
       if (R.blocageEtage(p, suivant) == null) actions.push({ texte: 'Étage suivant', surClic: function () { AG.aller('tour', { choix: suivant }, { racine: true }); } });
       else if (rangManque(p, suivant)) l.push(el('span', { class: 'doux', text: 'L\'étage ' + suivant + ' demande le rang ' + AG.RANGS[T.rangRequis(suivant)] + '.' }));
     } else {
@@ -219,9 +238,12 @@
         el('div', { class: 'col', style: 'gap:0' },
           el('h1', { class: 'titre', text: 'La Tour' }),
           el('span', { class: 'tr-sous' }, ui.terme('étage', 'Étage'), n0 <= T.MAX ? ' ' + n0 + ' sur ' + T.MAX : ' ' + n0 + ', tour sans fin'),
-          el('span', { class: 'tr-sect', text: e0.section })),
+          n0 <= T.MAX ? el('button', { type: 'button', class: 'vide tr-sect', 'aria-label': 'Lire le chapitre : ' + e0.section, on: { click: function () { AG.son.jouer('page'); B.recit(p, Math.floor((n0 - 1) / 10)); } } },
+            ui.icone('livre', 17, '#E9D3A0'), el('span', { text: e0.section }), B.nonLu(p) ? el('span', { class: 'tr-lueur', 'aria-label': 'à lire' }) : null) : el('span', { class: 'tr-sect', text: e0.section })),
         el('div', { class: 'col tr-energie', style: 'align-items:flex-end;gap:6px' },
-          el('div', { class: 'pastille-or', title: 'Énergie' }, el('img', { src: AG.img.stat('energie'), alt: 'Énergie', width: 28, height: 28 }), el('span', { text: Math.floor(p.energie) })),
+          el('div', { class: 'ligne', style: 'gap:6px' },
+            p.tour.max > 0 ? el('button', { type: 'button', class: 'vide pastille-bouton tr-bt', 'aria-label': 'Bestiaire, ' + B.total(p) + ' étoiles', on: { click: function () { AG.son.jouer('clic'); AG.aller('bestiaire', B.aRecevoir(p) ? null : { section: Math.floor((choix - 1) / 10) }); } } }, ui.icone('etoile', 18, '#FFD469'), el('span', { text: B.total(p) }), B.aRecevoir(p) ? el('span', { class: 'tr-lueur', 'aria-label': 'récompense à recevoir' }) : null) : null,
+            el('div', { class: 'pastille-or', title: 'Énergie' }, el('img', { src: AG.img.stat('energie'), alt: 'Énergie', width: 28, height: 28 }), el('span', { text: Math.floor(p.energie) }))),
           PF.ouvert(p) ? el('button', { type: 'button', class: 'vide pastille-bouton', on: { click: function () { AG.son.jouer('clic'); AG.aller('profondeurs'); } } }, ui.icone('descente', 20, '#FFD469'), el('span', { text: 'Profondeurs' }), PF.run(p) || PF.recompensee(p) ? el('span', { class: 'tr-lueur', 'aria-label': PF.run(p) ? 'descente en cours' : 'descente du jour disponible' }) : null) : null)));
       AG.ajouter(page, ui.avisSommeil(p));
       if (AG.guide && AG.guide.bandeau) AG.ajouter(page, AG.guide.bandeau('tour'));

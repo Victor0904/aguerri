@@ -192,6 +192,11 @@ function run(cfg) {
     var cle = n + ':' + Math.round(R.puissance(p) / 4); if (cle !== rcle) { rcle = cle; rval = estimer(n, 8) >= 0.4 ? 10 : 0; }
     return rval;
   }
+  /** Reçoit les paliers d'étoiles prêts (tour). */
+  function etoiles() {
+    var B = AG.bestiaire; if (!B || cfg.sansEtoiles) return;
+    for (var s = 0; s < 10; s++) for (var i = 0; i < 2; i++) if (B.palier(p, s, i) === 'pret') { var a = AG.etat.or; B.recevoir(p, s, i); tag('src', 'étoiles de la tour', AG.etat.or - a); temps(5); }
+  }
   /** Une descente récompensée par jour dans les Profondeurs, menée par le joueur raisonnable de tests/profondeurs.js. */
   function profondeurs() {
     var D = AG.profondeurs; if (!D || cfg.sansProfondeurs || p.repos || reste() < 200) return;
@@ -207,7 +212,7 @@ function run(cfg) {
     if (prof.encheres) { Ae.regler(); var rec = Ae.recuperer(); if (rec.or) tag('src', 'enchères (ventes nettes)', rec.or); temps(5); }
     equiper(); quetes(); objectifs(); depenser(); choisirProgramme();
     if (AG.etat.guilde) { if (prof.boss) bossGuilde(); if (prof.guerre) guerre(); }
-    epreuve(); if (prof.visites.length > 1 || J.d % 3 === 0) profondeurs();
+    etoiles(); epreuve(); if (prof.visites.length > 1 || J.d % 3 === 0) profondeurs();
     for (var boucle = 0; boucle < 250 && reste() > 25 && !p.repos; boucle++) {
       var c = statGlouton(), res = reserveTour(), peut = p.energie - res >= AG.COUT_SEANCE && reste() >= DUREE.seance;
       var partOk = c.gain > 0 && R.partDuJour(p, c.stat) >= prof.seuilPart;

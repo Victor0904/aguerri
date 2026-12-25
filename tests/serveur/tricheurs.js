@@ -67,6 +67,10 @@ async function envoyer(j, avance) { horloge.t += avance; j.etat.maj = horloge.t;
   j = await joueur(partie('Hugues', 200, 20, 2)); j.etat.persos[0].comps.niv[Object.keys(AG.competences.LISTE || { frappe: 1 })[0] || 'frappe'] = 99; r = await envoyer(j, MIN); ok(r.suspect === true, 'compétence au niveau 99 : suspect aussitôt');
   j = await joueur(partie('Isaure', 200, 20, 2)); j.etat.persos[0].reliques = 5; r = await envoyer(j, MIN); ok(r.suspect === true, 'cinq reliques au rang B : suspect aussitôt');
 
+  // 7 bis. étoiles de la tour : récompense sans les étoiles, puis toutes les étoiles d'un coup
+  j = await joueur(partie('Lancelin', 200, 20, 2)); j.etat.persos[0].tour.rs = { '1.1': 1 }; j.etat.or += 500; r = await envoyer(j, MIN); ok(r.suspect === true, 'récompense d\'étoiles prise sans les étoiles : suspect aussitôt');
+  j = await joueur(partie('Oriane', 200, 20, 2)); j.etat.persos[0].tour.et = new Array(61).join('7'); r = await envoyer(j, MIN); ok(r.suspect === true, 'étoiles au-dessus de l\'étage atteint : suspect aussitôt');
+
   // 8. le tricheur prudent : il reste juste sous chaque borne, tous les jours pendant 30 jours
   var ctl = require(path.join(__dirname, '..', '..', 'serveur', 'controle.js')), B = ctl.BORNES;
   j = await joueur(partie('Renard', 200, 20, 2)); vu = null; var t0 = 200, or0 = j.etat.or;

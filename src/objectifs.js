@@ -173,6 +173,7 @@
     return res;
   }
 
+  function etoiles(p) { return AG.bestiaire ? AG.bestiaire.total(p) : 0; }
   function profondeur(p) { return AG.profondeurs ? AG.profondeurs.record(p) : 0; }
   function maxEquip(p) { var m = -1; AG.objets.SLOTS.forEach(function (s) { if (p.equip[s]) m = Math.max(m, p.equip[s].qualite); }); return m + 1; }
   function niveauMax(p) { var m = 0; if (p.meilleur) for (var k in p.meilleur) m = Math.max(m, p.meilleur[k]); return m; }
@@ -210,6 +211,10 @@
     ['maitrise10', 'Sorts affûtés', 'Amener une compétence au niveau 10', 10, compMax, 100, 'Compétences'],
     ['maitrise15', 'Maîtrise', 'Amener une compétence au niveau 15', 15, compMax, 500, 'Compétences'],
     ['maitrise20', 'Grand maître', 'Amener une compétence au niveau 20', 20, compMax, 1670, 'Compétences'],
+    ['etoiles30', 'Ciel dégagé', 'Réunir 30 étoiles dans la tour', 30, etoiles, 60, 'Étoiles'],
+    ['etoiles100', 'Constellation', 'Réunir 100 étoiles dans la tour', 100, etoiles, 330, 'Étoiles'],
+    ['etoiles200', 'Nuit claire', 'Réunir 200 étoiles dans la tour', 200, etoiles, 1000, 'Étoiles'],
+    ['etoiles300', 'Tout le ciel', 'Réunir les 300 étoiles de la tour', 300, etoiles, 3000, 'Étoiles'],
     ['prof5', 'Premier gardien', 'Franchir la profondeur 5', 5, profondeur, 60, 'Profondeurs'],
     ['prof10', 'Sous les racines', 'Franchir la profondeur 10', 10, profondeur, 170, 'Profondeurs'],
     ['prof15', 'Loin de la lumière', 'Franchir la profondeur 15', 15, profondeur, 400, 'Profondeurs'],

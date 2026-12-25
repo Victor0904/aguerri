@@ -556,6 +556,7 @@
     p.suivi.combats++;
     var cb = R.combos(resultat); if (cb && AG.objectifs) AG.objectifs.signal(p, 'combo', cb, true);
     if (!gagne) { AG.sauver(); return res; }
+    if (AG.bestiaire) { res.etoiles = AG.bestiaire.noter(p, etage.n, resultat); AG.bestiaire.vaincu(p, etage.n); }   // avant de monter p.tour.max : un étage neuf n'a encore aucune étoile
     p.suivi.victoires++;
     var rec = R.recompenseEtage(p, etage.n);
     res.mult = rec.mult; res.jour = rec.jour; res.rejeu = rec.rang;
