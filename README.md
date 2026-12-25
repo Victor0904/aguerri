@@ -31,6 +31,11 @@ Puis ouvrir http://localhost:8080. La base est créée dans `donnees/aguerri.sql
 Pour y jouer depuis un téléphone du même réseau : `AG_HOTE=0.0.0.0 npm run demarrer` (PowerShell : `$env:AG_HOTE="0.0.0.0"; npm run demarrer`),
 puis ouvrir `http://<adresse du PC>:8080` sur le téléphone.
 
+## Mettre en ligne sur Netlify
+
+`netlify.toml` contient les réglages : il suffit d'importer ce dépôt dans Netlify, et chaque envoi sur la branche choisie met le site à jour.
+C'est le jeu seul, sans le serveur : la partie reste sur l'appareil, sans compte ni échange entre joueurs.
+
 ## Ce que contient le dépôt
 
 ```

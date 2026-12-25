@@ -1,0 +1,7 @@
+# Mise en ligne sur Netlify : le jeu seul (sans le serveur, donc sans comptes ni échanges entre joueurs).
+[build]
+  command = "node outils/construire.js"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
