@@ -90,7 +90,7 @@
       if (suiv == null) return el('div', { class: 'parch col', style: 'padding:12px 14px;gap:4px' }, el('span', { class: 'gotique', style: 'font-size:22px', text: 'Rang ' + AG.RANGS[p.rang] + ' : le sommet' }), el('span', { class: 'doux', text: 'Il n\'y a plus d\'épreuve de rang. La tour continue à l\'infini : jusqu\'où iras-tu ?' }));
       var seuil = AG.SEUILS_RANG[suiv], base = AG.SEUILS_RANG[p.rang], ouverte = total >= seuil, ns = RG.seances(p);
       var bloc = el('div', { class: o.compact ? 'col' : 'parch col', style: o.compact ? 'padding:10px 12px;gap:6px;border-radius:8px;background:rgba(90,58,22,.14);border:1px solid rgba(90,58,22,.45)' : 'padding:12px 14px;gap:8px' },
-        el('div', { class: 'ligne entre', style: 'align-items:baseline;gap:8px' }, el('span', { class: 'gotique', style: 'font-size:' + (o.compact ? 19 : 22) + 'px', text: 'Objectif : épreuve du rang ' + AG.RANGS[suiv] }), el('b', { style: 'white-space:nowrap', text: tronque1(total) + ' / ' + U.fmt(seuil) })),
+        el('div', { class: 'ligne entre', style: 'align-items:baseline;gap:8px' }, el('span', { class: 'gotique', style: 'font-size:' + (o.compact ? 19 : 22) + 'px', text: 'Objectif : épreuve du rang\u00a0' + AG.RANGS[suiv] }), el('b', { style: 'white-space:nowrap', text: tronque1(total) + ' / ' + U.fmt(seuil) })),
         ui.jauge(total - base, seuil - base, 'doree'));
       // l'essentiel : une phrase ; le détail (total, ce que débloque le rang) derrière « Ce que débloque le rang X »
       if (ouverte) bloc.appendChild(el('span', { style: 'font-size:15px' }, 'Le total est atteint : l\'', T('épreuve'), ' est ouverte.'));
@@ -391,7 +391,7 @@
       var enchRecup = AG.encheres ? AG.encheres.nbARecuperer() || null : null;
       v.appendChild(el('div', { class: 'grille3', style: 'padding:8px 16px 0;gap:8px' },
         tuile('competences', 'Compétences', function () { AG.aller('competences'); }, null, cible === 'competences'),
-        tuile('equipement', 'Équipement', function () { AG.aller('equipement'); }, null, cible === 'equiper'),
+        tuile('equipement', 'Équipement', function () { AG.aller('equipement'); }, AG.objets.SLOTS.filter(function (s) { return R.mieuxPour(p, s); }).length || null, cible === 'equiper'),
         tuile('marteau_vente', 'Hôtel des ventes', function () { AG.aller('encheres'); }, enchRecup),
         tuile('profil', 'Profil', function () { AG.aller('profil'); }),
         tuile('quetes', 'Quêtes', function () { AG.aller('quetes'); }, nq || null),
@@ -725,7 +725,7 @@
         sonorite('Musique', 'musique', 'volMusique'), sonorite('Effets sonores', 'son', 'volSons'),
         AG.peutVibrer() ? sonorite('Vibrations', 'vibrations') : null,
         el('div', { class: 'col', style: 'gap:2px;border-top:1px solid rgba(90,54,6,.45);padding-top:10px' }, el('b', { text: 'Sauvegarde' }),
-          el('span', { class: 'doux', text: s === 'actif' ? 'En ligne : ta partie te suit d\'un appareil à l\'autre.' : s === 'attente' ? 'Connexion à la sauvegarde en ligne…' : s === 'deconnecte' ? 'Sur cet appareil seulement, tant que tu n\'es pas connecté à un compte.' : 'Sur cet appareil seulement : la sauvegarde en ligne n\'est pas disponible ici.' }))));
+          el('span', { class: 'doux', text: AG.store.horsLigne ? 'Hors ligne : ta partie est gardée sur cet appareil et partira au retour du réseau.' : s === 'actif' ? 'En ligne : ta partie te suit d\'un appareil à l\'autre.' : s === 'attente' ? 'Connexion à la sauvegarde en ligne…' : s === 'deconnecte' ? 'Sur cet appareil seulement, tant que tu n\'es pas connecté à un compte.' : 'Sur cet appareil seulement : la sauvegarde en ligne n\'est pas disponible ici.' }))));
       var bc = AG.blocCompte ? AG.blocCompte() : null; if (bc) v.appendChild(bc);
       var actif = !g.fini && !g.masque, etat = g.fini ? 'Terminé' : g.masque ? 'Masqué' : 'Étape ' + Math.min(5, (g.etape || 0) + 1) + ' sur 5';
       v.appendChild(el('div', { class: 'parch col', style: 'margin:12px 16px 0;padding:12px 14px' },

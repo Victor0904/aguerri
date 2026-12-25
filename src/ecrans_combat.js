@@ -1234,7 +1234,7 @@
       var graine = o.graine != null ? o.graine : U.graine();
       var res = o.resultat || AG.combat.simuler(o.a, o.b, graine);
       var V = {
-        o: o, res: res, graine: graine, t: 0, vitesse: 1, idx: 0, fini: false, actif: false, fin: null, finAppelee: false,
+        o: o, res: res, graine: graine, t: 0, vitesse: AG.etat && AG.etat.reglages && AG.etat.reglages.vitesse === 2 ? 2 : 1, idx: 0, fini: false, actif: false, fin: null, finAppelee: false,
         raf: 0, rafP: 0, dernier: 0, etats: { a: {}, b: {} }, pv: { a: pvDebut(res.a), b: pvDebut(res.b) }, bouclier: { a: 0, b: 0 },
         mana: { a: 0, b: 0 }, journal: [], d: null, dernierSon: 0, cache: {}, X: null, G: null, S: null, ft: 0, gel: 0, gelT: 0,
         intro: 0, introMax: 0, pre: 0, finFx: false, rm: false, q: 1.5
@@ -1512,7 +1512,7 @@
     var d = V.d = { pv: {}, pvt: {}, mn: {}, etats: {}, pers: {}, mv: {}, sil: {}, ombre: {}, gh: {}, trace: {}, pvw: {}, port: {}, ban: {}, comps: [], lignes: [], dpr: 1 };
     var ba = construireBandeau(V, 'a', o.a.nom, o.spriteA), bb = construireBandeau(V, 'b', o.b.nom, o.spriteB);
     ['a', 'b'].forEach(function (k) { var x = k === 'a' ? ba : bb; d.pv[k] = x.pv; d.pvt[k] = x.pvt; d.mn[k] = x.mn; d.etats[k] = x.etats; d.trace[k] = x.trace; d.pvw[k] = x.pvw; d.port[k] = x.port; });
-    d.vit = el('button', { type: 'button', class: 'fer', 'aria-label': 'Vitesse de lecture : fois deux', 'aria-pressed': 'false', on: { click: function () { AG.son.init(); AG.son.jouer('clic'); V.vitesse = V.vitesse === 2 ? 1 : 2; majHaut(V); } } }, el('span', { text: '×2' }));
+    d.vit = el('button', { type: 'button', class: 'fer', 'aria-label': 'Vitesse de lecture : fois deux', 'aria-pressed': 'false', on: { click: function () { AG.son.init(); AG.son.jouer('clic'); V.vitesse = V.vitesse === 2 ? 1 : 2; if (AG.etat && AG.etat.reglages) { AG.etat.reglages.vitesse = V.vitesse; AG.sauver(); } majHaut(V); } } }, el('span', { text: '×2' }));
     d.passer = el('button', { type: 'button', class: 'fer', on: { click: function () { AG.son.jouer('clic'); terminer(V, true); } } }, el('span', { text: 'Passer' }));
     d.chrono = el('span', { class: 'cb-chrono titre', text: '0:00' });
     d.vols = el('div', { class: 'cb-vols', 'aria-hidden': 'true' });

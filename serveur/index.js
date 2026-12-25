@@ -252,6 +252,11 @@ function creer(opt) {
       return;
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') return refus(res, 405, 'methode', 'Méthode refusée.');
+    if (chemin === '/sw.js') {   // service worker : jeu hors ligne
+      var sw = Buffer.from(require('./hors_ligne.js').source(DIST), 'utf8');
+      res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff', 'Content-Length': sw.length });
+      return res.end(req.method === 'HEAD' ? undefined : sw);
+    }
     servir(req, res, chemin);
   });
   serveur.requestTimeout = 30000; serveur.headersTimeout = 15000;

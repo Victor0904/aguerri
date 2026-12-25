@@ -49,7 +49,14 @@
     '.tr-info{font-size:14px;font-weight:700;color:var(--ivoire);text-shadow:0 1px 2px #000;text-align:center}',
     '.tr-bilan{display:flex;flex-direction:column;gap:8px;font-size:15.5px}',
     '.tr-bilan .obj{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;background:rgba(90,58,22,.14);border:1px solid rgba(90,58,22,.45)}',
-    '.tr-bilan .obj svg{width:30px;height:30px;flex-shrink:0}'
+    '.tr-bilan .obj svg{width:30px;height:30px;flex-shrink:0}',
+    // un objet Épique ou mieux se pose avec un reflet de sa couleur
+    '.tr-bilan .obj{position:relative;overflow:hidden}',
+    '.tr-bilan .obj.r2,.tr-bilan .obj.r3,.tr-bilan .obj.r4{border-color:var(--c);animation:tr-butin .55s cubic-bezier(.2,1.4,.4,1) .35s both}',
+    '.tr-bilan .obj.r2::after,.tr-bilan .obj.r3::after,.tr-bilan .obj.r4::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:46%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),var(--c),transparent);opacity:0;pointer-events:none;animation:tr-reflet .9s ease-out .8s both}',
+    '@keyframes tr-butin{0%{opacity:0;transform:scale(.86)}100%{opacity:1;transform:none}}',
+    '@keyframes tr-reflet{0%{opacity:0;transform:translateX(-120%)}25%{opacity:.8}100%{opacity:0;transform:translateX(260%)}}',
+    '@media (prefers-reduced-motion:reduce){.tr-bilan .obj{animation:none!important}.tr-bilan .obj::after{display:none}}'
   ].join('');
   (function () { if (document.getElementById('css-tr')) return; var s = document.createElement('style'); s.id = 'css-tr'; s.textContent = CSS; document.head.appendChild(s); })();
   document.getElementById('css-tr').textContent += ':root{--tr-decor:url(' + AG.img.decor('tour') + ')}';
@@ -150,7 +157,7 @@
 
   /** Bloc « objet gagné » d'un bilan de combat (à poser dans un `.tr-bilan`). */
   ui.objetGagne = function (o) {
-    return el('div', { class: 'obj' }, el('span', { html: O.icone(o), class: 'q' + o.qualite, style: 'display:inline-flex;width:52px;height:52px;flex-shrink:0;color:var(--q)' }),
+    return el('div', { class: 'obj r' + o.qualite, style: '--c:' + ['#B9B2A6', '#4F86F0', '#B06CF0', '#F0A030', '#E9559E'][o.qualite] }, el('span', { html: O.icone(o), class: 'q' + o.qualite, style: 'display:inline-flex;width:52px;height:52px;flex-shrink:0;color:var(--q)' }),
       el('div', { class: 'col', style: 'gap:1px' },
         el('b', { class: ui.qual(o), style: 'font-size:17px', text: o.nom }),
         el('span', { class: 'doux', style: 'font-size:14px', text: O.QUALITES[o.qualite].nom + ' · ' + O.NOMS_SLOT[o.slot] + ' · rang ' + AG.RANGS[o.rang] }),
@@ -211,7 +218,11 @@
       if (fin.objet) l.push(ui.objetGagne(fin.objet)); else l.push(el('span', { class: 'doux', text: 'Pas de butin cette fois.' }));
       if (fin.debloque) l.push(el('div', { class: 'ligne', style: 'gap:8px;color:#1C6A3E;font-weight:800' }, ui.icone(fin.debloque.icone || 'etoile', 22), el('span', { text: 'Compétence débloquée : ' + fin.debloque.nom })));
       if (fin.premiere && et.boss && et.n <= T.MAX) l.push(chapitre(p, et.n / 10));
-      if (R.blocageEtage(p, suivant) == null) actions.push({ texte: 'Étage suivant', surClic: function () { AG.aller('tour', { choix: suivant }, { racine: true }); } });
+      if (fin.premiere && R.blocageEtage(p, suivant) == null && !T.etage(suivant).boss && R.peutAgir(p, AG.COUT_COMBAT) && !(AG.guide && AG.guide.cible && AG.guide.cible())) {
+        // enchaîner sans repasser par la tour ; un boss se prépare : son conseil se lit d'abord
+        l.push(el('span', { class: 'doux', text: 'Énergie : ' + Math.floor(p.energie) + ', de quoi mener ' + Math.floor(p.energie / AG.COUT_COMBAT) + (p.energie >= 2 * AG.COUT_COMBAT ? ' combats' : ' combat') + ' de plus.' }));
+        actions.push({ texte: 'Combattre l\'étage ' + suivant, surClic: ui.garde(function () { AG.aller('tour', { choix: suivant }, { racine: true }); combattre(p, T.etage(suivant)); }) });
+      } else if (R.blocageEtage(p, suivant) == null) actions.push({ texte: 'Étage suivant', surClic: function () { AG.aller('tour', { choix: suivant }, { racine: true }); } });
       else if (rangManque(p, suivant)) l.push(el('span', { class: 'doux', text: 'L\'étage ' + suivant + ' demande le rang ' + AG.RANGS[T.rangRequis(suivant)] + '.' }));
     } else {
       l.push(el('b', { style: 'font-size:17px', text: p.nom + ' est tombé' + (p.sexe === 'f' ? 'e' : '') + ' à l\'étage ' + et.n + '.' }));

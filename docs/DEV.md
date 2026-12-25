@@ -363,3 +363,21 @@ Mesure des niveaux : `python3 tests/musique.py [dossier]` (écrit aussi les piè
   la première victoire). `p.tour.lu` = nombre de chapitres lus. `B.lore(n)` : portrait de chaque adversaire.
 - **Interface** : `ui.etoiles(masque, taille, nouvelles)`, `ui.conditionsEtoiles(n, masque, classe)`. Écran `bestiaire`, paramètre `section` (0 à 9), classes `bt-*`.
 - Essais : `node tests/bestiaire.js`, `python3 tests/bestiaire_ui.py [largeur] [hauteur]`.
+
+## 17. Équipement en silhouette et confort
+
+- **Onglet « Porté »** : personnage en pied, sept emplacements (`.ob-cel`, un `aria-label` « Casque : nom »), même feuille qu'avant (`feuilleSlot`).
+  `R.mieuxPour(p, slot)` renvoie `{ objet, gain }` ou `null` d'après `R.puissance` (calcul direct, moins d'une milliseconde pour quarante objets) ;
+  `R.equiperAuMieux(p)` les porte. La puissance compte chaque effet d'objet pour la même valeur : un joueur averti peut faire mieux à la main.
+- **Vitesse de combat** retenue dans `reglages.vitesse` (1 ou 2).
+- **Enchaînement** : après une première victoire, « Combattre l'étage N » lance le combat suivant ; avant un boss, sans énergie ou pendant le guide, on
+  repasse par la tour (« Étage suivant »).
+- Essai : `python3 tests/confort_ui.py [largeur] [hauteur]`.
+
+## 18. Hors ligne (`serveur/hors_ligne.js`)
+
+Seulement derrière le serveur du jeu, en contexte sûr (HTTPS ou localhost) ; l'artefact n'est pas concerné. `/sw.js` est fabriqué par le serveur avec
+l'empreinte de chaque image : la page passe par le réseau d'abord, les images par leur copie, `/api` n'est jamais touché.
+`AG.store.horsLigne` est vrai quand le serveur ne répond pas ; la partie vit alors dans la copie de l'appareil. `AG.demarrer` se reconnecte à l'événement
+`online` (et toutes les 30 secondes) : la partie la plus récente (`maj`) l'emporte, comme à l'ouverture. `AG.store.confirmer()` dit si le serveur a bien
+reçu la partie : à appeler avant d'effacer la copie locale. Essai, serveur réellement arrêté : `python3 tests/serveur/hors_ligne.py`.

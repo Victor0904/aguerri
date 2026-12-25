@@ -85,8 +85,24 @@
     '.ob-diff.plus{color:#0D4527;background:rgba(52,168,102,.16)}',
     '.ob-diff.moins{color:#751A10;background:rgba(181,48,31,.12)}',
     '.ob-diff.egal{color:var(--encre2);background:rgba(90,64,40,.12);font-weight:700}',
-    '.ob-heros{display:flex;gap:12px;align-items:center;padding:10px}',
-    '.ob-buste{width:104px;height:104px;flex-shrink:0;border-radius:8px;border:2px solid var(--or2);object-fit:cover;object-position:center 18%;box-shadow:0 0 0 1px var(--or4),0 4px 10px rgba(0,0,0,.6)}',
+    '.ob-sil{position:relative;height:404px;overflow:hidden;border-radius:10px;border:2px solid var(--or2);background:#0d0a10;box-shadow:0 0 0 1px var(--or4),0 5px 14px rgba(0,0,0,.6)}',
+    '.ob-sil-fond{position:absolute;inset:-14px;background-size:cover;background-position:center 60%}',
+    '.ob-sil .ombre{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,9,16,.82),rgba(12,9,16,0) 36%,rgba(12,9,16,0) 64%,rgba(12,9,16,.82)),linear-gradient(180deg,rgba(12,9,16,.8),rgba(12,9,16,0) 24%)}',
+    '.ob-sil .sol{position:absolute;left:50%;bottom:8px;width:178px;height:26px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.78),rgba(0,0,0,0))}',
+    '.ob-sil .corps{position:absolute;left:50%;bottom:18px;height:318px;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 3px 3px rgba(0,0,0,.55))}',
+    '.ob-sil .plaque{position:absolute;left:92px;right:92px;top:10px;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;text-shadow:0 1px 3px #000;font-size:14px;font-weight:700;line-height:1.2}',
+    '.ob-sil .plaque .gotique{font-size:26px;line-height:1.05;color:var(--or);max-width:100%;overflow-wrap:anywhere}',
+    '.ob-col{position:absolute;top:8px;bottom:8px;width:84px;display:flex;flex-direction:column;justify-content:space-between}',
+    '.ob-col.g{left:4px}.ob-col.d{right:4px}',
+    '.ob-cel{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:90px;padding:2px;background:none;border:0;border-radius:8px;color:var(--ivoire);font-family:inherit;font-size:13px;font-weight:700;text-shadow:0 1px 3px #000,0 0 2px #000}',
+    '.ob-cel:active{transform:translateY(2px)}',
+    '.ob-cel .ob-tuile.vide{background:rgba(12,9,16,.62);border-color:rgba(233,211,160,.5);color:rgba(233,211,160,.6)}',
+    '.ob-cel .f{position:absolute;right:9px;bottom:22px;min-width:24px;padding:0 4px;border-radius:5px;background:#2B1D14;border:1px solid var(--or2);color:#FFE9B0;font-size:12.5px;font-weight:800;line-height:1.35;text-shadow:none}',
+    '.ob-cel .m{position:absolute;left:8px;top:2px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#5FBF86,#1C6A3E);border:2px solid #0D2A19;box-shadow:0 2px 4px rgba(0,0,0,.6)}',
+    '.ob-cel.ko .ob-tuile{border-color:#E0604E;filter:saturate(.5)}',
+    '.ob-lignes{display:flex;flex-direction:column;gap:2px}',
+    '.ob-lignes .ob-ligne{background:none;border:0;box-shadow:none;border-top:1px solid rgba(90,54,6,.3);border-radius:0;padding:8px 0}.ob-lignes .ob-ligne:first-child{border-top:0}',
+    '@media (max-width:340px){.ob-col{width:74px}.ob-sil .plaque{left:78px;right:78px}.ob-sil .corps{height:290px}}',
     '.ob-sec{margin:6px 0 0;font-size:22px}',
     '.ob-bonus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:10px 12px}',
     '.ob-stat{display:flex;align-items:center;gap:8px;min-width:0}',
@@ -354,16 +370,27 @@
         o && !etatRequis(p, o).ok ? el('span', { class: 'ob-raison', style: 'font-size:14px', text: 'Prérequis non remplis' }) : null),
       el('span', { class: 'ob-fleche' }, ui.icone('fleche', 18)));
   }
+  /** Le personnage debout, un emplacement de chaque côté : quatre pièces d'armure à gauche, l'arme et les bijoux à droite. Flèche verte : le coffre contient mieux. */
+  function silhouette(p, sp, mieux) {
+    function cellule(slot) {
+      var o = p.equip[slot], ko = o && !etatRequis(p, o).ok, m = mieux[slot];
+      return el('button', { type: 'button', class: 'ob-cel' + (ko ? ' ko' : ''), 'data-multiligne': '1', 'aria-label': O.NOMS_SLOT[slot] + (o ? ' : ' + nomObjet(o) : ' : libre') + (ko ? ', prérequis non remplis' : '') + (m ? ', mieux dans le coffre' : ''), on: { click: function () { AG.son.jouer('clic'); feuilleSlot(p, slot); } } },
+        o ? tuile(o, 60) : tuileVide(slot, 60), el('span', { text: O.NOMS_SLOT[slot] }), o && forge(o) ? el('span', { class: 'f', text: '+' + forge(o) }) : null, m ? el('span', { class: 'm' }, ui.icone('monter', 14, '#fff')) : null);
+    }
+    return el('div', { class: 'ob-sil' }, AG.decors.calques('armes', 'ob-sil-fond').slice(0, 2), el('div', { class: 'ombre' }), el('div', { class: 'sol' }),
+      el('img', { class: 'corps', src: AG.img.corps(sp), alt: p.nom + ' en pied' }),
+      el('div', { class: 'plaque' }, el('span', { class: 'gotique', text: p.nom }), el('span', { text: 'Rang ' + AG.RANGS[p.rang] }), el('span', { text: 'Puissance ' + U.fmt(R.puissance(p)) })),
+      el('div', { class: 'ob-col g' }, ['casque', 'armure', 'gants', 'bottes'].map(cellule)), el('div', { class: 'ob-col d' }, ['arme', 'anneau', 'amulette'].map(cellule)));
+  }
   function ongletPorte(p, page) {
-    var sp = AG.sprite(p), eff = R.statsEff(p), portes = R.objetsPortes(p), cum = O.cumul(portes);
-    page.appendChild(el('div', { class: 'bois ob-heros' },
-      el('img', { class: 'ob-buste', src: AG.img.buste(sp), alt: 'Buste de ' + p.nom }),
-      el('div', { class: 'grandir col', style: 'gap:3px;min-width:0' },
-        el('span', { class: 'gotique', style: 'font-size:27px;color:var(--or)', text: p.nom }),
-        el('span', { style: 'font-size:14.5px', text: AG.titrePerso(p) }),
-        el('span', { class: 'ligne', style: 'gap:8px;font-size:14.5px;font-weight:700' }, ui.blason(p.rang, 28), el('span', { text: 'Rang ' + AG.RANGS[p.rang] })),
-        el('span', { class: 'doux', style: 'font-size:14px', text: portes.length + ' objet' + (portes.length > 1 ? 's' : '') + ' porté' + (portes.length > 1 ? 's' : '') + ' sur ' + O.SLOTS.length + '. Touche un emplacement.' }))));
-    O.SLOTS.forEach(function (s) { page.appendChild(ligneSlot(p, s)); });
+    var sp = AG.sprite(p), eff = R.statsEff(p), portes = R.objetsPortes(p), cum = O.cumul(portes), mieux = {}, nbM = 0;
+    O.SLOTS.forEach(function (s) { if ((mieux[s] = R.mieuxPour(p, s))) nbM++; });
+    page.appendChild(silhouette(p, sp, mieux));
+    if (nbM) page.appendChild(ui.bouton('Équiper au mieux', { large: true, icone: 'monter', surClic: ui.garde(function () {
+      var r = R.equiperAuMieux(p); AG.son.jouer('ok'); AG.rafraichir();
+      ui.toast(r.objets.length + (r.objets.length > 1 ? ' objets équipés' : ' objet équipé') + ' : puissance ' + U.fmt(r.avant) + ' → ' + U.fmt(r.apres) + '.');
+    }) }));
+    page.appendChild(ui.section('portes', 'Objets portés', el('div', { class: 'ob-lignes' }, O.SLOTS.map(function (s) { return ligneSlot(p, s); })), { resume: portes.length + ' sur ' + O.SLOTS.length + (nbM ? ' · mieux dans le coffre : ' + nbM : '') }));
     var bn = [];
     bn.push(el('div', { class: 'ob-bonus', style: 'padding:0' }, AG.STATS.map(function (s) {
       var b = cum.bonus[s] || 0;

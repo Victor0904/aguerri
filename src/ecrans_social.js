@@ -52,7 +52,7 @@
       if (saison) ui.modale({ titre: 'Nouvelle saison', corps: [el('span', { text: 'La saison se termine en ligue ' + saison.ligue.nom + '.' }), ui.ligne('Récompense', ui.prix(saison.or)), el('span', { class: 'doux', text: 'Les points sont en partie remis à niveau.' })], actions: [{ texte: 'Continuer' }] });
       var ligue = So.ligue(a.points);
       v.appendChild(entetImage('arene', 132, [
-        el('div', { class: 'ligne entre' }, el('h1', { class: 'titre t1', text: 'Arène' }), el('span', { class: 'ligne', style: 'gap:6px;font-weight:800;font-size:17px;text-shadow:0 1px 2px #000' }, ui.icone('profil', 22, '#FFD469'), ui.terme('ligue', 'Ligue'), ' ' + ligue.nom)),
+        el('div', { class: 'ligne entre' }, el('h1', { class: 'titre t1', text: 'Arène' }), el('span', { class: 'ligne', style: 'gap:6px;font-weight:800;font-size:17px;text-shadow:0 1px 2px #000' }, ui.icone('profil', 22, '#FFD469'), el('span', { style: 'white-space:nowrap' }, ui.terme('ligue', 'Ligue'), ' ' + ligue.nom))),
         el('span', { style: 'font-size:15px;text-shadow:0 1px 2px #000', text: U.fmt(a.points) + ' points. Saison ' + Math.max(1, So.saison() - 740) + ', encore ' + Math.max(1, Math.ceil(So.finSaison() / 86400000)) + ' jours.' })]));
       v.appendChild(el('div', { style: 'padding:0 16px;margin-top:-18px;position:relative' }, ui.onglets([{ id: 'combattre', texte: 'Combattre' }, { id: 'journal', texte: 'Journal' }, { id: 'classement', texte: 'Classement' }], onglet, function (id) { if (id === 'classement') AG.aller('classements', { type: 'arene' }); else { prm.onglet = id; AG.rafraichir(); } })));
       AG.ajouter(v, ui.avisSommeil(p));
@@ -68,8 +68,8 @@
       advs.forEach(function (e) {
         v.appendChild(el('div', { class: 'parch ligne', style: 'margin:8px 16px 0;padding:8px 10px;gap:12px' },
           el('button', { type: 'button', class: 'vide', 'aria-label': 'Fiche de ' + e.nom, on: { click: function () { fiche(e); } } }, tete(e, 62)),
-          el('div', { class: 'grandir col', style: 'gap:0' }, el('span', { class: 'gotique', style: 'font-size:23px', text: e.nom }), el('span', { class: 'doux', style: 'font-size:14px', text: titre(e) }), el('b', { style: 'font-size:15px', text: U.fmt(e.points) + ' points' }), el('span', { style: 'font-size:14px;font-weight:700;color:' + (e.puissance > maP * 1.08 ? 'var(--rouge2)' : e.puissance < maP * 0.92 ? '#2F6B33' : 'var(--encre2)'), text: 'Puissance ' + U.fmt(e.puissance) + (e.puissance > maP * 1.08 ? ', plus fort que toi' : e.puissance < maP * 0.92 ? ', plus faible que toi' : ', à ta portée') })),
-          el('div', { class: 'col', style: 'align-items:flex-end;gap:4px' }, el('b', { style: 'color:var(--rouge2);font-size:14px', text: '+' + So.gainVictoire(a.points, e.points) + ' points' }),
+          el('div', { class: 'grandir col', style: 'gap:0' }, el('span', { class: 'gotique', style: 'font-size:23px', text: e.nom }), el('span', { class: 'doux', style: 'font-size:14px', text: titre(e) }), el('b', { style: 'font-size:15px', text: U.fmt(e.points) + ' points' }), el('span', { style: 'font-size:14px;font-weight:700;color:' + (e.puissance > maP * 1.08 ? 'var(--rouge2)' : e.puissance < maP * 0.92 ? '#2F6B33' : 'var(--encre2)'), text: 'Puissance ' + U.fmt(e.puissance) + (e.puissance > maP * 1.08 ? ', plus fort' : e.puissance < maP * 0.92 ? ', plus faible' : ', à ta portée') })),
+          el('div', { class: 'col', style: 'align-items:flex-end;gap:4px' }, el('b', { style: 'color:#1C6A3E;font-size:14px', text: '+' + So.gainVictoire(a.points, e.points) + ' points' }),
             ui.bouton('Attaquer', { petit: true, surClic: function () { attaquer(p, e); } }))));
       });
       if (!advs.length) v.appendChild(el('p', { class: 'doux marge', text: 'Plus d\'adversaire disponible aujourd\'hui : chacun ne peut être attaqué que trois fois par jour.' }));

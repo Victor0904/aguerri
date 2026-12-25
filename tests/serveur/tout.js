@@ -15,6 +15,6 @@ lancer('serveur : comptes, API, protections', 'node', N.concat(['tests/serveur/a
 lancer('anti-triche : joueurs honnêtes', 'node', N.concat(['tests/serveur/honnetes.js', '40']));
 lancer('anti-triche : tricheurs', 'node', N.concat(['tests/serveur/tricheurs.js']));
 var py = cp.spawnSync('python3', ['-c', 'import playwright'], { encoding: 'utf8' });
-if (py.status === 0) lancer('navigateur : parcours complet', 'python3', ['tests/serveur/navigateur.py']);
+if (py.status === 0) { lancer('navigateur : parcours complet', 'python3', ['tests/serveur/navigateur.py']); lancer('navigateur : jeu hors ligne', 'python3', ['tests/serveur/hors_ligne.py']); }
 else console.log('SAUTÉ  navigateur : parcours complet      (Python et Playwright absents de cette machine)');
 process.exit(ok ? 0 : 1);

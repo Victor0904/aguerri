@@ -587,6 +587,21 @@
     if (p.equip[objet.slot]) AG.etat.coffre.push(p.equip[objet.slot]);
     p.equip[objet.slot] = objet; AG.sauver(); return true;
   };
+  /** Meilleur objet du coffre pour un emplacement, d'après la puissance (R.puissance) : { objet, gain } ou null si rien ne fait mieux que l'objet porté. */
+  R.mieuxPour = function (p, slot) {
+    var porte = p.equip[slot] || null, base = R.puissance(p), m = null, g = 0;
+    AG.etat.coffre.forEach(function (o) {
+      if (!o || o.slot !== slot || !AG.objets.peutPorter(o, p).ok) return;
+      p.equip[slot] = o; var d = R.puissance(p) - base; if (d > g) { g = d; m = o; }
+    });
+    p.equip[slot] = porte; return m ? { objet: m, gain: g } : null;
+  };
+  /** Équipe, emplacement par emplacement, l'objet du coffre qui donne le plus de puissance. -> { objets, avant, apres } */
+  R.equiperAuMieux = function (p) {
+    var avant = R.puissance(p), l = [];
+    AG.objets.SLOTS.forEach(function (s) { var m = R.mieuxPour(p, s); if (m && R.equiper(p, m.objet)) l.push(m.objet); });
+    return { objets: l, avant: avant, apres: R.puissance(p) };
+  };
   R.retirer = function (p, slot) { if (!p.equip[slot]) return; AG.etat.coffre.push(p.equip[slot]); p.equip[slot] = null; AG.sauver(); };
   R.vendre = function (objet) {
     var i = AG.etat.coffre.indexOf(objet); if (i < 0) return 0;
@@ -759,6 +774,8 @@
     nuage: 'attente', uid: null, db: null, user: null, _doc: null, _ecrit: false, _sale: false, _minuterie: null,
     /** 'artefact' (base de l'artefact Claude) | 'serveur' (serveur du jeu, comptes par pseudo) | null */
     mode: null, compte: null, inscriptions: true,
+    /** Vrai quand le serveur du jeu ne répond pas : la partie reste sur l'appareil et partira au retour du réseau (voir AG.demarrer). */
+    horsLigne: false,
     /** Appel au serveur du jeu : résout toujours avec { statut, corps } (statut 0 si le serveur est injoignable). */
     appel: function (methode, chemin, corps) {
       var o = { method: methode, credentials: 'same-origin', headers: { 'X-Aguerri': '1' } };
@@ -773,11 +790,26 @@
     _initServeur: function () {
       if (typeof fetch !== 'function' || !/^https?:$/.test(location.protocol)) { S.nuage = 'absent'; return Promise.resolve(null); }
       return S.appel('GET', 'api/moi').then(function (r) {
+        S.horsLigne = r.statut === 0 || r.statut >= 500;
         if (r.statut !== 200 || !r.corps || !('compte' in r.corps)) { S.nuage = 'absent'; return null; }
-        S.mode = 'serveur'; S.inscriptions = r.corps.inscriptions !== false;
+        S.mode = 'serveur'; S._horsLigne(); S.inscriptions = r.corps.inscriptions !== false;
         if (!r.corps.compte) { S.nuage = 'deconnecte'; return null; }
         return S._ouvrirCompte(r.corps.compte);
       });
+    },
+    /** Installe le service worker du serveur (serveur/hors_ligne.js) et, au calme, lui fait copier toutes les images (sauf économie de données). */
+    _horsLigne: function () {
+      try {
+        if (S._sw || !navigator.serviceWorker || !window.isSecureContext) return; S._sw = true;
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+        if (navigator.connection && navigator.connection.saveData) return;
+        navigator.serviceWorker.ready.then(function (r) { setTimeout(function () { if (r.active) r.active.postMessage('complet'); }, 6000); }, function () {});
+      } catch (e) {}
+    },
+    /** Envoie la sauvegarde tout de suite et dit si le serveur l'a reçue (à demander avant d'effacer la copie de l'appareil). */
+    confirmer: function () {
+      if (S.mode !== 'serveur' || S.nuage !== 'actif' || !AG.etat) return Promise.resolve(false);
+      return S.appel('PUT', 'api/sauvegarde', { v: 1, maj: AG.etat.maj, etat: JSON.parse(JSON.stringify(AG.etat)) }).then(function (r) { return r.statut === 200; });
     },
     _ouvrirCompte: function (compte) {
       S.compte = compte; S.uid = compte.id;
@@ -848,7 +880,8 @@
       if (S.mode === 'serveur') {
         S.appel('PUT', 'api/sauvegarde', corps).then(function (r) {
           if (r.statut === 401) { S.nuage = 'deconnecte'; S.compte = null; if (S.surDeconnexion) { try { S.surDeconnexion(); } catch (e) {} } }
-          S._ecrit = false; if (S._sale) { S._sale = false; S.planifier(800); }
+          var perdu = S.horsLigne = r.statut === 0 || r.statut >= 500;   // réseau coupé : on garde la partie ici et on réessaie
+          S._ecrit = false; if (S._sale || perdu) { S._sale = false; S.planifier(perdu ? 20000 : 800); }
         });
         return;
       }

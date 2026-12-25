@@ -84,8 +84,11 @@
         ui.bouton('Créer un compte ou me connecter', { petit: true, classe: 'h44', surClic: function () { AG.aller('compte'); } }));
     }
     function quitter() {
-      S.pousser();
-      setTimeout(function () { S.quitterCompte().then(function () { S.effacerLocal(); AG.etat = AG.nouvelEtat(); ui.toast('Déconnecté. Ta partie reste sur ton compte.'); AG.aller('compte', { mode: 'connexion' }, { racine: true }); }); }, 400);
+      // la copie de l'appareil n'est effacée que si le serveur a bien reçu la partie
+      S.confirmer().then(function (recu) {
+        if (!recu) { ui.toast('Pas de réseau : ta partie n\'est pas encore sur ton compte. Réessaie une fois en ligne.'); return; }
+        S.quitterCompte().then(function () { S.effacerLocal(); AG.etat = AG.nouvelEtat(); ui.toast('Déconnecté. Ta partie reste sur ton compte.'); AG.aller('compte', { mode: 'connexion' }, { racine: true }); });
+      });
     }
     function motDePasse() {
       var corps = el('form', { class: 'col', style: 'gap:10px', on: { submit: function (ev) { ev.preventDefault(); } } },

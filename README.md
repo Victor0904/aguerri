@@ -11,6 +11,9 @@ Le jeu n'a aucune dépendance : du JavaScript, du CSS et des images. Il tourne d
 | Artefact Claude | base de l'artefact | compte Claude |
 | Serveur du jeu (ce dépôt) | fichier SQLite du serveur | pseudo et mot de passe |
 
+Servi par ce serveur en HTTPS (ou sur `localhost`), le jeu se copie dans le navigateur : il s'ouvre et se joue sans réseau, et la partie repart sur le
+compte au retour de la connexion. Si on a joué sur deux appareils pendant ce temps, la partie la plus récente l'emporte.
+
 Ouvert sans serveur (fichier `dist/index.html` seul), le jeu fonctionne aussi : la partie reste alors sur l'appareil.
 
 ## Démarrer sur un PC
@@ -42,6 +45,7 @@ serveur/            serveur Node sans dépendance
   comptes.js        comptes et sessions
   regles.js         charge les règles du jeu (src/) sous Node
   controle.js       contrôle des sauvegardes (anti-triche)
+  hors_ligne.js     service worker : le jeu s'ouvre et se joue sans réseau
 tests/              parcours automatiques du jeu (Python + Playwright) et mesures d'équilibre (Node)
 tests/serveur/      essais du serveur
 docs/DEV.md         notes de développement : architecture, règles, conventions
@@ -101,7 +105,7 @@ Limites connues :
 
 ```
 npm test                         essais du serveur (API, anti-triche, parcours navigateur si Python + Playwright sont installés)
-bash tests/tout.sh               les 24 parcours automatiques du jeu (Python + Playwright + Chrome)
+bash tests/tout.sh               les 25 parcours automatiques du jeu (Python + Playwright + Chrome)
 node tests/profondeurs.js 60       règles et équilibre des Profondeurs
 node tests/bestiaire.js           règles du bestiaire et des étoiles
 python3 tests/musique.py         niveaux de la musique et pièce de chaque écran
