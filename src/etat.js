@@ -241,7 +241,7 @@
   /** Usage déduit de l'écran courant quand l'appelant ne le précise pas. */
   function usageCourant() {
     var e = AG.ecranCourant ? AG.ecranCourant() : null;
-    return e === 'tour' ? 'tour' : (e === 'arene' || e === 'guilde' || e === 'amis' || e === 'classements') ? 'attaque' : null;
+    return e === 'tour' || e === 'profondeurs' ? 'tour' : (e === 'arene' || e === 'guilde' || e === 'amis' || e === 'classements') ? 'attaque' : null;
   }
   /** Adopte un réglage proposé (liste du moteur) : le range là où il sert (réglage désigné pour l'usage, sinon réglage en cours). */
   R.adopterReglage = function (p, comps, usage) {

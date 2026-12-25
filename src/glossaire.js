@@ -79,7 +79,7 @@
   var GROUPES = [
     ['Progression', ['caractéristique', 'rang', 'épreuve', 'énergie', 'séance', 'niveau', 'part du jour', 'programme du jour', 'bien reposé', 'avantage de race', 'bonus de guilde', 'puissance', 'classe', 'quête', 'objectif de la semaine', 'haut fait']],
     ['Combat', ['points de vie', 'mana', 'recharge', 'coup critique', 'esquive', 'bouclier', 'compétence', 'emplacement', 'préréglage', 'état', 'marqué', 'gelé', 'brisé', 'enflammé', 'sonné', 'épuisement', 'combo', 'lancer à vide', 'mode automatique', 'priorité', 'timer', 'condition de lancer']],
-    ['Tour et arène', ['tour', 'étage', 'étage du jour', 'boss', 'section', 'butin', 'mannequin', 'arène', 'ligue', 'guilde']],
+    ['Tour et arène', ['tour', 'étage', 'étage du jour', 'boss', 'section', 'butin', 'mannequin', 'profondeurs', 'gardien', 'écho', 'besace', 'bénédiction', 'résonance', 'pacte', 'arène', 'ligue', 'guilde']],
     ['Équipement', ['coffre', 'qualité', 'niveau d\'objet', 'tirage', 'prérequis', 'forge', 'fragments de forge', 'objet mystère', 'hôtel des ventes']]
   ];
 
@@ -135,6 +135,13 @@
     'section': ['Section', function () { var e = V.espaceBoss(); return 'Un groupe de ' + (e ? e + ' ' : '') + 'étages de la tour, avec son décor et ses ennemis. Les étages demandent un rang de plus en plus haut.'; }],
     'butin': ['Butin', 'L\'objet qui peut tomber après une victoire dans la tour. Il rejoint ton coffre.'],
     'mannequin': ['Mannequin', 'Un adversaire d\'entraînement qui n\'attaque pas, pour tester tes réglages de compétences sans risque.'],
+    'profondeurs': ['Profondeurs', function () { var P = AG.profondeurs; return 'La descente sous la tour, ouverte après l\'étage ' + P.OUVERTURE + '. Tu enchaînes les profondeurs sans récupérer ta vie, et tu remontes quand tu veux. Une descente par jour est récompensée (' + P.COUT + ' énergie) ; les autres sont libres.'; }],
+    'gardien': ['Gardien', function () { return 'Un boss de la tour qui barre la route toutes les ' + AG.profondeurs.GARDIEN + ' profondeurs. Sa chute rapporte beaucoup d\'or, des fragments ou un objet, et une bénédiction rare ou épique.'; }],
+    'écho': ['Écho', 'Le reflet d\'un ennemi de la tour, croisé dans les Profondeurs. Il garde sa mécanique, mais sa force dépend de la profondeur et de ton propre niveau.'],
+    'besace': ['Besace', function () { return 'L\'or ramassé pendant une descente. Remonter le met tout entier dans ta bourse ; tomber n\'en laisse que ' + pc(AG.profondeurs.CHUTE) + '.'; }],
+    'bénédiction': ['Bénédiction', 'Un don reçu après chaque combat des Profondeurs, à choisir parmi trois. Il dure jusqu\'à la fin de la descente ; certaines bénédictions se renforcent si tu les reprends.'],
+    'résonance': ['Résonance', function () { var n = AG.profondeurs.PALIERS; return 'Bonus éveillé quand tu réunis ' + n[0] + ' bénédictions d\'une même famille, puis un second à ' + n[1] + '. Les niveaux comptent.'; }],
+    'pacte': ['Pacte', 'Marché conclu à un autel des Profondeurs : un grand don, contre un prix à payer jusqu\'à la fin de la descente.'],
     'arène': ['Arène', 'Des combats contre le personnage d\'autres joueurs. Gagner te donne des points, qui font monter ta ligue.'],
     'ligue': ['Ligue', function () { return 'Ton palier en arène selon tes points : ' + liste(AG.LIGUES.map(function (l) { return l.nom; })) + '. À chaque saison, une récompense en or dépend de ta ligue.'; }],
     'guilde': ['Guilde', 'Un groupe de joueurs. Ton activité fait monter la guilde, qui te donne en retour des bonus permanents.'],

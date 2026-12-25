@@ -76,7 +76,7 @@
     sortie: function () {
       var c = S.ctx;
       if (S._sortie && S._sortie.context === c) return S._sortie;
-      var g = c.createGain(); g.gain.value = 0.9;
+      var g = c.createGain(); g.gain.value = 0.9 * (S.vol == null ? 1 : S.vol * S.vol);   // volume des effets : musique.js
       try {
         var k = c.createDynamicsCompressor(); k.threshold.value = -14; k.knee.value = 18; k.ratio.value = 5; k.attack.value = 0.004; k.release.value = 0.16;
         g.connect(k); k.connect(c.destination);

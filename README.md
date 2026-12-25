@@ -1,7 +1,8 @@
 # Aguerri
 
 RPG web et mobile : on entraîne son personnage soi-même par des mini-jeux, on règle ses compétences, puis on l'envoie se battre
-(combats automatiques) dans une tour de 100 étages, une arène, des guildes et un hôtel des ventes. Jeu gratuit, sans achat.
+(combats automatiques) dans une tour de 100 étages, dans les Profondeurs qui courent dessous, dans une arène, des guildes et un
+hôtel des ventes. Jeu gratuit, sans achat.
 
 Le jeu n'a aucune dépendance : du JavaScript, du CSS et des images. Il tourne de deux façons, avec le même code :
 
@@ -100,7 +101,9 @@ Limites connues :
 
 ```
 npm test                         essais du serveur (API, anti-triche, parcours navigateur si Python + Playwright sont installés)
-bash tests/tout.sh               les 21 parcours automatiques du jeu (Python + Playwright + Chrome)
+bash tests/tout.sh               les 22 parcours automatiques du jeu (Python + Playwright + Chrome)
+node tests/profondeurs.js 60       règles et équilibre des Profondeurs
+python3 tests/musique.py         niveaux de la musique et pièce de chaque écran
 node tests/equilibre.js classes 150 60,300,1000,2000 3,4,5      équilibre des classes
 ```
 

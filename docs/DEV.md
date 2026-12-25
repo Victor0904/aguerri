@@ -319,3 +319,34 @@ qu'une seule interface, `AG.store` (src/etat.js) : `initNuage`, `pousser`, `publ
 - **Contrôle** (`serveur/controle.js`) : bornes dans `B`, mesurées par `tests/serveur/honnetes.js` (aucune alerte tolérée) et
   `tests/serveur/tricheurs.js`. Une sauvegarde n'est jamais refusée ; les anomalies vont dans la table `controles`.
 - **Nouvelle collection partagée** : l'ajouter à `COLLECTIONS` et à `recevoirPartage` (serveur/index.js), et la déclarer dans l'artefact.
+
+## 13. Les Profondeurs (`src/profondeurs.js`, `src/ecrans_profondeurs.js`)
+
+Descente à étapes sous la tour (ouverte après l'étage 5) : portes à choisir, vie gardée d'un combat à l'autre, une bénédiction parmi trois après chaque
+victoire, résonances à 3 et 5 bénédictions d'une famille, feu de camp, autel (pactes), colporteur, gardien toutes les cinq profondeurs.
+
+- **Règles** dans `profondeurs.js` (chargé aussi par le serveur), sans écran. Actions : `descendre(p, libre)`, `preparer(p, i)` puis `finCombat(p, porte, resultat)`,
+  `franchir(p, i)`, `benir`, `relancer`, `dormir`, `veiller`, `sceller`, `acheter`, `quitterEtal`, `remonter`. L'état est dans `p.prof` (facultatif) :
+  `run.ph` dit la phase, `run.ch` ce qui est proposé. Tout est tiré de `run.g` : recharger ne change rien.
+- **Moteur** : `combattant.pvDebut` (part de vie, 0 à 1) fait commencer un combat blessé ; les résultats portent `a.pvDebut` et `b.pvDebut`.
+- **Difficulté** : l'adversaire est l'écho d'un étage déjà atteint. Sa vie et ses coups sont calés par simulation contre un personnage de référence
+  (`ETALON`), puis grandissent à chaque profondeur (`croissance`). Mesure : `node tests/profondeurs.js [N] [cas]`. Repères : équipement Rare et jeu réfléchi,
+  11 à 13 profondeurs ; choix au hasard, 7 ; sans équipement, 6 à 8 ; Légendaire, 17 à 19.
+- **Économie** : une descente récompensée par jour (10 énergie), les autres sans gain. `tests/contre_gestion/sim.js` en joue une par jour
+  (`cfg.sansProfondeurs` l'enlève) : l'or total monte d'environ un tiers chez les joueurs avancés, l'étage et le rang ne bougent pas.
+- **Écran** : classes `gf-*`. Parcours : `python3 tests/profondeurs_ui.py [largeur] [hauteur]`.
+
+## 14. Décors d'ambiance (`src/decors.js`)
+
+`AG.decors.LISTE` décrit une ambiance par section de la tour, plus les Profondeurs et les lieux fixes (`lieu_arene`…) : un fond peint existant, un étalonnage
+(filtre CSS), un voile de lumière, des silhouettes SVG et des particules. Aucune image nouvelle : le poids ne bouge pas.
+La visionneuse prend `ambiance: AG.decors.deEtage(n)` (à défaut, `decor`). Un écran pose un décor avec `AG.decors.calques(id, classeDuFond)`.
+Règle de lumière : ambiance froide ou sombre, un seul foyer chaud ; pas de néon.
+
+## 15. Musique et vibrations (`src/musique.js`)
+
+Pièces modales écrites en notes (`chant`, `accords`) et jouées par des instruments de synthèse à travers le contexte de `AG.son` ; aucun fichier son.
+`AG.musique.pourEcran(id)` donne la pièce d'un écran (`null` : silence, `undefined` : ne rien changer) ; la visionneuse joue `o.musique` (`'combat'` ou `'boss'`).
+Silence pendant les mini-jeux et quand la page est cachée. Réglages facultatifs : `reglages.musique`, `volMusique`, `volSons`, `vibrations` ;
+après un changement, appeler `AG.musique.appliquer()`. `AG.vibrer(motif)` est sans effet si l'appareil ne vibre pas ou si le joueur l'a coupé.
+Mesure des niveaux : `python3 tests/musique.py [dossier]` (écrit aussi les pièces en .wav).

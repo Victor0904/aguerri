@@ -23,6 +23,7 @@
     { id: 'demantele', type: 'demantele', buts: [3, 6, 10], texte: function (n) { return 'Démantèle ' + n + ' objets'; } },
     { id: 'butin', type: 'butin', buts: [2, 4, 7], texte: function (n) { return 'Trouve ' + n + ' objets dans la tour'; } },
     { id: 'quetes', type: 'quete', buts: [3, 6, 10], texte: function (n) { return 'Termine ' + n + ' quêtes du jour'; } },
+    { id: 'profondeur', type: 'profondeur', buts: [4, 7, 10], max: true, si: function (p) { return (p.tour.max || 0) >= 5; }, texte: function (n) { return 'Atteins la profondeur ' + n + ' en une descente'; } },
     { id: 'jours', type: 'jour', buts: [3, 5, 7], fixe: true, texte: function (n) { return 'Joue ' + n + ' jours cette semaine'; } }
   ];
   var PAR_ID = {}; MODELES.forEach(function (m) { PAR_ID[m.id] = m; });
@@ -63,7 +64,7 @@
   }
   /** Tire les objectifs de la semaine (déterministe : semaine et personnage). */
   function tirer(p) {
-    var rnd = U.rng(U.hash('objectifs|' + AG.semaine() + '|' + p.id)), garde = U.melanger(MODELES.filter(function (m) { return !m.fixe && (!m.guilde || AG.etat.guilde); }), rnd).slice(0, NB_OBJECTIFS - 1);
+    var rnd = U.rng(U.hash('objectifs|' + AG.semaine() + '|' + p.id)), garde = U.melanger(MODELES.filter(function (m) { return !m.fixe && (!m.guilde || AG.etat.guilde) && (!m.si || m.si(p)); }), rnd).slice(0, NB_OBJECTIFS - 1);
     // un objectif de régularité chaque semaine, puis cinq autres ; l'ordre est mélangé
     return U.melanger(garde.concat([PAR_ID.jours]), rnd).map(function (m) { return { id: m.id, prog: 0, pal: 0 }; });
   }
@@ -172,6 +173,7 @@
     return res;
   }
 
+  function profondeur(p) { return AG.profondeurs ? AG.profondeurs.record(p) : 0; }
   function maxEquip(p) { var m = -1; AG.objets.SLOTS.forEach(function (s) { if (p.equip[s]) m = Math.max(m, p.equip[s].qualite); }); return m + 1; }
   function niveauMax(p) { var m = 0; if (p.meilleur) for (var k in p.meilleur) m = Math.max(m, p.meilleur[k]); return m; }
   function compMax(p) { var m = 1; if (p.comps && p.comps.niv) for (var k in p.comps.niv) m = Math.max(m, p.comps.niv[k]); return m; }
@@ -208,6 +210,11 @@
     ['maitrise10', 'Sorts affûtés', 'Amener une compétence au niveau 10', 10, compMax, 100, 'Compétences'],
     ['maitrise15', 'Maîtrise', 'Amener une compétence au niveau 15', 15, compMax, 500, 'Compétences'],
     ['maitrise20', 'Grand maître', 'Amener une compétence au niveau 20', 20, compMax, 1670, 'Compétences'],
+    ['prof5', 'Premier gardien', 'Franchir la profondeur 5', 5, profondeur, 60, 'Profondeurs'],
+    ['prof10', 'Sous les racines', 'Franchir la profondeur 10', 10, profondeur, 170, 'Profondeurs'],
+    ['prof15', 'Loin de la lumière', 'Franchir la profondeur 15', 15, profondeur, 400, 'Profondeurs'],
+    ['prof20', 'Lampe basse', 'Franchir la profondeur 20', 20, profondeur, 830, 'Profondeurs'],
+    ['prof30', 'Là où la tour prend racine', 'Franchir la profondeur 30', 30, profondeur, 2000, 'Profondeurs'],
     ['bossGuilde', 'Chasseur de boss', 'Vaincre un boss de guilde', 1, function (p, c) { return c.bossvaincu || 0; }, 170, 'Guilde'],
     ['serie7', 'Une semaine de suite', 'Jouer 7 jours de suite', 7, function (p, c) { return Math.max(c.serie || 0, (p.visite && p.visite.serie) || 0); }, 100, 'Régularité'],
     ['serie30', 'Un mois de suite', 'Jouer 30 jours de suite', 30, function (p, c) { return Math.max(c.serie || 0, (p.visite && p.visite.serie) || 0); }, 670, 'Régularité'],

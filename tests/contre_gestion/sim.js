@@ -192,6 +192,13 @@ function run(cfg) {
     var cle = n + ':' + Math.round(R.puissance(p) / 4); if (cle !== rcle) { rcle = cle; rval = estimer(n, 8) >= 0.4 ? 10 : 0; }
     return rval;
   }
+  /** Une descente récompensée par jour dans les Profondeurs, menée par le joueur raisonnable de tests/profondeurs.js. */
+  function profondeurs() {
+    var D = AG.profondeurs; if (!D || cfg.sansProfondeurs || p.repos || reste() < 200) return;
+    var x = D.peutDescendre(p); if (!x.ok || !x.rec) return;
+    var P = require('../profondeurs.js'), a = AG.etat.or, b = P.descente(p, 'réfléchi', rnd, P.prudent, true); if (!b) return;
+    tag('src', 'profondeurs', AG.etat.or - a); J.prof = b.prof; S.cumul.descentes = (S.cumul.descentes || 0) + 1; S.cumul.profMoy = ((S.cumul.profMoy || 0) * (S.cumul.descentes - 1) + b.prof) / S.cumul.descentes; temps(25 * b.vict);
+  }
   function visite(vi, avantProchaine, derniere) {
     V = { t: 0, budget: vi.budget };
     if (p.repos) { var rr = R.etatRepos(p); if (rr.fini) S.cumul.energiePerdue += Math.max(0, p.energie + 12.5 * rr.heures - 100); R.reveiller(p); temps(DUREE.reveil); }
@@ -200,7 +207,7 @@ function run(cfg) {
     if (prof.encheres) { Ae.regler(); var rec = Ae.recuperer(); if (rec.or) tag('src', 'enchères (ventes nettes)', rec.or); temps(5); }
     equiper(); quetes(); objectifs(); depenser(); choisirProgramme();
     if (AG.etat.guilde) { if (prof.boss) bossGuilde(); if (prof.guerre) guerre(); }
-    epreuve();
+    epreuve(); if (prof.visites.length > 1 || J.d % 3 === 0) profondeurs();
     for (var boucle = 0; boucle < 250 && reste() > 25 && !p.repos; boucle++) {
       var c = statGlouton(), res = reserveTour(), peut = p.energie - res >= AG.COUT_SEANCE && reste() >= DUREE.seance;
       var partOk = c.gain > 0 && R.partDuJour(p, c.stat) >= prof.seuilPart;

@@ -114,7 +114,7 @@
     var orig = AG.combatUI.jouer; AG.combatUI._objectif = true;
     AG.combatUI.jouer = function (o) {
       var sf = o && o.surFin;
-      if (typeof sf === 'function' && !/mannequin/i.test(o.titre || '')) {
+      if (typeof sf === 'function' && !/mannequin/i.test(o.titre || '') && o.ambiance !== 'profondeurs') {   // une descente enchaîne les combats : pas de rappel d'objectif entre deux portes
         o.surFin = function (res, g) {
           var f = sf(res, g);
           try { var p = AG.perso(); if (p && res && res.vainqueur === 'a' && f && Array.isArray(f.lignes)) f.lignes.push(el('div', { style: 'margin-top:6px' }, RG.carte(p, { compact: true }))); } catch (e) { console.error(e); }
@@ -380,6 +380,8 @@
       v.appendChild(el('div', { style: 'padding:10px 16px 0;display:grid;gap:10px;grid-template-columns:repeat(' + sec.length + ',minmax(0,1fr))' }, sec.map(function (k) {
         return ui.bouton(ACT[k].court, { style: 'fer', petit: true, classe: 'h44', surClic: ACT[k].va });
       })));
+
+      var prof = AG.profondeurs.panneau(p); if (prof) v.appendChild(el('div', { style: 'padding:14px 16px 0' }, prof));
 
       // objectif de rang : toujours visible
       v.appendChild(el('div', { style: 'margin:16px 16px 0' }, RG.carte(p, { sansBouton: prin.id === 'epreuve' || prin.id === 'entrainer' })));
@@ -709,9 +711,19 @@
   AG.ecran('reglages', {
     rendre: function (v) {
       var e = AG.etat, s = AG.store.nuage, g = e.guide || {}, p = AG.perso();
+      /** Une ligne de réglage sonore : interrupteur, et curseur de volume quand c'est allumé. */
+      function sonorite(nom, cle, vol) {
+        var rg = e.reglages, m = AG.musique.reglages(), actif2 = rg[cle] !== false, val = Math.round((vol ? m[vol] : 0) * 100), aff = el('span', { class: 'doux', style: 'min-width:46px;text-align:right;font-weight:700', text: val + ' %' });
+        function essai() { if (cle === 'son') AG.son.jouer('ok'); else if (cle === 'vibrations') AG.vibrer(40); }
+        return el('div', { class: 'col', style: 'gap:2px' },
+          el('div', { class: 'ligne entre' }, el('b', { text: nom }), ui.bouton(actif2 ? 'Activé' : 'Coupé', { petit: true, classe: 'h44', style: actif2 ? 'or' : 'fer', icone: vol ? (actif2 ? 'son' : 'muet') : null, aria: nom + ' : ' + (actif2 ? 'activé' : 'coupé'), surClic: function () { rg[cle] = !actif2; AG.musique.appliquer(); AG.sauver(); essai(); AG.rafraichir(); } })),
+          vol && actif2 ? el('div', { class: 'ligne' }, el('input', { type: 'range', class: 'glissiere', min: 0, max: 100, step: 5, value: val, 'aria-label': 'Volume, ' + nom.toLowerCase(), on: {
+            input: function (ev) { rg[vol] = Number(ev.target.value) / 100; aff.textContent = ev.target.value + ' %'; AG.musique.appliquer(); }, change: function () { AG.sauver(); essai(); } } }), aff) : null);
+      }
       v.appendChild(ui.entete('Réglages', { retour: true }));
       v.appendChild(el('div', { class: 'parch col', style: 'margin:12px 16px 0;padding:12px 14px' },
-        el('div', { class: 'ligne entre' }, el('b', { text: 'Son' }), ui.bouton(e.reglages.son ? 'Activé' : 'Coupé', { petit: true, classe: 'h44', style: e.reglages.son ? 'or' : 'fer', icone: e.reglages.son ? 'son' : 'muet', surClic: function () { e.reglages.son = !e.reglages.son; AG.son.actif = e.reglages.son; AG.sauver(); AG.rafraichir(); } })),
+        sonorite('Musique', 'musique', 'volMusique'), sonorite('Effets sonores', 'son', 'volSons'),
+        AG.peutVibrer() ? sonorite('Vibrations', 'vibrations') : null,
         el('div', { class: 'col', style: 'gap:2px;border-top:1px solid rgba(90,54,6,.45);padding-top:10px' }, el('b', { text: 'Sauvegarde' }),
           el('span', { class: 'doux', text: s === 'actif' ? 'En ligne : ta partie te suit d\'un appareil à l\'autre.' : s === 'attente' ? 'Connexion à la sauvegarde en ligne…' : s === 'deconnecte' ? 'Sur cet appareil seulement, tant que tu n\'es pas connecté à un compte.' : 'Sur cet appareil seulement : la sauvegarde en ligne n\'est pas disponible ici.' }))));
       var bc = AG.blocCompte ? AG.blocCompte() : null; if (bc) v.appendChild(bc);

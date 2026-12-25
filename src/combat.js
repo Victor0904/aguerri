@@ -195,6 +195,9 @@
       multDeg: 1, multVit: 1, garde: 1, peau: 1, esqMeca: 0, rage: 0, enrage: false,
       meca: (c && c.mecanique && c.mecanique.type) ? c.mecanique : null, ms: null
     };
+    // vie de départ entamée (part de 0 à 1) : la descente dans les Profondeurs garde les blessures d'un combat à l'autre
+    if (c && c.pvDebut > 0 && c.pvDebut < 1) o.pv = Math.max(1, Math.round(c.pvDebut * o.pvMax));
+    o.pvDebut = o.pv;
     if (e.bouclier_initial > 0) o.bouclier = Math.round(e.bouclier_initial * o.pvMax);
     var i, x, d, k, vus = {};
     for (i = 0; i < src.length && (o.timers.length + o.autos.length) < 5; i++) {
@@ -783,8 +786,8 @@
     }
     return {
       vainqueur: gagnant.cote, duree: E.t, fin: E.fin,
-      a: { pvMax: A.pvMax, pvFin: A.pv > 0 ? A.pv : 0, manaMax: A.manaMax, degats: A.degats, soins: A.soins },
-      b: { pvMax: B.pvMax, pvFin: B.pv > 0 ? B.pv : 0, manaMax: B.manaMax, degats: B.degats, soins: B.soins },
+      a: { pvMax: A.pvMax, pvDebut: A.pvDebut, pvFin: A.pv > 0 ? A.pv : 0, manaMax: A.manaMax, degats: A.degats, soins: A.soins },
+      b: { pvMax: B.pvMax, pvDebut: B.pvDebut, pvFin: B.pv > 0 ? B.pv : 0, manaMax: B.manaMax, degats: B.degats, soins: B.soins },
       chance: E.cs,
       evts: E.evts
     };

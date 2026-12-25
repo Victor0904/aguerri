@@ -1,7 +1,7 @@
 /* Aguerri — écran de la tour : colonne des étages, fiche de l'étage choisi, combat et bilan. */
 (function () {
   'use strict';
-  var AG = window.AG, U = AG.util, el = AG.el, ui = AG.ui, R = AG.regles, T = AG.tour, O = AG.objets;
+  var AG = window.AG, U = AG.util, el = AG.el, ui = AG.ui, R = AG.regles, T = AG.tour, O = AG.objets, PF = AG.profondeurs;
 
   // ---------- style
   var CSS = [
@@ -143,6 +143,16 @@
       el('span', { class: 'tr-info', text: 'Étage ' + et.n + ' · ' + AG.COUT_COMBAT + ' énergie · il t\'en reste ' + Math.floor(p.energie) }));
   }
 
+  /** Bloc « objet gagné » d'un bilan de combat (à poser dans un `.tr-bilan`). */
+  ui.objetGagne = function (o) {
+    return el('div', { class: 'obj' }, el('span', { html: O.icone(o), class: 'q' + o.qualite, style: 'display:inline-flex;width:52px;height:52px;flex-shrink:0;color:var(--q)' }),
+      el('div', { class: 'col', style: 'gap:1px' },
+        el('b', { class: ui.qual(o), style: 'font-size:17px', text: o.nom }),
+        el('span', { class: 'doux', style: 'font-size:14px', text: O.QUALITES[o.qualite].nom + ' · ' + O.NOMS_SLOT[o.slot] + ' · rang ' + AG.RANGS[o.rang] }),
+        O.lignes(o).map(function (t) { return el('span', { style: 'font-size:14.5px', text: t }); }),
+        el('span', { class: 'doux', style: 'font-size:14px', text: 'Ajouté à ton coffre.' })));
+  };
+
   // ---------- combat
   function jouerCombat(o) {
     if (AG.combatUI && typeof AG.combatUI.jouer === 'function') { AG.combatUI.jouer(o); return; }
@@ -171,7 +181,7 @@
     if (!R.depenser(p, AG.COUT_COMBAT)) return;
     AG.sauver();
     jouerCombat({
-      titre: 'Tour, étage ' + et.n, a: R.combattant(p), b: et.combattant, spriteA: AG.sprite(p), spriteB: et.sprite, teinteB: et.teinte, decor: 'combat',
+      titre: 'Tour, étage ' + et.n, a: R.combattant(p), b: et.combattant, spriteA: AG.sprite(p), spriteB: et.sprite, teinteB: et.teinte, decor: 'combat', ambiance: AG.decors.deEtage(et.n), musique: et.boss ? 'boss' : 'combat',
       surFin: function (resultat, graine) { return bilan(p, et, R.finEtage(p, et, resultat, graine)); }
     });
   }
@@ -180,15 +190,7 @@
     if (fin.gagne) {
       l.push(el('b', { style: 'font-size:17px', text: fin.premiere ? 'Étage ' + et.n + ' vaincu pour la première fois.' : 'Étage ' + et.n + ' vaincu de nouveau.' }));
       l.push(el('div', { class: 'ligne entre' }, el('span', { text: fin.premiere ? 'Récompense' : fin.jour ? 'Récompense (étage du jour)' : 'Récompense (' + Math.max(1, Math.round((fin.mult || 0.25) * 100)) + ' %, déjà vaincu)' }), ui.prix(fin.or)));
-      if (fin.objet) {
-        var o = fin.objet, q = O.QUALITES[o.qualite];
-        l.push(el('div', { class: 'obj' }, el('span', { html: O.icone(o), class: 'q' + o.qualite, style: 'display:inline-flex;width:52px;height:52px;flex-shrink:0;color:var(--q)' }),
-          el('div', { class: 'col', style: 'gap:1px' },
-            el('b', { class: ui.qual(o), style: 'font-size:17px', text: o.nom }),
-            el('span', { class: 'doux', style: 'font-size:14px', text: q.nom + ' · ' + O.NOMS_SLOT[o.slot] + ' · rang ' + AG.RANGS[o.rang] }),
-            O.lignes(o).map(function (t) { return el('span', { style: 'font-size:14.5px', text: t }); }),
-            el('span', { class: 'doux', style: 'font-size:14px', text: 'Ajouté à ton coffre.' }))));
-      } else l.push(el('span', { class: 'doux', text: 'Pas de butin cette fois.' }));
+      if (fin.objet) l.push(ui.objetGagne(fin.objet)); else l.push(el('span', { class: 'doux', text: 'Pas de butin cette fois.' }));
       if (fin.debloque) l.push(el('div', { class: 'ligne', style: 'gap:8px;color:#1C6A3E;font-weight:800' }, ui.icone(fin.debloque.icone || 'etoile', 22), el('span', { text: 'Compétence débloquée : ' + fin.debloque.nom })));
       if (R.blocageEtage(p, suivant) == null) actions.push({ texte: 'Étage suivant', surClic: function () { AG.aller('tour', { choix: suivant }, { racine: true }); } });
       else if (rangManque(p, suivant)) l.push(el('span', { class: 'doux', text: 'L\'étage ' + suivant + ' demande le rang ' + AG.RANGS[T.rangRequis(suivant)] + '.' }));
@@ -218,7 +220,9 @@
           el('h1', { class: 'titre', text: 'La Tour' }),
           el('span', { class: 'tr-sous' }, ui.terme('étage', 'Étage'), n0 <= T.MAX ? ' ' + n0 + ' sur ' + T.MAX : ' ' + n0 + ', tour sans fin'),
           el('span', { class: 'tr-sect', text: e0.section })),
-        el('div', { class: 'pastille-or tr-energie', title: 'Énergie' }, el('img', { src: AG.img.stat('energie'), alt: 'Énergie', width: 28, height: 28 }), el('span', { text: Math.floor(p.energie) }))));
+        el('div', { class: 'col tr-energie', style: 'align-items:flex-end;gap:6px' },
+          el('div', { class: 'pastille-or', title: 'Énergie' }, el('img', { src: AG.img.stat('energie'), alt: 'Énergie', width: 28, height: 28 }), el('span', { text: Math.floor(p.energie) })),
+          PF.ouvert(p) ? el('button', { type: 'button', class: 'vide pastille-bouton', on: { click: function () { AG.son.jouer('clic'); AG.aller('profondeurs'); } } }, ui.icone('descente', 20, '#FFD469'), el('span', { text: 'Profondeurs' }), PF.run(p) || PF.recompensee(p) ? el('span', { class: 'tr-lueur', 'aria-label': PF.run(p) ? 'descente en cours' : 'descente du jour disponible' }) : null) : null)));
       AG.ajouter(page, ui.avisSommeil(p));
       if (AG.guide && AG.guide.bandeau) AG.ajouter(page, AG.guide.bandeau('tour'));
       page.appendChild(colonne(p, n0, choix));

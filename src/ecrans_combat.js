@@ -250,6 +250,8 @@
     x.fillStyle = gr; x.fillRect(0, 0, 64, 64); X.glow[h] = cv; return cv;
   }
 
+  /** Ambiance du lieu : `ambiance` (src/decors.js) si elle est donnée, sinon celle du décor demandé. */
+  function ambiance(o) { return AG.decors.existe(o.ambiance) ? o.ambiance : AG.decors.existe('lieu_' + o.decor) ? 'lieu_' + o.decor : 'combat'; }
   function nouveauF() {
     return { px: 0, py: 0, flashT: -9, flashD: 0.2, flashA: 0, ko: null, bs: -9, stunK: 0, rageK: 0, ghT: -9, lastPv: -1, tr: 100, trT: -9, c: {}, tinte: { t1: '', t2: '' } };
   }
@@ -258,7 +260,7 @@
       dome: { a: { on: false, since: -9, off: -9, rip: [] }, b: { on: false, since: -9, off: -9, rip: [] } }, since: { a: {}, b: {} }, fire: { a: 0, b: 0 }, amb: [],
       shake: null, flash: null, budget: 40, frame: 0, init: true, entre: false, titreOk: true, cr: { a: null, b: null }, monde: '' };
     var i, k, pts, j, x, y;
-    for (i = 0; i < 24; i++) X.amb.push({ x: Math.random(), y: Math.random(), v: rnd(0.02, 0.06), w: rnd(0.5, 1.6), ph: rnd(0, 6.28), s: rnd(2, 5), e: i < 14 });
+    X.amb = AG.decors.particules(ambiance(V.o)).map(AG.decors.creer);   // particules propres au lieu (src/decors.js)
     // fissures de l'état Brisé : tracées une fois par combattant, en unités de hauteur de personnage
     ['a', 'b'].forEach(function (k2) {
       var L = [];
@@ -591,7 +593,7 @@
   }
 
   // ---------- effets au moment de l'événement
-  function critique(V) { gelImage(V); secousse(V, 7, 0.35); eclairEcran(V, 0.34, 0.22); }
+  function critique(V) { AG.vibrer(16); gelImage(V); secousse(V, 7, 0.35); eclairEcran(V, 0.34, 0.22); }
   function frappe(V, v, e, prevB, lourd) {
     var X = V.X, G = V.G, tgt = v.tgt, dir = v.att === 'a' ? 1 : -1, F = X.F[tgt], L = lourd || 1, crit = !!e.crit;
     var ct = corps(V, tgt, 0.55, -dir * 0.05), bou = prevB[tgt] > 0 || V.S[tgt].garde, dm = X.dome[tgt];
@@ -1006,14 +1008,7 @@
     }
   }
 
-  function majAmbiance(V, dt) {
-    var X = V.X, i, a, G = V.G;
-    for (i = 0; i < X.amb.length; i++) {
-      a = X.amb[i];
-      a.y -= a.v * dt * (a.e ? 2.2 : 0.5); a.x += Math.sin(V.ft * a.w + a.ph) * 0.012 * dt;
-      if (a.y < -0.05) { a.y = 1.02; a.x = a.e ? (Math.random() < 0.5 ? rnd(0, 0.16) : rnd(0.84, 1)) : Math.random(); }
-    }
-  }
+  function majAmbiance(V, dt) { var l = V.X.amb, i; for (i = 0; i < l.length; i++) AG.decors.avancer(l[i], dt, V.ft); }
 
   function dessDome(c, V, k) {
     var X = V.X, G = V.G, dm = X.dome[k], ft = V.ft, F = X.F[k], a, s, u, rx, ry, g, cx, cy, i, r, p, ang = k === 'a' ? 0 : Math.PI;
@@ -1042,13 +1037,9 @@
 
   function dessinerArriere(c, V) {
     var X = V.X, G = V.G, ft = V.ft, i, a, k, F, S, b, g, cx, w, h, al, cast, p, j, ang;
-    c.globalCompositeOperation = 'lighter';
-    for (i = 0; i < X.amb.length; i++) {
-      a = X.amb[i]; al = a.e ? 0.55 + 0.35 * Math.sin(ft * 6 + a.ph) : 0.22;
-      c.globalAlpha = Math.min(1, al * Math.min(1, a.y * 5, (1.05 - a.y) * 5));
-      c.drawImage(glow(X, a.e ? '#FF9A4A' : '#FFE9C0'), a.x * G.W - a.s, a.y * G.H - a.s, 2 * a.s, 2 * a.s);
-    }
-    c.globalAlpha = 1;
+    X.lueur = X.lueur || function (h) { return glow(X, h); };
+    for (i = 0; i < X.amb.length; i++) AG.decors.dessiner(c, X.amb[i], G.W, G.H, ft, X.lueur);
+    c.globalCompositeOperation = 'lighter'; c.globalAlpha = 1;
     for (k in X.F) {
       F = X.F[k]; S = V.S[k]; cx = G.cx[k] + F.px;
       for (i = 0; i < S.buffs.length; i++) {
@@ -1241,7 +1232,7 @@
       var res = o.resultat || AG.combat.simuler(o.a, o.b, graine);
       var V = {
         o: o, res: res, graine: graine, t: 0, vitesse: 1, idx: 0, fini: false, actif: false, fin: null, finAppelee: false,
-        raf: 0, rafP: 0, dernier: 0, etats: { a: {}, b: {} }, pv: { a: res.a.pvMax, b: res.b.pvMax }, bouclier: { a: 0, b: 0 },
+        raf: 0, rafP: 0, dernier: 0, etats: { a: {}, b: {} }, pv: { a: pvDebut(res.a), b: pvDebut(res.b) }, bouclier: { a: 0, b: 0 },
         mana: { a: 0, b: 0 }, journal: [], d: null, dernierSon: 0, cache: {}, X: null, G: null, S: null, ft: 0, gel: 0, gelT: 0,
         intro: 0, introMax: 0, pre: 0, finFx: false, rm: false, q: 1.5
       };
@@ -1253,7 +1244,7 @@
       V.ordre = []; V.vis.forEach(function (v, i) { if (v.lead > 0) V.ordre.push(i); });
       V.ordre.sort(function (a, b) { return (res.evts[a].t - V.vis[a].lead) - (res.evts[b].t - V.vis[b].lead); });
       var ecr = AG.ecranCourant && AG.ecranCourant();
-      V.usage = ecr === 'tour' ? 'tour' : (ecr === 'arene' || ecr === 'guilde' || ecr === 'amis') ? 'attaque' : null;
+      V.usage = ecr === 'tour' || ecr === 'profondeurs' ? 'tour' : (ecr === 'arene' || ecr === 'guilde' || ecr === 'amis') ? 'attaque' : null;
       // Le résultat est connu dès la simulation : les gains sont appliqués ici, une seule fois, avant l'écran (quitter en cours de route, recharger ou « Revoir » ne changent rien).
       V.finAppelee = true;
       try { V.fin = o.surFin ? o.surFin(res, graine) : null; } catch (err) { console.error(err); V.fin = null; }
@@ -1263,13 +1254,14 @@
     }
   };
 
+  function pvDebut(r) { return r.pvDebut != null ? r.pvDebut : r.pvMax; }   // la vie de départ peut être entamée (Profondeurs)
   function nouveauS() { return { buffs: [], malus: null, stun: -1, rage: false, garde: false, cast: null }; }
   function reinit(V) {
     V.rm = reduit();
     V.t = V.rm ? 0 : -AMORCE; V.idx = 0; V.pre = 0; V.fini = false; V.finFx = false; V.ft = 0; V.gel = 0; V.gelT = 0;
     V.intro = 0; V.introMax = V.rm ? 0 : INTRO;
     V.etats = { a: {}, b: {} }; V.journal = []; V.cache = {}; V.S = { a: nouveauS(), b: nouveauS() };
-    V.pv = { a: V.res.a.pvMax, b: V.res.b.pvMax }; V.bouclier = { a: 0, b: 0 };
+    V.pv = { a: pvDebut(V.res.a), b: pvDebut(V.res.b) }; V.bouclier = { a: 0, b: 0 };
     var mm = (AG.combat.R && AG.combat.R.MANA_DEPART) || 0.5;
     V.mana = { a: V.res.a.manaMax * mm, b: V.res.b.manaMax * mm };
     V.X = creerX(V);
@@ -1390,6 +1382,7 @@
       V.finAppelee = true;
       try { V.fin = V.o.surFin ? V.o.surFin(V.res, V.graine) : null; } catch (err) { console.error(err); V.fin = null; }
     }
+    AG.musique.jouer(null);   // la fanfare de fin s'entend seule
     if (V.d) { montrerFin(V, !passe); majHaut(V); }
     AG.son.jouer(V.res.vainqueur === 'a' ? 'niveau' : 'fin');
   }
@@ -1483,7 +1476,7 @@
 
   function revoir(V) {
     var d = V.d; if (!d) return;
-    reinit(V);
+    reinit(V); AG.musique.jouer(V.o.musique || 'combat');
     if (d.fin.parentNode) d.fin.parentNode.removeChild(d.fin);
     remiseScene(V);
     mesurer(V);
@@ -1509,6 +1502,7 @@
     var o = V.o, res = V.res;
     if (actuelle && actuelle !== V) arreterBoucle(actuelle);
     actuelle = V; V.actif = true;
+    if (!V.fini) AG.musique.jouer(V.o.musique || 'combat');
     arreterBoucle(V);
     var rm = reduit();
     V.rm = rm;
@@ -1534,7 +1528,7 @@
     }
     ['a', 'b'].forEach(function (k) { d.ban[k] = { n: el('div', { class: 'cb-ban-c ' + k, 'aria-hidden': 'true' }), on: false, def: null, t0: 0, dur: 0.7 }; });
     if (!rm) { d.cB = el('canvas', { class: 'cb-cv b', 'aria-hidden': 'true' }); d.cF = el('canvas', { class: 'cb-cv f', 'aria-hidden': 'true' }); d.xB = d.cB.getContext('2d'); d.xF = d.cF.getContext('2d'); }
-    d.fond = el('div', { class: 'cb-fond', style: 'background-image:url(' + AG.img.decor(o.decor || 'combat') + ')' });
+    d.fond = AG.decors.calques(ambiance(o), 'cb-fond');
     d.monde = el('div', { class: 'cb-monde' }, d.fond, d.cB || null, pers('a', o.spriteA, null), pers('b', o.spriteB, o.teinteB || null), d.cF || null);
     d.scene = el('div', { class: 'cb-scene', role: 'img', 'aria-label': o.a.nom + ' affronte ' + o.b.nom },
       d.monde, d.flash, d.chrono, d.vols, d.ban.a.n, d.ban.b.n, d.titre, rm ? null : defsSVG());

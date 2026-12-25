@@ -26,6 +26,7 @@
     horloge: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2', coffre: 'M3 10h18v9H3zM3 10l2-5h14l2 5M10 13h4v3h-4z', forge: 'M4 9h13l3 3h-5v3H7l-2-3H4zM8 15v5M14 15v5M6 20h10', boutique: 'M4 9l1-5h14l1 5M4 9v11h16V9M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M9 20v-6h6v6',
     marteau_vente: 'M9 3.5l6 6-3 3-6-6zM10 11.5L3.5 18M12.5 21h8.5M15 18.5h3.5',
     livre: 'M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10M9 8h5',
+    descente: 'M3 4h5v5h5v5h5v5h3M20 4v7M17 8l3 3 3-3',
     rejouer: 'M4 12a8 8 0 1 0 3-6.2M4 4v5h5', lecture: 'M7 5l12 7-12 7z', avance: 'M4 5l8 7-8 7zM13 5l8 7-8 7z', passer: 'M5 5l10 7-10 7zM18 5v14', mannequin: 'M12 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4 11h16M12 8v8M9 21l3-5 3 5',
     // compétences
     epee: 'M19 3l2 2-10 10-3 1 1-3zM8 13l3 3M5 19l3-3M4 15l5 5', dague: 'M14 3l7 0 0 7-9 6-4-4zM8 12l-5 5 4 4 5-5', arc: 'M5 3c8 2 14 8 16 16M5 3l16 16M5 3v7M5 3h7M17 15l4 4', luth: 'M14 4l6 6M17 7l-6 6M9 11a5 5 0 1 0 4 4zM7.5 15.5l1 1',
@@ -228,7 +229,7 @@
   }
   function afficher(garderDefilement) {
     var def = AG.ecrans[courant.id]; if (!def) { courant = { id: 'chambre', params: {} }; def = AG.ecrans.chambre; }
-    var y = garderDefilement ? vue.scrollTop : 0;
+    var y = garderDefilement ? vue.scrollTop : 0, air = garderDefilement ? undefined : AG.musique.pourEcran(courant.id); if (air !== undefined) AG.musique.jouer(air);
     AG.vider(vue); vue.className = 'ecran' + (garderDefilement ? '' : ' entree');
     dessinerNav(def.nav || null);
     try { def.rendre(vue, courant.params || {}); }
@@ -263,7 +264,7 @@
 
     var local = AG.normaliser(AG.store.lireLocal());
     function entrer() {
-      AG.son.actif = !AG.etat.reglages || AG.etat.reglages.son !== false;
+      AG.musique.appliquer();   // volumes et coupures choisis par le joueur
       AG.aller(AG.etat.persos.length ? 'chambre' : (AG.store.nuage === 'deconnecte' && AG.ecrans.compte ? 'compte' : 'bienvenue'), null, { racine: true });
     }
     // écran d'attente
