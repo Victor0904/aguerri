@@ -249,7 +249,7 @@
         el('div', { class: 'col', style: 'gap:0' },
           el('h1', { class: 'titre', text: 'La Tour' }),
           el('span', { class: 'tr-sous' }, ui.terme('étage', 'Étage'), n0 <= T.MAX ? ' ' + n0 + ' sur ' + T.MAX : ' ' + n0 + ', tour sans fin'),
-          n0 <= T.MAX ? el('button', { type: 'button', class: 'vide tr-sect', 'aria-label': 'Lire le chapitre : ' + e0.section, on: { click: function () { AG.son.jouer('page'); B.recit(p, Math.floor((n0 - 1) / 10)); } } },
+          n0 <= T.MAX ? el('button', { type: 'button', class: 'vide tr-sect', 'data-multiligne': '1', 'aria-label': 'Lire le chapitre : ' + e0.section, on: { click: function () { AG.son.jouer('page'); B.recit(p, Math.floor((n0 - 1) / 10)); } } },
             ui.icone('livre', 17, '#E9D3A0'), el('span', { text: e0.section }), B.nonLu(p) ? el('span', { class: 'tr-lueur', 'aria-label': 'à lire' }) : null) : el('span', { class: 'tr-sect', text: e0.section })),
         el('div', { class: 'col tr-energie', style: 'align-items:flex-end;gap:6px' },
           el('div', { class: 'ligne', style: 'gap:6px' },

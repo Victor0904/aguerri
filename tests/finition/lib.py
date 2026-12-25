@@ -78,7 +78,7 @@ def onglets(page):
 def scenes(page, etat, only=None):
     """Générateur : prépare chaque scène, puis rend (nom). L'appelant mesure."""
     def ok(n): return only is None or n.split(':')[0].split('>')[0] in only
-    ecrans = ['persos', 'chambre', 'entrainement', 'epreuve', 'repos', 'profil', 'quetes', 'objectifs', 'lexique', 'reglages', 'tour', 'competences', 'equipement', 'encheres', 'arene', 'guilde', 'classements', 'amis']
+    ecrans = ['persos', 'chambre', 'entrainement', 'epreuve', 'repos', 'profil', 'quetes', 'objectifs', 'lexique', 'reglages', 'tour', 'competences', 'equipement', 'encheres', 'arene', 'guilde', 'classements', 'amis', 'profondeurs', 'bestiaire']
     for e in ecrans:
         if not ok(e): continue
         aller(page, e); yield e
@@ -103,6 +103,24 @@ def scenes(page, etat, only=None):
         aller(page, 'seance', {'stat': 'force'}); page.wait_for_timeout(500); yield 'seance'
     if ok('competences'):
         aller(page, 'competences'); page.evaluate("()=>{const b=[...document.querySelectorAll('#vue button')].find(b=>/Comparer deux/.test(b.innerText)); b&&b.click();}"); page.wait_for_timeout(700); yield 'comparer'
+        page.evaluate(NETTOYER)
+    if ok('bestiaire'):
+        aller(page, 'bestiaire'); page.evaluate("()=>{const c=document.querySelector('.bt-carte'); c&&c.click();}"); page.wait_for_timeout(400); yield 'bestiaire>fiche'
+        aller(page, 'tour'); page.evaluate("()=>{const c=document.querySelector('button.tr-sect'); c&&c.click();}"); page.wait_for_timeout(400); yield 'bestiaire>chapitre'
+        page.evaluate(NETTOYER)
+    if ok('profondeurs') and page.evaluate("()=>AG.profondeurs.ouvert(AG.perso())"):
+        # une descente entière, phase par phase, avec les vraies règles
+        page.evaluate("()=>{const p=AG.perso(); p.energie=100; AG.profondeurs.descendre(p, false);}")
+        vues = {}
+        for k in range(40):
+            ph = page.evaluate("()=>{const r=AG.profondeurs.run(AG.perso()); return r&&r.ph;}")
+            if not ph: break
+            if not vues.get(ph): vues[ph] = 1; aller(page, 'profondeurs'); yield 'profondeurs>' + ph
+            page.evaluate("""()=>{const D=AG.profondeurs,p=AG.perso(),r=D.run(p),ph=r.ph;
+              if(ph==='benir'||ph==='veille') D.benir(p,r.ch[0]);
+              else if(ph==='feu') D.dormir(p); else if(ph==='autel') D.sceller(p,null); else if(ph==='colporteur') D.quitterEtal(p);
+              else { const l=D.portes(r); let i=l.findIndex(x=>!window.__vuPorte||!window.__vuPorte[x.t]); if(i<0) i=0; (window.__vuPorte=window.__vuPorte||{})[l[i].t]=1;
+                if(/combat|elite|gardien/.test(l[i].t)){ const c=D.preparer(p,i), res=AG.combat.simuler(c.a,c.b,1); res.vainqueur='a'; res.a.pvFin=res.a.pvMax*.8; D.finCombat(p,l[i],res);} else D.franchir(p,i); } }""")
         page.evaluate(NETTOYER)
     if ok('combat'):
         aller(page, 'tour')

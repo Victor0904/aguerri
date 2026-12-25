@@ -48,7 +48,6 @@
     '.bt-fiche .sol{position:absolute;left:50%;bottom:2px;width:140px;height:22px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.72),rgba(0,0,0,0))}',
     '.bt-cond{display:flex;flex-direction:column;gap:5px;font-size:14.5px}',
     '.bt-cond>div{display:flex;align-items:center;gap:8px;line-height:1.2}',
-    '.hors-vue{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}',
     '@media (max-width:340px){.bt-carte{padding:6px;gap:6px}.bt-carte .tete,.bt-sil{width:42px!important;height:42px!important}.bt-carte b{font-size:13.5px}}',
     '@media (prefers-reduced-motion:reduce){.et-rang .neuve{animation:none}}'
   ].join('');
@@ -75,7 +74,7 @@
   ui.conditionsEtoiles = function (n, m, cls) {
     var t = ['Vaincre l\'adversaire', 'Garder au moins la moitié de ta vie', 'Gagner en ' + B.duree(n, cls) + ' secondes au plus'];
     return el('div', { class: 'bt-cond' }, t.map(function (x, i) {
-      var a = !!(m >> i & 1); return el('div', { style: a ? 'font-weight:700' : '' }, el('span', { html: etoile(a, 20), style: 'display:inline-flex;flex-shrink:0' }), el('span', { text: x }), a ? el('span', { class: 'hors-vue', text: ' : obtenue' }) : null);
+      var a = !!(m >> i & 1); return el('div', { style: a ? 'font-weight:700' : '' }, el('span', { html: etoile(a, 20), role: 'img', 'aria-label': a ? 'Étoile obtenue' : 'Étoile à gagner', style: 'display:inline-flex;flex-shrink:0' }), el('span', { text: x }));
     }));
   };
 

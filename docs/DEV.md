@@ -372,6 +372,7 @@ Mesure des niveaux : `python3 tests/musique.py [dossier]` (écrit aussi les piè
 - **Vitesse de combat** retenue dans `reglages.vitesse` (1 ou 2).
 - **Enchaînement** : après une première victoire, « Combattre l'étage N » lance le combat suivant ; avant un boss, sans énergie ou pendant le guide, on
   repasse par la tour (« Étage suivant »).
+- Mesures de finition (`tests/finition/`) : `lib.py` parcourt aussi le bestiaire et une descente entière, phase par phase.
 - Essai : `python3 tests/confort_ui.py [largeur] [hauteur]`.
 
 ## 18. Hors ligne (`serveur/hors_ligne.js`)
